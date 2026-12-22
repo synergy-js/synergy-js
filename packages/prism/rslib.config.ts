@@ -12,7 +12,7 @@ export default defineConfig({
 			},
 			source: {
 				entry: {
-					index: "./src/**"
+					index: "src/**"
 				}
 			},
 			output: {

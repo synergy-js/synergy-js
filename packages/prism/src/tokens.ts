@@ -2,9 +2,10 @@ import { insertRule, nextThemeClass } from "./sheet.js"
 import type { ThemeOverrides, TokenContract, TokenRefs } from "./types.js"
 
 /**
- * @template TTokens
- * @param {TTokens} tokens
- * @returns {{[K in keyof TTokens]: {[P in keyof TTokens[K]]: string}}}
+ * Zero Cost Design Tokens
+ *
+ * Emits native CSS custom properties (:root { --syn-colors-primary: ... })
+ * and returns typed var(--syn-...) references, so theme switches happen natively in CSS without re-running JS.
  * @example
  * ```ts
  * const tokens = createTokens({
@@ -36,14 +37,17 @@ import type { ThemeOverrides, TokenContract, TokenRefs } from "./types.js"
  * });
  * ```
  */
-export const createTokens = <TTokens extends TokenContract>(tokens: TTokens): TokenRefs<TTokens> => {
+export const createTokens = <TTokens extends TokenContract>(
+	tokens: TTokens
+): TokenRefs<TTokens> => {
+
 	const vars: string[] = []
 	const refs = {} as Record<string, Record<string, string>>
 	
 	for(const group in tokens) {
 		refs[group] = {}
 		for(const token in tokens[group]) {
-			const cssVar = `--syn-${group}-${token}`
+			const cssVar = `--prism-${group}-${token}`
 			vars.push(`${cssVar}:${tokens[group][token]}`)
 			refs[group][token] = `var(${cssVar})`
 		}
@@ -56,6 +60,9 @@ export const createTokens = <TTokens extends TokenContract>(tokens: TTokens): To
 	return refs as TokenRefs<TTokens>
 }
 
+/**
+ *
+ * */
 export const createOverride = <TTokens extends TokenContract>(
 	_tokens: TokenRefs<TTokens>,
 	overrides?: ThemeOverrides<TTokens>,
@@ -70,7 +77,7 @@ export const createOverride = <TTokens extends TokenContract>(
 		for(const token in groupOverrides) {
 			const val = groupOverrides[token]
 			if(val != null) {
-				vars.push(`--syn-${group}-${token}:${val}`)
+				vars.push(`--prism-${group}-${token}:${val}`)
 			}
 		}
 	}
