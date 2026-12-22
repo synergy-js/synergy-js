@@ -5,6 +5,6 @@ packages/**/*.png
 node_modules
 .rstack
 publish.ts
-/.idea/
 /.env
 
+/.turbo/

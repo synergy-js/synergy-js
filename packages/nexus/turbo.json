@@ -1,0 +1,14 @@
+{
+	"extends": ["//"],
+	"tasks": {
+		"nexus-build": {
+			"cache": true,
+			"inputs": ["src/**"],
+			"outputs": ["dist/**"]
+		},
+		"nexus-test": {
+			"cache": false,
+			"persistent": true
+		}
+	}
+}

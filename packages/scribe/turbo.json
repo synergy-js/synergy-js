@@ -1,0 +1,18 @@
+{
+	"extends": ["//"],
+	"tasks": {
+		"scribe-build": {
+			"cache": true,
+			"inputs": ["src/**"],
+			"outputs": ["dist/**"]
+		},
+		"scribe-test": {
+			"cache": false,
+			"persistent": true
+		},
+		"scribe-playground": {
+			"cache": false,
+			"persistent": true
+		}
+	}
+}

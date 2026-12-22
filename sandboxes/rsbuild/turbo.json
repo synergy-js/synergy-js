@@ -1,0 +1,19 @@
+{
+	"extends": ["//"],
+	"tasks": {
+		"rsbuild-playground-dev": {
+			"cache": false,
+			"persistent": true,
+			"dependsOn": ["^fusion-rsbuild-build"]
+		},
+		"rsbuild-playground-build": {
+			"cache": false,
+			"persistent": true
+		},
+		"rsbuild-playground-preview": {
+			"cache": false,
+			"persistent": true,
+			"dependsOn": ["^fusion-rsbuild-build"]
+		}
+	}
+}

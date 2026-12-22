@@ -1,0 +1,14 @@
+{
+	"extends": ["//"],
+	"tasks": {
+		"prism-build": {
+			"cache": true,
+			"inputs": ["src/**"],
+			"outputs": ["dist/**"]
+		},
+		"prism-test": {
+			"cache": false,
+			"persistent": true
+		}
+	}
+}

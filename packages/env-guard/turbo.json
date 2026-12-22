@@ -1,0 +1,14 @@
+{
+	"extends": ["//"],
+	"tasks": {
+		"env-guard-build": {
+			"cache": true,
+			"inputs": ["src"],
+			"outputs": ["dist"]
+		},
+		"env-guard-test": {
+			"cache": false,
+			"persistent": true
+		}
+	}
+}
