@@ -1,22 +1,40 @@
 /**
- * Generic utility class and functions that enforces strict type safety on response bodies and automatically handles HTTP errors, which standard fetch does not do by default.
+ * Generic utility class and functions that enforces strict type safety on response bodies and
+ * automatically handles HTTP errors, which standard fetch does not do by default.
  *
  * ### Step-by-Step Breakdown
- * 1. Custom Error Handling: Native fetch only rejects a promise during network failures. Extending the Error class ensures that HTTP codes like 404 or 500 throw catchable exceptions containing response context.
- * 2. Response Generics (<TResponse>): Passing a generic parameter allows TypeScript to seamlessly cast response.json() into your expected data contract without manually typing as MyDataType everywhere
- * 3. Body Serialization: The wrapper checks if the request body is a standard JavaScript object and stringifies it automatically, eliminating repetitive JSON.stringify(data) calls.
- * 4. Fallback for Empty Responses: Added logic to handle status code 204 No Content to prevent the wrapper from crashing when running .json() on an empty body.
- * 5. Per instance `request` `response` and `error` interceptors. By using `this.request`, JavaScript explicitly binds the network execution to whichever specific variable you created.
+ * - Custom Error Handling: Native fetch only rejects a promise during network failures.
+ * Extending the Error class ensures that HTTP codes like 404 or 500 throw catchable exceptions
+ * containing response context.
+ *
+ * - Response Generics (<TResponse>): Passing a generic parameter allows TypeScript to
+ * seamlessly cast response.json() into your expected data contract without manually typing as `MyDataType` everywhere
+ *
+ * - Body Serialization: The wrapper checks if the request body is a standard JavaScript object and stringifies
+ * it automatically, eliminating repetitive JSON.stringify(data) calls.
+ *
+ * - Fallback for Empty Responses: Added logic to handle status code 204 No Content to prevent
+ * the wrapper from crashing when running .json() on an empty body.
+ *
+ * - Per instance `request` `response` and `error` interceptors. By using `this.request`, JavaScript
+ * explicitly binds the network execution to whichever specific variable you created.
  * When you instantiate two separate clients, they don't share memory, variables, or configs
  *
  *  ### Benefits
- * `Proper Type Interception`: Designing your interceptors to allow asynchronous adjustments (Promise<IHttpClientOptions>) means your client can seamlessly handle complex workflows like waiting to refresh an expired OAuth security token before sending a request.
+ * - `Proper Type Interception`: Designing your interceptors to allow asynchronous adjustments
+ * (Promise<IHttpClientOptions>) means your client can seamlessly handle complex workflows
+ * like waiting to refresh an expired OAuth security token before sending a request.
  *
- * `Use of URLSearchParams`: Safely appending parameters and conditionally handling existing query markers (? vs &) shows you really thought through real-world API routing.
+ * - `Use of URLSearchParams`: Safely appending parameters and conditionally handling
+ * existing query markers (? vs &) shows you really thought through real-world API routing.
  *
- * `Resilient URL Cleanup`: Your regex line baseUrl.replace(/\/+$/, "") is a lifesaver. It completely eliminates accidental triple-slashes (https://api.com), which is one of the most common configuration bugs in frontend apps.
+ * - `Resilient URL Cleanup`: Your regex line baseUrl.replace(/\/+$/, "") is a lifesaver. It completely
+ * eliminates accidental triple-slashes (https://api.com), which is one of the most common
+ * configuration bugs in frontend apps.
  *
- * `Smart Content-Type Management`: Automatically assigning "application/json" for objects, but knowing to completely strip or ignore it for FormData or empty GET requests, is excellent. Many developers mess this up, causing file uploads or text bodies to break.
+ * - `Smart Content-Type Management`: Automatically assigning "application/json" for objects, but knowing
+ * to completely strip or ignore it for FormData or empty GET requests, is excellent.
+ * Many developers mess this up, causing file uploads or text bodies to break.
  * @module HttpX
  */
 

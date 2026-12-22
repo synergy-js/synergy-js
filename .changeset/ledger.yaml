@@ -1,0 +1,4 @@
+"@synergy-js/env-guard@0.1.1":
+  dir: packages/env-guard
+  intents:
+    - calm-trees-design

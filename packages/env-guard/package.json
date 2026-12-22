@@ -1,6 +1,6 @@
 {
 	"name": "@synergy-js/env-guard",
-	"version": "0.1.0-beta.0",
+	"version": "0.1.1",
 	"description": "",
 	"license": "MIT",
 	"repository": {
@@ -9,19 +9,10 @@
 		"directory": "packages/env-guard"
 	},
 	"scripts": {
-		"build": "wireit"
-	},
-	"wireit": {
-		"build": {
-			"clean": "if-file-deleted",
-			"command": "rs lib",
-			"files": [
-				"src/**/*.ts"
-			],
-			"output": [
-				"dist/**"
-			]
-		}
+		"env-guard-build": "bun --bun rslib",
+		"env-guard-test": "bun --bun rstest",
+		"clean:node": "rm -rf node_modules",
+		"clean:dist": "rm -rf dist"
 	},
 	"type": "module",
 	"exports": {
@@ -35,11 +26,11 @@
 		"README.md"
 	],
 	"devDependencies": {
-		"@rsdoctor/rspack-plugin": "catalog:",
+		"@rsdoctor/core": "catalog:",
+		"@rslib/core": "catalog:",
+		"@rstest/core": "catalog:",
 		"@types/bun": "catalog:",
 		"@types/node": "catalog:",
-		"rstack": "catalog:",
-		"typescript": "catalog:",
-		"wireit": "catalog:"
+		"typescript": "catalog:"
 	}
 }

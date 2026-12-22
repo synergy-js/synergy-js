@@ -1,5 +1,5 @@
 import { type Server } from "bun"
-import { afterAll, beforeAll, describe, expect, test } from "rstack/test"
+import { afterAll, beforeAll, describe, expect, it } from "@rstest/core"
 import { HttpClient, HttpError, HttpStatusCodes } from "../src"
 
 let server: Server<undefined>
@@ -46,12 +46,12 @@ beforeAll(() => {
 const httpClient = new HttpClient("http://localhost:5000")
 
 describe("HTTP Client", () => {
-	test("Fetches data from localhost", async () => {
+	it("Fetches data from localhost", async () => {
 		const result = await httpClient.get<{message: string}>("/api/test")
 		expect(result?.message).toBe("IT WORKED")
 	})
 	
-	test("Posts content to localhost", async () => {
+	it("Posts content to localhost", async () => {
 		interface User {
 			id: number
 			firstName: string
@@ -69,7 +69,7 @@ describe("HTTP Client", () => {
 		expect(result).toBe(201)
 	})
 	
-	test("Creates a response interceptor", () => {
+	it("Creates a response interceptor", () => {
 		httpClient.interceptors.response = (response, data) => {
 			if(response.ok) {
 				expect(data).toBeDefined()
@@ -78,7 +78,7 @@ describe("HTTP Client", () => {
 		}
 	})
 	
-	test("Creates a request interceptor and sets custom headers", async () => {
+	it("Creates a request interceptor and sets custom headers", async () => {
 		lastReceivedHeaders = null
 		httpClient.interceptors.request = (options) => {
 			options.headers = {
