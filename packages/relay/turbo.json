@@ -1,16 +1,12 @@
 {
 	"extends": ["//"],
 	"tasks": {
-		"tap-build": {
+		"chrono-bus-build": {
 			"cache": true,
-			"inputs": ["src/**"],
+			"dependsOn": ["^prism-build"],
 			"outputs": ["dist/**"]
 		},
-		"tap-test": {
-			"cache": false,
-			"persistent": true
-		},
-		"tap-playground": {
+		"chrono-bus-test": {
 			"cache": false,
 			"persistent": true
 		}
