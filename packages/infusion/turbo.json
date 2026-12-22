@@ -3,7 +3,6 @@
 	"tasks": {
 		"infusion-build": {
 			"cache": true,
-			"inputs": ["src/**"],
 			"outputs": ["dist/**"]
 		},
 		"infusion-test": {
