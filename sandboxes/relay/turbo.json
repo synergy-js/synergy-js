@@ -1,0 +1,10 @@
+{
+	"extends": ["//"],
+	"tasks": {
+		"chrono-bus-playground-dev": {
+			"cache": false,
+			"persistent": true,
+			"dependsOn": ["^chrono-bus-build"]
+		}
+	}
+}
