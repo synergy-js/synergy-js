@@ -3,7 +3,7 @@
 	"tasks": {
 		"env-guard-build": {
 			"cache": true,
-			"inputs": ["src"],
+			"outputLogs": "new-only",
 			"outputs": ["dist"]
 		},
 		"env-guard-test": {

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "rstack/test"
+import { describe, expect, it } from "@rstest/core"
 
 import { e, createEnv } from "../src"
 
@@ -8,7 +8,7 @@ const envVars = createEnv({
 	NODE_ENV: e.enum(["development", "production", "test"] as const),
 })
 
-describe("Typed Env", () => {
+describe("Env Guard", () => {
 	it("Reads environment variables from .env.test", () => {
 		expect(envVars.PORT).toBe(5555)
 		expect(envVars.NODE_ENV).toBe("test")
