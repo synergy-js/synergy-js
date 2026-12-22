@@ -1,0 +1,19 @@
+{
+	"extends": ["//"],
+	"tasks": {
+		"vite-playground-dev": {
+			"cache":false,
+			"persistent": true,
+			"dependsOn": ["^fusion-common-build", "^fusion-vite-build"]
+		},
+		"vite-playground-build": {
+			"cache": false,
+			"dependsOn": ["^fusion-common-build", "^fusion-vite-build"]
+		},
+		"vite-playground-preview": {
+			"cache":false,
+			"persistent": true,
+			"dependsOn": ["vite-playground-build"]
+		}
+	}
+}

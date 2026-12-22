@@ -1,0 +1,18 @@
+{
+	"extends": ["//"],
+	"tasks": {
+		"verdict-build": {
+			"cache": true,
+			"inputs": ["src/**"],
+			"outputs": ["dist"]
+		},
+		"verdict-test": {
+			"cache": false,
+			"persistent": true
+		},
+		"verdict-playground": {
+			"cache": false,
+			"persistent": true
+		}
+	}
+}

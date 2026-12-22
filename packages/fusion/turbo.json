@@ -1,0 +1,9 @@
+{
+	"extends": ["//"],
+	"tasks": {
+		"fusion-test": {
+			"cache": false,
+			"dependsOn": ["^fusion-common-build"]
+		}
+	}
+}

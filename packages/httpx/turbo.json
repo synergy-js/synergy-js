@@ -1,0 +1,14 @@
+{
+	"extends": ["//"],
+	"tasks": {
+		"httpx-build": {
+			"cache": true,
+			"inputs": ["src/**"],
+			"outputs": ["dist/**"]
+		},
+		"httpx-test": {
+			"cache": false,
+			"persistent": true
+		}
+	}
+}

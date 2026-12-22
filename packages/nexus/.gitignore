@@ -1,5 +1,4 @@
 dist
 node_modules
-coverage
-.wireit
+.turbo
 notes.md

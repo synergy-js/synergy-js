@@ -1,0 +1,18 @@
+{
+	"extends": ["//"],
+	"tasks": {
+		"tap-build": {
+			"cache": true,
+			"inputs": ["src/**"],
+			"outputs": ["dist/**"]
+		},
+		"tap-test": {
+			"cache": false,
+			"persistent": true
+		},
+		"tap-playground": {
+			"cache": false,
+			"persistent": true
+		}
+	}
+}
