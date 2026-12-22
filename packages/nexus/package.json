@@ -13,19 +13,10 @@
 		"README.md"
 	],
 	"scripts": {
-		"build": "wireit"
-	},
-	"wireit": {
-		"build": {
-			"clean": "if-file-deleted",
-			"command": "rs lib",
-			"files": [
-				"src/**/*.ts"
-			],
-			"output": [
-				"dist/**"
-			]
-		}
+		"nexus-build": "bun --bun rslib",
+		"nexus-test": "bun --bun rstest",
+		"clean:node": "rm -rf node_modules",
+		"clean:dist": "rm -rf dist"
 	},
 	"exports": {
 		".": {
@@ -45,11 +36,11 @@
 		"@synergy-js/infusion": "workspace:*"
 	},
 	"devDependencies": {
-		"@rsdoctor/rspack-plugin": "catalog:",
+		"@rsdoctor/core": "catalog:",
+		"@rslib/core": "catalog:",
+		"@rstest/core": "catalog:",
 		"@types/bun": "catalog:",
 		"@types/node": "catalog:",
-		"rstack": "catalog:",
-		"typescript": "catalog:",
-		"wireit": "catalog:"
+		"typescript": "catalog:"
 	}
 }
