@@ -4,9 +4,10 @@ import type { RecipeConfig, RecipeProps, VariantSchema } from "./types.ts"
 
 
 /**
+ * CVA / Vanilla-Extract style recipes compiled directly into atomic classes with strict TypeScript inference.
  *
- * @param {RecipeConfig<TVariants>} config
- * @returns {(props?: RecipeProps<TVariants>) => string}
+ * Every variant rule gets full atomic deduplication (prism-*), last-wins slot resolution
+ * (cx()), and strict TypeScript inference on variant props and defaultVariants
  * @example
  * ```ts
  * const button = createVariants({
@@ -46,7 +47,10 @@ import type { RecipeConfig, RecipeProps, VariantSchema } from "./types.ts"
  * <button class={button({ class: styles.extraMargin })}>Default Primary Sm</button>
  * ```
  */
-export const createVariants = <TVariants extends VariantSchema>(config: RecipeConfig<TVariants>): ((props?: RecipeProps<TVariants>) => string) => {
+export const createVariants = <TVariants extends VariantSchema>(
+	config: RecipeConfig<TVariants>
+): ((props?: RecipeProps<TVariants>) => string) => {
+
 	const baseClass = config.base ? createStyleSheet({base: config.base}).base : ""
 	const compiledVariants = {} as { [K in keyof TVariants]: Record<string, string> }
 	

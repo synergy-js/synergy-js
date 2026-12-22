@@ -50,8 +50,9 @@ const _collectBlock = (
 
 
 /**
- * @param {Record<T, StyleRule>} styles
- * @returns {Record<T, string>}
+ * Constructable Stylesheets `new CSSStyleSheet()` + `document.adoptedStyleSheets`
+ *
+ * Zero `<style>` tag DOM mutation overhead—rules go straight into the browser's native CSSOM sheet.
  * @example
  * ```ts
  * export const theme = createTokens({
@@ -75,12 +76,13 @@ const _collectBlock = (
  *
  * const styles = createStyleSheet({
  *   card: {
- *     "background-color": theme.colors.surface, // Autocompletes `theme.colors.*`!
+ *      // Autocompletes `theme.colors.*`
+ *     "background-color": theme.colors.surface,
  *     color: theme.colors.text,
  *     padding: theme.space.md,
  *     "border-radius": theme.radius.md,
  *   },
- * });
+ * })
  * ```
  */
 export const createStyleSheet = <T extends string>(styles: Record<T, StyleRule>): Record<T, string> => {

@@ -1,7 +1,18 @@
 {
 	"name": "@synergy-js/prism",
-	"version": "0.0.1",
+	"version": "0.1.0",
 	"type": "module",
+	"description": "Zero-overhead atomic CSS-in-JS engine built on constructable stylesheets (`CSSStyleSheet`), deterministic last-wins slot merging (`cx`), native CSS custom property tokens, and type-safe variant recipes.",
+	"keywords": ["atomic css", "css-in-js", "constructable stylesheets"],
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/synergy-js/synergy-js.git",
+		"directory": "packages/prism"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
@@ -13,34 +24,20 @@
 		"README.md"
 	],
 	"scripts": {
-		"build": "wireit"
-	},
-	"wireit": {
-		"build": {
-			"command": "rs lib",
-			"clean": "if-file-deleted",
-			"dependencies": [
-			],
-			"files": [
-				"src/**/*.ts"
-			],
-			"output": [
-				"dist/**"
-			]
-		}
+		"prism-build": "bun --bun rslib",
+		"prism-test": "bun --bun rstest",
+		"clean:node": "rm -rf node_modules",
+		"clean:dist": "rm -rf dist"
 	},
 	"dependencies": {
 		"csstype": "^3.2.3"
 	},
 	"devDependencies": {
-		"@rsdoctor/rspack-plugin": "catalog:",
+		"@rsdoctor/core": "catalog:",
+		"@rslib/core": "catalog:",
+		"@rstest/core": "catalog:",
 		"@types/bun": "catalog:",
 		"@types/node": "catalog:",
-		"rstack": "catalog:",
-		"typescript": "catalog:",
-		"wireit": "catalog:"
-	},
-	"publishConfig": {
-		"access": "public"
+		"typescript": "catalog:"
 	}
 }

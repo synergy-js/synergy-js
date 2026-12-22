@@ -1,4 +1,4 @@
-import { describe, expect, test } from "rstack/test"
+import { describe, expect, it } from "@rstest/core"
 
 // Lightweight CSSOM shim before importing `@synergy-js/css` (since `sheet.ts` initializes at module load)
 interface MockRule {
@@ -19,19 +19,19 @@ globalRecord.CSSStyleSheet = MockCSSStyleSheet
 globalRecord.document = {adoptedStyleSheets: [] as MockCSSStyleSheet[]}
 
 // Dynamic import after shim is attached
-const {createStyleSheet, cx, defineTokens, createTheme, createVariants} = await import("../src/index.js")
+const {createStyleSheet, cx, createTokens, createOverride, createVariants} = await import("../src/index.js")
 const {sheet} = await import("../src/sheet.js")
 
 const getInsertedRules = (): string[] =>
 	Array.from(sheet.cssRules).map((r) => r.cssText)
 
-describe("@synergy-js/css", () => {
-	test("attaches constructable CSSStyleSheet to document.adoptedStyleSheets", () => {
+describe("Prism", () => {
+	it("attaches constructable CSSStyleSheet to document.adoptedStyleSheets", () => {
 		const adopted = (document as unknown as {adoptedStyleSheets: unknown[]}).adoptedStyleSheets
 		expect(adopted).toContain(sheet)
 	})
 	
-	test("createStyleSheet generates atomic classes and deduplicates identical declarations", () => {
+	it("createStyleSheet generates atomic classes and deduplicates identical declarations", () => {
 		const countBefore = sheet.cssRules.length
 		
 		const s1 = createStyleSheet({
@@ -61,7 +61,7 @@ describe("@synergy-js/css", () => {
 		expect(rules).toContain(`.${colorB}{color:#ffffff}`)
 	})
 	
-	test("supports pseudo-selectors (&:hover, &:focus-visible) and descendant selectors (& > span)", () => {
+	it("supports pseudo-selectors (&:hover, &:focus-visible) and descendant selectors (& > span)", () => {
 		const styles = createStyleSheet({
 			btn: {
 				"background-color": "blue",
@@ -82,7 +82,7 @@ describe("@synergy-js/css", () => {
 		expect(rules).toContain(`.${childCls} > span{font-weight:700}`)
 	})
 	
-	test("supports @media rules and nested &:hover inside @media", () => {
+	it("supports @media rules and nested &:hover inside @media", () => {
 		const styles = createStyleSheet({
 			responsive: {
 				padding: "8px",
@@ -103,7 +103,7 @@ describe("@synergy-js/css", () => {
 		expect(rules).toContain(`@media (min-width: 768px){.${mediaHover}:hover{background-color:rebeccapurple}}`)
 	})
 	
-	test("cx() enforces deterministic last-wins overrides regardless of stylesheet insertion order", () => {
+	it("cx() enforces deterministic last-wins overrides regardless of stylesheet insertion order", () => {
 		// Insert `override` FIRST in stylesheet order
 		const first = createStyleSheet({
 			override: {
@@ -136,8 +136,8 @@ describe("@synergy-js/css", () => {
 		expect(tokens).not.toContain(baseHoverBg!)
 	})
 	
-	test("defineTokens() injects :root CSS variables and returns typed var(--syn-...) references", () => {
-		const tokens = defineTokens({
+	it("createTokens() injects :root CSS variables and returns typed var(--prism-...) references", () => {
+		const tokens = createTokens({
 			colors: {
 				surface: "#ffffff",
 				text: "#09090b",
@@ -147,34 +147,34 @@ describe("@synergy-js/css", () => {
 			},
 		})
 		
-		expect(tokens.colors.surface).toBe("var(--syn-colors-surface)")
-		expect(tokens.colors.text).toBe("var(--syn-colors-text)")
-		expect(tokens.space.md).toBe("var(--syn-space-md)")
+		expect(tokens.colors.surface).toBe("var(--prism-colors-surface)")
+		expect(tokens.colors.text).toBe("var(--prism-colors-text)")
+		expect(tokens.space.md).toBe("var(--prism-space-md)")
 		
 		const rules = getInsertedRules()
-		expect(rules).toContain(":root{--syn-colors-surface:#ffffff;--syn-colors-text:#09090b;--syn-space-md:16px}")
+		expect(rules).toContain(":root{--prism-colors-surface:#ffffff;--prism-colors-text:#09090b;--prism-space-md:16px}")
 	})
 	
-	test("createTheme() injects scoped .syn-theme-* variable overrides and returns the theme class", () => {
-		const tokens = defineTokens({
+	it("createToken() injects scoped .prism-theme-* variable overrides and returns the theme class", () => {
+		const tokens = createTokens({
 			palette: {
 				bg: "#fafafa",
 				fg: "#18181b",
 			},
 		})
 		
-		const darkClass = createTheme(tokens, {
+		const darkClass = createOverride( tokens,{
 			palette: {
 				bg: "#09090b",
-			},
+			}
 		})
 		
-		expect(darkClass).toMatch(/^syn-theme-[0-9a-z]+$/)
+		expect(darkClass).toMatch(/^prism-theme-[0-9a-z]+$/)
 		const rules = getInsertedRules()
-		expect(rules).toContain(`.${darkClass}{--syn-palette-bg:#09090b}`)
+		expect(rules).toContain(`.${darkClass}{--prism-palette-bg:#09090b}`)
 	})
 	
-	test("createVariants() applies base, defaultVariants, selected variants, and class overrides via cx()", () => {
+	it("createVariants() applies base, defaultVariants, selected variants, and class overrides via cx()", () => {
 		const button = createVariants({
 			base: {
 				display: "inline-flex",
