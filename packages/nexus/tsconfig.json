@@ -4,7 +4,8 @@
 		"rootDir": "./src",
 		"outDir": "./dist",
 		"declarationDir": "./dist",
-		"isolatedDeclarations": true
+		"isolatedDeclarations": true,
+		"types": ["bun", "node"]
 	},
 	"exclude": [
 		"tests",

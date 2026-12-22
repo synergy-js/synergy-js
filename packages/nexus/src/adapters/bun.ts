@@ -1,5 +1,5 @@
 import type { FetchHandler, ServerAdapter, ServerInstance } from "../types.ts"
-import type { Serve } from "bun"
+//import type { Serve } from "bun"
 
 export interface BunAdapterOptions {
 	port?: number
