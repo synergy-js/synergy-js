@@ -12,7 +12,6 @@ export default defineConfig({
 			},
 			source: {
 				entry: {
-					index: "src/**"
 				}
 			}
 		},
