@@ -6,8 +6,8 @@ import type { StoredEvent } from "../types.ts"
 export interface DevtoolsOptions {
 	/** Start with the drawer expanded (default: false) */
 	defaultOpen?: boolean
+	/** Expose bus on `window.__RELAY__` (default: true) */
 	exposeGlobal?: boolean
-
 }
 
 type DevtoolsTab = "events" | "groups" | "topics"
@@ -34,9 +34,11 @@ export const attachDevtools = (
 	}
 
 	if (options.exposeGlobal !== false) {
+		;(window as unknown as Record<string, unknown>).__CHRONO_BUS__ = bus
 	}
 
 	const host = el("div", { className: styles.host })
+	host.id = "relay-devtools"
 	const shadow = host.attachShadow({ mode: "open" })
 	adoptIn(shadow)
 
@@ -55,6 +57,7 @@ export const attachDevtools = (
 
 		if (!isOpen) {
 			const badges = [
+				el("span", { text: "⚡ relay" }),
 				el("span", { className: badge({ tone: "info" }), text: String(stats.historySize) }),
 			]
 			if (stats.deadLetterCount > 0) {
@@ -270,6 +273,7 @@ export const attachDevtools = (
 		const panel = el("div", { className: styles.panel }, [
 			el("div", { className: styles.header }, [
 				el("div", { className: styles.titleGroup }, [
+					el("span", { className: styles.title, text: "⚡ relay" }),
 					...tabs,
 				]),
 				el("div", { className: styles.controls }, controlButtons),
