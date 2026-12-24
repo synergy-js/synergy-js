@@ -2,55 +2,25 @@
 	"name": "@synergy-js/fusion",
 	"version": "0.1.0-beta.0",
 	"type": "module",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/synergy-js/synergy-js.git",
+		"directory": "packages/fusion"
+	},
 	"files": [
 		"dist",
 		"README.md"
 	],
 	"scripts": {
-		"build": "wireit",
-		"test": "rstest run"
-	},
-	"wireit": {
-		"build": {
-			"clean": "if-file-deleted",
-			"command": "rs lib",
-			"files": [
-				"src/**/*.ts"
-			],
-			"output": [
-				"dist/**"
-			],
-			"dependencies": [
-				"../verdict:build",
-				"../scribe:build"
-			]
-		}
-	},
-	"dependencies": {
-		"@synergy-js/scribe": "workspace:*",
-		"@synergy-js/verdict": "workspace:*",
-		"magic-string": "catalog:",
-		"oxc-parser": "catalog:"
+		"fusion-test": "bun test",
+		"clean:node": "rm -rf node_modules",
+		"clean:dist": "rm -rf dist"
 	},
 	"devDependencies": {
-		"@rsbuild/core": "catalog:",
-		"@rsdoctor/rspack-plugin": "catalog:",
-		"@rstest/adapter-rsbuild": "catalog:",
+		"@rstest/core": "catalog:",
+		"@synergy-js/fusion-vite": "workspace:*",
 		"@types/bun": "catalog:",
 		"@types/node": "catalog:",
-		"rstack": "catalog:",
-		"typescript": "catalog:",
-		"vite": "catalog:",
-		"wireit": "catalog:"
-	},
-	"exports": {
-		"./rsbuild": {
-			"types": "./dist/rsbuild/index.d.ts",
-			"import": "./dist/rsbuild/index.js"
-		},
-		"./vite": {
-			"types": "./dist/vite/index.d.ts",
-			"import": "./dist/vite/index.js"
-		}
+		"typescript": "catalog:"
 	}
 }

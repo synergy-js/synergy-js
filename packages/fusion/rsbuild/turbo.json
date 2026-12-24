@@ -1,0 +1,10 @@
+{
+	"extends": ["//"],
+	"tasks": {
+		"fusion-rsbuild-build": {
+			"cache": true,
+			"dependsOn": ["^fusion-common-build"],
+			"outputs": ["dist/**"]
+		}
+	}
+}

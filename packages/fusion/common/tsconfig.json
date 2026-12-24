@@ -1,0 +1,15 @@
+{
+	"extends": "../../../tsconfig.base.json",
+	"compilerOptions": {
+		"rootDir": "./src",
+		"outDir": "./dist",
+		"declarationDir": "./dist",
+		"checkJs": false,
+		"isolatedDeclarations": true,
+		"types": [
+			"node",
+			"bun"
+		]
+	},
+	"exclude": ["tests", "playground"]
+}

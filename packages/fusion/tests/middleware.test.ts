@@ -1,7 +1,7 @@
-import { describe, expect, it } from "rstack/test"
+import {describe, expect, it} from "bun:test"
 import { Readable } from "node:stream"
 import type { IncomingMessage, ServerResponse } from "node:http"
-import { useServerFnMiddleware } from "../src/common/middleware.ts"
+import { useServerFnMiddleware } from "../common/src/middleware.ts"
 
 const fixturePath = new URL("./fixtures/server-functions.ts", import.meta.url).href
 
@@ -35,7 +35,7 @@ const createRequest = (url: string, body = ""): IncomingMessage =>
 		method: "POST",
 		headers: {
 			host: "localhost",
-			"content-type": "application/json",
+			"content-type": "application/json;charset=utf-8",
 		},
 	}) as IncomingMessage
 
