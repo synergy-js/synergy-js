@@ -1,12 +1,16 @@
 {
 	"extends": ["//"],
 	"tasks": {
-		"relay-build": {
+		"tap-build": {
 			"cache": true,
-			"dependsOn": ["^prism-build"],
+			"inputs": ["src/**"],
 			"outputs": ["dist/**"]
 		},
-		"relay-test": {
+		"tap-test": {
+			"cache": false,
+			"persistent": true
+		},
+		"tap-playground": {
 			"cache": false,
 			"persistent": true
 		}

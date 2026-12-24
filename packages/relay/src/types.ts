@@ -2,8 +2,6 @@ import type { EventEngine } from "./engine.ts"
 
 export type Listener<T = unknown> = (payload: T, meta: EventMeta) => void | Promise<void>
 
-export type EventHookMap = Record<string, Listener<any> | Listener<any>[] | undefined>
-
 export type Responder<TReq = unknown, TRes = unknown> = (
 	payload: TReq,
 	meta: EventMeta,
@@ -61,15 +59,3 @@ export interface OnOptions extends ConsumerOptions {
 	engine?: EventEngine
 }
 
-
-export interface OffsetStore {
-	get(group: string): number | undefined
-	set(group: string, offset: number): void
-	delete?(group: string): void
-}
-
-export interface EventEngineOptions {
-	maxHistory?: number
-	maxDeadLetters?: number
-	offsetStore?: OffsetStore
-}

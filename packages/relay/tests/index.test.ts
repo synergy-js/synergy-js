@@ -1,5 +1,3 @@
-import {describe, it, expect } from "bun:test"
-
 import {EventEngine, RingBuffer, On, type EventMeta, Retry} from "../src"
 
 describe("RingBuffer", () => {
