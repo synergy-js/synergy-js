@@ -1,12 +1,35 @@
-# SynergyJS
-
-TypeScript libraries for building web applications: fine-grained reactivity, dependency injection, RPC, HTTP, validation, logging, styling, and the build tooling that ties them together. Packages are published under the `@synergy-js/*` scope.
+<div align="center">
+<h1>SynergyJS</h1>
+  <img src="./assets/logo.png" alt="SynergyJS Logo" />
+  <p style="font-size: 18px">
+    TypeScript libraries for building web applications with fine-grained reactivity, dependency injection, RPC, HTTP, validation, logging, and styling.
+  </p>
+</div>
 
 ## Packages
 
+```text
+synergy-js/
+├── packages/
+│   ├── env-guard/
+│   ├── fusion/
+│   ├── httpx/
+│   ├── infusion/
+│   ├── prism/
+│   ├── relay/
+│   ├── scribe/
+│   └── verdict/
+└── playgrounds/
+    ├── nexus/
+    ├── relay/
+    ├── rsbuild/
+    └── vite/
+```
+
 ### `@synergy-js/env-guard` — `packages/env-guard`
 
-Type-safe validation of `process.env` through a small, composable schema API. `createEnv` returns a proxied object that parses values on access, so invalid configuration fails fast with clear errors.
+Type-safe validation of `process.env` through a small, composable schema API. `createEnv` 
+returns a proxied object that parses values on access, so invalid configuration fails fast with clear errors.
 
 - `e.string()`, `e.number()`, `e.boolean()`, `e.enum()` and `e.array()` builders
 - Immutable refinements with `.refine()`, `.default()`, `.optional()` and `.error()`
@@ -41,7 +64,7 @@ A lightweight, type-safe dependency injection container for TypeScript and JavaS
 - Class/value/factory providers, multi-providers and `onDestroy()` cleanup
 - Circular-dependency detection and pluggable context resolvers (e.g. `AsyncLocalStorage`)
 
-### `@synergy-js/kinetic` — `packages/kinetic`
+### `@synergy-js/lattice` — [lattice repo](https://github.com/synergy-js/lattice.git)
 
 A fine-grained DOM JSX runtime and client-side router built on `@synergy-js/signals`. Components are setup functions that run once; DOM updates are driven by reactive effects rather than re-rendering.
 
@@ -61,25 +84,17 @@ A small fetch-based RPC framework: declare routes with decorators on controller 
 
 ### `@synergy-js/prism` — `packages/prism`
 
-An atomic CSS-in-JS engine with runtime theming and variant support.
+Zero-overhead atomic CSS-in-JS engine built on constructable stylesheets (`CSSStyleSheet`), 
+deterministic last-wins slot merging (`cx`), native CSS custom property tokens, and type-safe variant recipes.
 
-- True atomic deduplication: each declaration is written to the stylesheet once as a `syn-*` class
-- Constructable stylesheets (`adoptedStyleSheets`) instead of `<style>` tag mutations
-- `cx()` with deterministic last-wins slot resolution for conflicting classes
-- `defineTokens()` emits native CSS custom properties; `createVariants()` provides CVA-style recipes
-- Full `csstype`-based autocomplete for properties, values and pseudo-selectors
-
-### `@synergy-js/rsbuild-plugin-kinetic` — `packages/rsbuild-plugin-kinetic`
-
-The Rsbuild/Rspack companion for Kinetic: configures the automatic JSX runtime and adds a pre-loader that rewrites `.tsx` files into fine-grained reactive DOM updates.
-
-- Exports `jsxrPlugin()`
-- Wires SWC's automatic runtime to Kinetic's JSX entry points
-- Rewrites JSX props/children into getter thunks so reactivity survives compilation
-- Also exposes `./jsx-runtime` and `./jsx-dev-runtime` type/runtime entry points
+- **Atomic Deduplication (`atomCache`)**: Each unique declaration (e.g. `background-color:red`) is inserted into the stylesheet once (`prism-0`, `prism-1`, ...) and reused across every component—keeping stylesheet size O(unique declarations) instead of O(components).
+- **Constructable Stylesheets (`document.adoptedStyleSheets`)**: Rules are injected directly into a shared native `CSSStyleSheet` instance with zero `<style>` tag DOM mutations.
+- **Deterministic Last-Wins Merging (`cx`)**: Tracks property slots (`prism-0 -> "background-color"`, `":hover|background-color"`, `"@media ...|padding"`) so later classes reliably override earlier ones regardless of CSSOM insertion order.
+- **Zero-Runtime Design Tokens (`createTokens` & `createOverride`)**: Emits `:root` CSS variables (`--prism-*`) and scoped `.prism-theme-*` override classes so theme switching happens natively in CSS.
+- **Type-Safe Variant Recipes (`createVariants`)**: CVA / Vanilla-Extract style recipes compiled directly into atomic classes with strict TypeScript inference.
+- **Full `csstype` Autocomplete**: Supports hyphenated CSS properties, custom properties (`--*`), pseudo-selectors (`&:hover`, `&:focus-visible`, etc.), and nested `@media` / at-rules.
 
 ### `@synergy-js/scribe` — `packages/scribe`
-
 A structured logger with named child contexts and pluggable transports.
 
 - `trace`/`debug`/`info`/`warn`/`error` levels and `Scribe.child()` context scopes
@@ -87,23 +102,18 @@ A structured logger with named child contexts and pluggable transports.
 - Color helpers and live-line output utilities
 - Typed `LogPayload` / `LogTransport` interfaces for custom transports
 
-### `@synergy-js/signals` — `packages/signals`
 
-A zero-dependency, fine-grained reactivity system for TypeScript and JavaScript.
+### `@synergy-js/relay` — `packages/relay`
 
-- `createSignal`, `createMemo`, `createEffect` with automatic dependency tracking and `batch()`
-- Proxy-based deep stores via `createStore` and race-safe `createResource` for async data
-- Ownership/cleanup (`runWithOwner`, `onCleanup`) and typed context (`createBaseContext`, `useContext`)
-- Built entirely on standard JS primitives (`Set`, `Map`, `WeakMap`, `Proxy`, `Symbol`)
+Zero-dependency async event bus, stream engine, and plugin hook runner—combining Kafka-style replayable sequence offsets, NATS-style request/reply RPC, native `for await...of` async streams, and TC39 Stage 3 decorators in ~250 lines of TypeScript.
 
-### `@synergy-js/tap` — `packages/tap`
-
-Runtime-neutral async lifecycle hooks and plugin infrastructure for libraries and apps.
-
-- Typed hook maps and a shared, typed context object
-- Sequential `callHook` and parallel `callParallel` dispatch
-- `definePlugin()` helper with full autocomplete over hooks and context
-- Per-hook `beforeEach`/`afterEach` profiling with no runtime dependencies
+- **Wildcard Pub/Sub & Plugin Hooks**: Subscribe to exact events (`"order:created"`), wildcard namespaces (`"order:*"`, `"*"`), or batch-register plugin lifecycles with `onMany()`.
+- **Parallel & Sequential Execution**: Dispatch handlers concurrently with `emit()` or strictly in registration order with `emitSerial()` for middleware and compiler passes.
+- **Kafka-Style Consumer Groups & Replay**: Bounded `RingBuffer` history with automatic consumer offset tracking (`{ group, fromBeginning }`) so late or restarted workers catch up without duplicate processing.
+- **Native `for await...of` Async Streams**: Consume live and replayed events with natural `if`, `try/catch`, and `break` control flow—replacing RxJS operator chains.
+- **NATS-Style Request / Reply RPC**: Send typed requests over the bus with `request()` and handle them via `respond()` or `@Respond()` with built-in timeouts.
+- **Dead-Letter Queue (`$dead-letter`)**: Handler failures never crash emitters; errors are isolated, emitted on `"$dead-letter"`, and stored for inspection or re-driving via `retryDeadLetters()`.
+- **Stage 3 Method Decorators**: Declarative `@On`, `@Respond`, `@Retry`, and `@Debounce` class method decorators out of the box.s
 
 ### `@synergy-js/verdict` — `packages/verdict`
 
@@ -115,17 +125,22 @@ Rust-inspired `Ok`/`Err` result handling with batteries included for resilient a
 - Escape hatches: `toTuple()`, `toNullable()`, `filter()` and other ergonomic helpers
 
 ## Contributing
-
 1. Fork or branch from `main`.
 2. Ensure tests and builds pass for affected packages.
-3. Follow [Conventional Commits](https://conventionalcommits.org) (`feat(kinetic): ...`, `fix(verdict): ...`).
+3. Follow [Conventional Commits](https://conventionalcommits.org) (`feat(nexus): ...`, `fix(verdict): ...`).
+4. For further details, please see [Contributions](./CONTRIBUTING.md)
 
-## License
+## Code of Conduct
+Please review the [code of conduct](./CODE_OF_CONDUCT.md)
 
-[MIT](./LICENSE.md)
 
 ## Acknowledgements
+[Rsbuild](https://rsbuild.rs/)
 
-[Rstack](https://rstack.rs) (`rsbuild, rstest, rslib`)
+[Rslib](https://rslib.rs/)
 
-[Wireit](https://github.com/google/wireit)
+[Rstest](https://rstest.rs/)
+
+[NestJs](https://nestjs.com/)
+
+[Angular](https://angular.dev)
