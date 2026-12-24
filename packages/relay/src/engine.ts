@@ -1,9 +1,10 @@
+import {tryAsync, ResultAsync, type AppError, err} from "@synergy-js/verdict"
 import { RingBuffer } from "./ring-buffer.ts"
 import type {
 	ConsumerOptions,
-	DeadLetterEvent, EventHookMap,
+	DeadLetterEvent, EventEngineOptions, EventHookMap,
 	EventMeta,
-	Listener,
+	Listener, OffsetStore,
 	ReplayFilter,
 	RequestOptions,
 	Responder,
@@ -11,52 +12,95 @@ import type {
 	StreamOptions,
 } from "./types.ts"
 
+/**
+ * NATS-Style Multi-Level Wildcards (* Single Token vs. > Multi-Level Tail)
+ *
+ * In NATS, subjects are split into tokens by . or : (we can support both . and : seamlessly):
+ * - `* (Single-token wildcard)`: Matches exactly one segment (order.*.created matches
+ * `order.us.created` and `order.eu.created`, but not `order.us.west.created`).
+ *
+ * - `> (Greedy multi-level tail wildcard)`: Matches one or more trailing segments
+ * (order.> matches `order.created`, `order.us.created`, and `order.us.west.created`).
+ *
+ * - `Backwards compatibility`: Keep pattern === "*" matching everything and trailing foo:* working just like before.
+ * */
 const matchesTopic = (pattern: string, event: string): boolean => {
-	if (pattern === "*" || pattern === event) return true
-	if (pattern.endsWith("*")) {
+	if (pattern === "*" || pattern === ">" || pattern === event) {
+		return true
+	}
+
+	// Legacy trailing "prefix:*" support
+	if (pattern.endsWith(":*") && !pattern.includes(".")) {
 		return event.startsWith(pattern.slice(0, -1))
 	}
-	return false
+
+	const pTokens = pattern.split(/[.:]/)
+	const eTokens = event.split(/[.:]/)
+
+	for (let i = 0; i < pTokens.length; i++) {
+		const p = pTokens[i]
+		// ">" must be the last token and matches 1 or more remaining segments
+		if (p === ">") {
+			return i === pTokens.length - 1 && eTokens.length > i
+		}
+		if (i >= eTokens.length) {
+			return false
+		}
+		if (p !== "*" && p !== eTokens[i]) {
+			return false
+		}
+	}
+
+	return pTokens.length === eTokens.length
 }
 
 export class EventEngine {
-	private listeners = new Map<string, Set<Listener>>()
-	private responders = new Map<string, Responder<any, any>>()
-	private offsets = new Map<string, number>()
-	private history: RingBuffer<StoredEvent>
-	private deadLetters: RingBuffer<DeadLetterEvent>
-	private seq = 0
+	private _listeners = new Map<string, Set<Listener>>()
+	private _responders = new Map<string, Responder<any, any>>()
+	private _offsets = new Map<string, number>()
+	private _offsetStore?: OffsetStore
+	private _history: RingBuffer<StoredEvent>
+	private _deadLetters: RingBuffer<DeadLetterEvent>
+	private _seq = 0
 
-	constructor(maxHistory = 1000, maxDeadLetters = 200) {
-		this.history = new RingBuffer<StoredEvent>(maxHistory)
-		this.deadLetters = new RingBuffer<DeadLetterEvent>(maxDeadLetters)
+	constructor(optionsOrHistory: number | EventEngineOptions = 1000, maxDeadLetters = 200) {
+		const opts = typeof optionsOrHistory === "number"
+			? { maxHistory: optionsOrHistory, maxDeadLetters }
+			: optionsOrHistory
+
+		this._history = new RingBuffer<StoredEvent>(opts.maxHistory ?? 1000)
+		this._deadLetters = new RingBuffer<DeadLetterEvent>(opts.maxDeadLetters ?? 200)
+		this._offsetStore = opts.offsetStore
 	}
 
 	/** Subscribe to an exact event or wildcard pattern (e.g. "user:*", "*"). */
 	on<T = unknown>(pattern: string, fn: Listener<T>, options?: ConsumerOptions): () => void {
-		let set = this.listeners.get(pattern)
+		let set = this._listeners.get(pattern)
 		if (!set) {
 			set = new Set()
-			this.listeners.set(pattern, set)
+			this._listeners.set(pattern, set)
 		}
 
 		const group = options?.group
 		const wrapped: Listener = async (payload, meta) => {
 			if (group) {
-				const lastOffset = this.offsets.get(group) ?? 0
+				const lastOffset = this.getOffset(group)
 				if (meta.id <= lastOffset) return
 			}
 			await fn(payload as T, meta)
 			if (group) {
-				const current = this.offsets.get(group) ?? 0
-				if (meta.id > current) this.offsets.set(group, meta.id)
+				const current = this._offsets.get(group) ?? 0
+				if (meta.id > current) {
+					this._offsets.set(group, meta.id)
+					this._offsetStore?.set(group, meta.id)
+				}
 			}
 		}
 
 		set.add(wrapped)
 
 		if (options?.fromBeginning) {
-			const minId = group ? (this.offsets.get(group) ?? 0) + 1 : 1
+			const minId = group ? (this._offsets.get(group) ?? 0) + 1 : 1
 			void this.catchUp(pattern, minId, wrapped)
 		}
 
@@ -79,50 +123,73 @@ export class EventEngine {
 		topic: string,
 		handler: Responder<TReq, TRes>,
 	): () => void {
-		this.responders.set(topic, handler)
+		this._responders.set(topic, handler)
 		return () => {
-			if (this.responders.get(topic) === handler) {
-				this.responders.delete(topic)
+			if (this._responders.get(topic) === handler) {
+				this._responders.delete(topic)
 			}
 		}
 	}
 
 	/**
-	 * NATS-style RPC: Send a request over the bus and await the responder's return value.
+	 * NATS-style RPC
+	 *
+	 * Send a request over the bus and return a `Verdict` `ResultAsync<TRes, AppError>`.
+	 * Supports direct `await`, `.toTuple()`, `.unwrapOr()`, and fluent `.map()` / `.andThen()` chaining.
 	 */
-	async request<TReq = unknown, TRes = unknown>(
+	request<TReq = unknown, TRes = unknown>(
 		topic: string,
 		payload?: TReq,
 		options?: RequestOptions,
-	): Promise<TRes> {
-		const handler = this.responders.get(topic)
+	): ResultAsync<TRes, AppError> {
+		const handler = this._responders.get(topic)
 		if (!handler) {
-			throw new Error(`No responder registered for topic "${topic}"`)
+			return ResultAsync.fromResult(
+				err({
+					code: "NO_RESPONDER",
+					message: `No responder registered for topic "${topic}"`,
+				}),
+			)
 		}
 
 		const timeoutMs = options?.timeoutMs ?? 5000
 		const meta: EventMeta = {
-			id: ++this.seq,
+			id: ++this._seq,
 			event: topic,
 			timestamp: Date.now(),
-			correlationId: `req_${this.seq}`,
+			correlationId: `req_${this._seq}`,
 		}
-		this.history.push({ meta, payload })
+		this._history.push({ meta, payload })
 
-		let timer: ReturnType<typeof setTimeout> | undefined
-		try {
-			return await Promise.race([
-				Promise.resolve(handler(payload, meta)),
-				new Promise<never>((_, reject) => {
-					timer = setTimeout(
-						() => reject(new Error(`Request "${topic}" timed out after ${timeoutMs}ms`)),
-						timeoutMs,
-					)
-				}),
-			])
-		} finally {
-			if (timer) clearTimeout(timer)
-		}
+		const signal = AbortSignal.timeout(timeoutMs)
+
+		return tryAsync(
+			() =>
+				Promise.race([
+					Promise.resolve(handler(payload, meta)),
+					new Promise<never>((_, reject) => {
+						signal.addEventListener(
+							"abort",
+							() => reject(new DOMException(`Request "${topic}" timed out after ${timeoutMs}ms`, "TimeoutError")),
+							{ once: true },
+						)
+					}),
+				]),
+			{
+				mapError: (cause): AppError =>
+					cause instanceof DOMException && cause.name === "TimeoutError"
+						? {
+							code: "REQUEST_TIMEOUT",
+							message: `Request "${topic}" timed out after ${timeoutMs}ms`,
+							cause,
+						}
+						: {
+							code: "REQUEST_FAILED",
+							message: cause instanceof Error ? cause.message : String(cause),
+							cause,
+						},
+			},
+		)
 	}
 
 	/**
@@ -186,16 +253,16 @@ export class EventEngine {
 	 * (replaces `tap.callHook` for ordered plugin/middleware pipelines).
 	 */
 	async emitSerial<T = unknown>(event: string, payload?: T): Promise<EventMeta> {
-		const meta: EventMeta = { id: ++this.seq, event, timestamp: Date.now() }
-		this.history.push({ meta, payload })
+		const meta: EventMeta = { id: ++this._seq, event, timestamp: Date.now() }
+		this._history.push({ meta, payload })
 		await this.dispatchSerial(event, payload, meta)
 		return meta
 	}
 
 	/** Emit an event to all matching listeners and record it in the ring buffer. */
 	async emit<T = unknown>(event: string, payload?: T): Promise<EventMeta> {
-		const meta: EventMeta = { id: ++this.seq, event, timestamp: Date.now() }
-		this.history.push({ meta, payload })
+		const meta: EventMeta = { id: ++this._seq, event, timestamp: Date.now() }
+		this._history.push({ meta, payload })
 		await this.dispatch(event, payload, meta)
 		return meta
 	}
@@ -223,10 +290,12 @@ export class EventEngine {
 	}
 	/** Re-fire historical events from the ring buffer through current matching listeners. */
 	async replay(filter?: ReplayFilter): Promise<number> {
-		let matches = this.history.toArray().filter((entry) => {
-			if (filter?.event && !matchesTopic(filter.event, entry.meta.event)) return false
-			if (filter?.sinceId !== undefined && entry.meta.id < filter.sinceId) return false
-			return true
+		let matches = this._history.toArray().filter((entry) => {
+			if (filter?.event && !matchesTopic(filter.event, entry.meta.event)) {
+				return false
+			}
+			return !(filter?.sinceId !== undefined && entry.meta.id < filter.sinceId);
+
 		})
 		if (filter?.limit !== undefined && filter.limit >= 0) {
 			matches = matches.slice(-filter.limit)
@@ -239,13 +308,13 @@ export class EventEngine {
 
 	/** Inspect failed events captured in the dead-letter ring buffer. */
 	inspectDeadLetters(): readonly DeadLetterEvent[] {
-		return this.deadLetters.toArray()
+		return this._deadLetters.toArray()
 	}
 
 	/** Re-emit all buffered dead-letter events and clear the dead-letter queue. */
 	async retryDeadLetters(): Promise<number> {
-		const failed = this.deadLetters.toArray()
-		this.deadLetters.clear()
+		const failed = this._deadLetters.toArray()
+		this._deadLetters.clear()
 		for (const entry of failed) {
 			await this.dispatch(entry.originalMeta.event, entry.payload, {
 				...entry.originalMeta,
@@ -256,40 +325,42 @@ export class EventEngine {
 	}
 
 	getOffset(group: string): number {
-		return this.offsets.get(group) ?? 0
+		return this._offsets.get(group) ?? this._offsetStore?.get(group) ?? 0
 	}
 
 	resetOffset(group: string): void {
-		this.offsets.delete(group)
+		this._offsets.delete(group)
+		this._offsetStore?.delete?.(group)
 	}
 
 	inspect(): readonly StoredEvent[] {
-		return this.history.toArray()
+		return this._history.toArray()
 	}
 
 	clearHistory(): void {
-		this.history.clear()
+		this._history.clear()
 	}
 
-	/** Snapshot of active topics, RPC responders, and consumer group offsets for DevTools. */
+	/** Snapshot of active topics, RPC _responders, and consumer group _offsets for DevTools. */
 	stats() {
 		return {
-			seq: this.seq,
-			historySize: this.history.size,
-			deadLetterCount: this.deadLetters.size,
-			topics: Array.from(this.listeners.entries()).map(([pattern, set]) => ({
+			seq: this._seq,
+			historySize: this._history.size,
+			deadLetterCount: this._deadLetters.size,
+			topics: Array.from(this._listeners.entries()).map(([pattern, set]) => ({
 				pattern,
 				subscribers: set.size,
 			})),
-			responders: Array.from(this.responders.keys()),
-			offsets: Object.fromEntries(this.offsets),
+			responders: Array.from(this._responders.keys()),
+			offsets: Object.fromEntries(this._offsets),
 		}
 	}
 
 	private async catchUp(pattern: string, minId: number, listener: Listener): Promise<void> {
-		const missed = this.history
+		const missed = this._history
 			.toArray()
 			.filter((entry) => entry.meta.id >= minId && matchesTopic(pattern, entry.meta.event))
+
 		for (const entry of missed) {
 			await listener(entry.payload, { ...entry.meta, replayed: true })
 		}
@@ -297,8 +368,10 @@ export class EventEngine {
 
 	private async dispatch(event: string, payload: unknown, meta: EventMeta): Promise<void> {
 		const tasks: Array<Promise<void>> = []
-		for (const [pattern, set] of this.listeners) {
-			if (set.size === 0 || !matchesTopic(pattern, event)) continue
+		for (const [pattern, set] of this._listeners) {
+			if (set.size === 0 || !matchesTopic(pattern, event)) {
+				continue
+			}
 			for (const fn of set) {
 				tasks.push(
 					Promise.resolve()
@@ -311,9 +384,9 @@ export class EventEngine {
 								error,
 								failedAt: Date.now(),
 							}
-							this.deadLetters.push(dlqEntry)
+							this._deadLetters.push(dlqEntry)
 							return this.dispatch("$dead-letter", dlqEntry, {
-								id: ++this.seq,
+								id: ++this._seq,
 								event: "$dead-letter",
 								timestamp: Date.now(),
 							})
@@ -326,22 +399,26 @@ export class EventEngine {
 		}
 	}
 	private async dispatchSerial(event: string, payload: unknown, meta: EventMeta): Promise<void> {
-		for (const [pattern, set] of this.listeners) {
-			if (set.size === 0 || !matchesTopic(pattern, event)) continue
+		for (const [pattern, set] of this._listeners) {
+			if (set.size === 0 || !matchesTopic(pattern, event)) {
+				continue
+			}
 			for (const fn of set) {
 				try {
 					await fn(payload, meta)
 				} catch (error) {
-					if (event === "$dead-letter") continue
+					if (event === "$dead-letter") {
+						continue
+					}
 					const dlqEntry: DeadLetterEvent = {
 						originalMeta: meta,
 						payload,
 						error,
 						failedAt: Date.now(),
 					}
-					this.deadLetters.push(dlqEntry)
+					this._deadLetters.push(dlqEntry)
 					await this.dispatch("$dead-letter", dlqEntry, {
-						id: ++this.seq,
+						id: ++this._seq,
 						event: "$dead-letter",
 						timestamp: Date.now(),
 					})

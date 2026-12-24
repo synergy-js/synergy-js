@@ -1,5 +1,5 @@
 {
-	"name": "@synergy-js/chrono-bus",
+	"name": "@synergy-js/relay",
 	"version": "0.1.0",
 	"description": "Zero-dependency async event bus, stream engine, and plugin hook runner with Kafka-style consumer offsets, NATS request/reply RPC, dead-letter queues, and built-in DevTools.",
 	"keywords": [
@@ -21,11 +21,11 @@
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/synergy-js/synergy-js.git",
-		"directory": "packages/chrono-bus"
+		"directory": "packages/relay"
 	},
 	"scripts": {
-		"chrono-bus-build": "rslib",
-		"chrono-bus-test": "bun --bun rstest",
+		"relay-build": "rslib",
+		"relay-test": "bun rstest",
 		"clean:node": "rm -rf node_modules",
 		"clean:dist": "rm -rf dist"
 	},
@@ -44,6 +44,9 @@
 		"dist",
 		"README.md"
 	],
+	"dependencies": {
+		"@synergy-js/verdict": "workspace:*"
+	},
 	"devDependencies": {
 		"@rsdoctor/core": "catalog:",
 		"@rslib/core": "catalog:",

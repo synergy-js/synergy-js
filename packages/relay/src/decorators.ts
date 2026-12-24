@@ -1,5 +1,6 @@
 import {EventEngine, events} from "./engine.ts"
 import type {EventMeta, OnOptions} from "./types.ts"
+import { tryAsync, type RetryOptions } from "@synergy-js/verdict"
 
 /**
  * Subscribes the method to `pattern` (exact or wildcard like "order:*")
@@ -16,32 +17,33 @@ export function On<T = unknown>(pattern: string, optionsOrEngine?: EventEngine |
 		context: ClassMethodDecoratorContext<This>,
 	): void {
 		context.addInitializer(function () {
-			engine.on(pattern, method.bind(this) as (payload: unknown, meta: EventMeta) => void | Promise<void>, consumerOptions)
+			engine.on(pattern, method.bind(this) as (
+				payload: unknown, meta: EventMeta) => void | Promise<void>, consumerOptions,
+			)
 		})
 	}
 }
 
 /**
- * Retries an async handler with backoff on failure.
+ * Retries an async handler with backoff and optional jitter via `@synergy-js/verdict`.
+ * Accepts `(attempts, delayMs)` or a full `RetryOptions` object.
  */
-export function Retry(attempts = 3, delayMs = 100) {
+export function Retry(attemptsOrOptions: number | Omit<RetryOptions, "mapError"> = 3, delayMs = 100) {
+	const options: Omit<RetryOptions, "mapError"> =
+		typeof attemptsOrOptions === "number"
+			? { attempts: attemptsOrOptions, delayMs }
+			: attemptsOrOptions
+
 	return function <This, Args extends unknown[], Return>(
 		method: (this: This, ...args: Args) => Promise<Return>,
 		_context: ClassMethodDecoratorContext<This>,
 	) {
 		return async function (this: This, ...args: Args): Promise<Return> {
-			let lastError: unknown
-			for (let i = 0; i < attempts; i++) {
-				try {
-					return await method.apply(this, args)
-				} catch (err) {
-					lastError = err
-					if (i < attempts - 1) {
-						await new Promise((r) => setTimeout(r, delayMs))
-					}
-				}
+			const res = await tryAsync(() => method.apply(this, args), options)
+			if (res.isOk()) {
+				return res.value
 			}
-			throw lastError
+			throw res.error.cause ?? res.error
 		}
 	}
 }
@@ -60,7 +62,9 @@ export function Debounce(waitMs = 100) {
 		return function (this: This, ...args: Args): TReturn {
 			const key = this as object
 			const existing = timers.get(key)
-			if (existing) clearTimeout(existing)
+			if (existing) {
+				clearTimeout(existing)
+			}
 
 			timers.set(
 				key,
@@ -74,7 +78,6 @@ export function Debounce(waitMs = 100) {
 		}
 	}
 }
-
 
 
 /**

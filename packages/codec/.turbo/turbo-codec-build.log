@@ -1,0 +1,10 @@
+$ rslib
+[1m[36mRslib v1.1.3
+[39m[22m
+[1m[36minfo   [39m[22m build started...
+[1m[32mready  [39m[22m built in [1m0.04s[22m
+[1m[36mstart  [39m[22m generating declaration files... [2m(codec)[22m
+[1m[32mready  [39m[22m declaration files generated with tsgo in [1m0.12[22m s [2m(codec)[22m
+
+[33m5[39m files generated in [36mdist[39m, [35mtotal:[39m 13.8 kB [2m(codec)[22m
+

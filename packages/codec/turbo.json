@@ -1,0 +1,14 @@
+{
+	"extends": ["//"],
+	"tasks": {
+		"codec-build": {
+			"cache": true,
+			"dependsOn": ["^verdict-build"],
+			"outputs": ["dist"]
+		},
+		"codec-test": {
+			"cache": false,
+			"persistent": true
+		}
+	}
+}

@@ -1,0 +1,16 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"compilerOptions": {
+		"rootDir": "./src",
+		"outDir": "./dist",
+		"declarationDir": "./dist",
+		"isolatedDeclarations": false,
+		"types": ["node", "bun"]
+	},
+	"exclude": [
+		"build.ts",
+		"tests",
+		"playground",
+		"rslib.config.ts"
+	]
+}

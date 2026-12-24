@@ -4,7 +4,7 @@ import {RsdoctorRspackPlugin} from "@rsdoctor/core"
 export default defineConfig({
 	lib: [
 		{
-			id: "chrono-bus",
+			id: "relay",
 			bundle: false,
 			format: "esm",
 			syntax: "esnext",

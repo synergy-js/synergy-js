@@ -1,12 +1,12 @@
 {
 	"extends": ["//"],
 	"tasks": {
-		"chrono-bus-build": {
+		"relay-build": {
 			"cache": true,
 			"dependsOn": ["^prism-build"],
 			"outputs": ["dist/**"]
 		},
-		"chrono-bus-test": {
+		"relay-test": {
 			"cache": false,
 			"persistent": true
 		}
