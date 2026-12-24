@@ -3,7 +3,7 @@ import { defineConfig } from "@rslib/core"
 export default defineConfig({
 	lib: [
 		{
-			id: "env-guard",
+			id: "fusion-common",
 			bundle: false,
 			format: "esm",
 			syntax: "esnext",

@@ -1,6 +1,6 @@
-import { type RsbuildMiddlewares } from "@rsbuild/core"
 import { type IncomingMessage, ServerResponse } from "node:http"
 import { useDevServerFnHandler } from "./utils.ts"
+import type {MiddlewareServer} from "./types.ts"
 
 /**
  * Transforms a standard Node.js `IncomingMessage` into a WinterTC compatible `Request` object
@@ -29,40 +29,46 @@ export const nodeToWtcRequest = (req: IncomingMessage): Request => {
  * @param {ServerResponse} res
  * @returns {Promise<void>}
  */
-export const wtcToNodeResponse = async (webResponse: Response, res: ServerResponse): Promise<void> => {
+export const wtcToNodeResponse = async (
+	webResponse: Response,
+	res: ServerResponse
+): Promise<void> => {
 	res.writeHead(webResponse.status, Object.fromEntries(webResponse.headers.entries()))
 	const responseBodyText = await webResponse.text()
 	res.end(responseBodyText)
 }
 
-export const useServerFnMiddleware = (middleware: RsbuildMiddlewares, interceptedRoute: string): RsbuildMiddlewares => {
-	return middleware.use(
+export const useServerFnMiddleware = <T extends MiddlewareServer>(
+	middleware: T,
+	interceptedRoute: string,
+): T => {
+	middleware.use(
 		async (req: IncomingMessage, res: ServerResponse, next: () => void) => {
-			const {url} = req
-			
-			if(!url) {
+			const { url } = req
+
+			if (!url) {
 				return next()
 			}
-			
+
 			// 1. Flattened URL parsing
 			const webRequest = nodeToWtcRequest(req)
-			const {pathname, searchParams} = new URL(webRequest.url)
-			
+			const { pathname, searchParams } = new URL(webRequest.url)
+
 			// 2. Route Matching
-			if(pathname !== interceptedRoute) {
+			if (pathname !== interceptedRoute) {
 				return next()
 			}
-			
+
 			// 3. Extraction & Validation
 			const filePath = searchParams.get("file")
 			const targetMethod = searchParams.get("method")
-			
-			if(!filePath || !targetMethod) {
+
+			if (!filePath || !targetMethod) {
 				res.statusCode = 400
 				res.end("Missing required query parameters")
 				return
 			}
-			
+
 			// 4. Execution & Piping
 			try {
 				const webResponse = await useDevServerFnHandler(
@@ -71,15 +77,16 @@ export const useServerFnMiddleware = (middleware: RsbuildMiddlewares, intercepte
 					targetMethod,
 				)
 				await wtcToNodeResponse(webResponse, res)
-			}
-			catch(err: unknown) {
-				res.writeHead(500, {"Content-Type": "application/json"})
+			} catch (err: unknown) {
+				res.writeHead(500, { "Content-Type": "application/json" })
 				res.end(
 					JSON.stringify({
-						error: {message: "Critical middleware failure bridging streams."},
+						error: { message: "Critical middleware failure bridging streams." },
 					}),
 				)
 			}
 		},
 	)
+
+	return middleware
 }

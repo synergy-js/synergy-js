@@ -1,0 +1,11 @@
+{
+	"extends": ["//"],
+	"tasks": {
+		"fusion-vite-build": {
+			"cache": true,
+			"inputs": ["src/**"],
+			"outputs": ["dist/**"],
+			"dependsOn": ["^fusion-common-build"]
+		}
+	}
+}

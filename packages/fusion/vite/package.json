@@ -1,0 +1,37 @@
+{
+	"name": "@synergy-js/fusion-vite",
+	"version": "0.1.0",
+	"type": "module",
+	"files": [
+		"dist",
+		"README.md"
+	],
+	"scripts": {
+		"fusion-vite-build": "rslib",
+		"clean:node": "rm -rf node_modules",
+		"clean:dist": "rm -rf dist"
+	},
+	"dependencies": {
+		"@synergy-js/fusion-common": "workspace:*",
+		"@synergy-js/scribe": "workspace:*",
+		"@synergy-js/verdict": "workspace:*"
+	},
+	"devDependencies": {
+		"@rsdoctor/core": "catalog:",
+		"@rslib/core": "catalog:",
+		"@rstest/core": "catalog:",
+		"@types/bun": "catalog:",
+		"@types/node": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:"
+	},
+	"peerDependencies": {
+		"vite": "catalog:"
+	},
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	}
+}

@@ -1,0 +1,10 @@
+{
+	"extends": ["//"],
+	"tasks": {
+		"fusion-common-build": {
+			"outputLogs": "new-only",
+			"cache": true,
+			"outputs": ["dist/**"]
+		}
+	}
+}

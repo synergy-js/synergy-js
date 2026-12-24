@@ -1,0 +1,36 @@
+{
+	"name": "@synergy-js/fusion-rsbuild",
+	"version": "0.1.0",
+	"type": "module",
+	"files": [
+		"dist",
+		"README.md"
+	],
+	"scripts": {
+		"fusion-rsbuild-build": "bun --bun rslib",
+		"clean:node": "rm -rf node_modules",
+		"clean:dist": "rm -rf dist"
+	},
+	"dependencies": {
+		"@synergy-js/fusion-common": "workspace:*",
+		"@synergy-js/scribe": "workspace:*",
+		"@synergy-js/verdict": "workspace:*"
+	},
+	"devDependencies": {
+		"@rsbuild/core": "catalog:",
+		"@rsdoctor/core": "catalog:",
+		"@rslib/core": "catalog:",
+		"@types/bun": "catalog:",
+		"@types/node": "catalog:",
+		"typescript": "catalog:"
+	},
+	"peerDependencies": {
+		"typescript": "catalog:"
+	},
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	}
+}
