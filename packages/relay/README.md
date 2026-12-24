@@ -1,7 +1,3 @@
-# @synergy-js/chrono-bus
-
-Zero-dependency async event bus, stream engine, and plugin hook runner—combining Kafka-style replayable sequence offsets, NATS-style request/reply RPC, native `for await...of` async streams, and TC39 Stage 3 decorators in ~250 lines of TypeScript.
-
 ## Features
 
 - **Wildcard Pub/Sub & Plugin Hooks**: Subscribe to exact events (`"order:created"`), wildcard namespaces (`"order:*"`, `"*"`), or batch-register plugin lifecycles with `onMany()`.
@@ -15,12 +11,10 @@ Zero-dependency async event bus, stream engine, and plugin hook runner—combini
 ## Installation
 
 ```bash
-pnpm add @synergy-js/chrono-bus
 ```
 
 ## Pub/Sub, Wildcards & Plugin Lifecycle Hooks
 ```ts
-import { events, EventEngine } from "@synergy-js/chrono-bus"
 
 // Subscribe to a wildcard namespace
 const off = events.on("order:*", async (payload, meta) => {
@@ -51,7 +45,6 @@ Attach a group ID to track committed sequence offsets automatically.
 Late subscribers with fromBeginning: true replay missed events from their last offset without duplicates.
 
 ```ts
-import { EventEngine } from "@synergy-js/chrono-bus"
 
 const bus = new EventEngine(500)
 
@@ -79,7 +72,6 @@ Consume event streams using standard JavaScript async iteration.
 Breaking out of the loop or aborting an AbortSignal automatically unsubscribes and cleans up resources.
 
 ```ts
-import { events } from "@synergy-js/chrono-bus"
 
 const controller = new AbortController()
 
@@ -99,7 +91,6 @@ for await (const { meta, payload } of events.stream<{ status: string }>("job:*",
 Decouple callers from service implementations with typed request/reply and automatic timeouts.
 
 ```ts
-import { events } from "@synergy-js/chrono-bus"
 
 // Register a responder
 const off = events.respond<{ id: string }, { id: string; role: string }>(
@@ -121,7 +112,6 @@ off()
 If a listener throws or rejects, emit() isolates the failure, records it in the dead-letter buffer, 
 and emits a "$dead-letter" event.
 ```ts
-import { events, type DeadLetterEvent } from "@synergy-js/chrono-bus"
 
 events.on<DeadLetterEvent>("\$dead-letter", (dlq) => {
 	console.error(`Failed event "${dlq.originalMeta.event}" (#${dlq.originalMeta.id}):`, dlq.error)
@@ -135,7 +125,6 @@ const retriedCount = await events.retryDeadLetters()
 ## Stage 3 Class Method Decorators
 Requires TC39 Stage 3 decorators ("experimentalDecorators": false / omitted in tsconfig.json).
 ```ts
-import { Debounce, events, On, Respond, Retry, type EventMeta } from "@synergy-js/chrono-bus"
 
 class OrderService {
 	// Subscribes on `new OrderService()`, tracks group offset, and retries 3x on error

@@ -1,0 +1,14 @@
+{
+	"extends": ["//"],
+	"tasks": {
+		"reaper-build": {
+			"cache": true,
+			"dependsOn": ["^verdict-build"],
+			"outputs": ["dist"]
+		},
+		"reaper-test": {
+			"cache": false,
+			"persistent": true
+		}
+	}
+}
