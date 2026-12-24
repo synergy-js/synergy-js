@@ -6,7 +6,7 @@ import type { StoredEvent } from "../types.ts"
 export interface DevtoolsOptions {
 	/** Start with the drawer expanded (default: false) */
 	defaultOpen?: boolean
-	/** Expose bus on `window.__CHRONO_BUS__` (default: true) */
+	/** Expose bus on `window.__RELAY__` (default: true) */
 	exposeGlobal?: boolean
 }
 
