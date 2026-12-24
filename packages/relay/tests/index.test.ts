@@ -1,3 +1,5 @@
+import {describe, it, expect } from "@rstest/core"
+
 import {EventEngine, RingBuffer, On, type EventMeta, Retry} from "../src"
 
 describe("RingBuffer", () => {

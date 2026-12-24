@@ -59,3 +59,4 @@ export interface OnOptions extends ConsumerOptions {
 	engine?: EventEngine
 }
 
+export type EventHookMap = Record<string, Listener<any> | Listener<any>[] | undefined>

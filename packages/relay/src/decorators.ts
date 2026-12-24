@@ -16,18 +16,32 @@ export function On<T = unknown>(pattern: string, optionsOrEngine?: EventEngine |
 		context: ClassMethodDecoratorContext<This>,
 	): void {
 		context.addInitializer(function () {
+			engine.on(pattern, method.bind(this) as (payload: unknown, meta: EventMeta) => void | Promise<void>, consumerOptions)
 		})
 	}
 }
 
 /**
+ * Retries an async handler with backoff on failure.
  */
+export function Retry(attempts = 3, delayMs = 100) {
 	return function <This, Args extends unknown[], Return>(
 		method: (this: This, ...args: Args) => Promise<Return>,
 		_context: ClassMethodDecoratorContext<This>,
 	) {
 		return async function (this: This, ...args: Args): Promise<Return> {
+			let lastError: unknown
+			for (let i = 0; i < attempts; i++) {
+				try {
+					return await method.apply(this, args)
+				} catch (err) {
+					lastError = err
+					if (i < attempts - 1) {
+						await new Promise((r) => setTimeout(r, delayMs))
+					}
+				}
 			}
+			throw lastError
 		}
 	}
 }
@@ -46,6 +60,7 @@ export function Debounce(waitMs = 100) {
 		return function (this: This, ...args: Args): TReturn {
 			const key = this as object
 			const existing = timers.get(key)
+			if (existing) clearTimeout(existing)
 
 			timers.set(
 				key,
@@ -59,6 +74,7 @@ export function Debounce(waitMs = 100) {
 		}
 	}
 }
+
 
 
 /**
