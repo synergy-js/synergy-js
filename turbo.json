@@ -1,5 +1,7 @@
 {
 	"tasks": {
+		"codec-build": {},
+		"codec-test": {},
 		"env-guard-build": {},
 		"env-guard-test": {},
 		"fusion-common-build": {},
@@ -16,6 +18,8 @@
 		"prism-test": {},
 		"relay-build": {},
 		"relay-playground": {},
+		"reaper-build": {},
+		"reaper-test": {},
 		"relay-test": {},
 		"rsbuild-playground-build": {},
 		"rsbuild-playground-dev": {},

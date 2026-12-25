@@ -4,26 +4,25 @@
 	"type": "module",
 	"private": true,
 	"scripts": {
-		"sandbox-vite-preview": "bun dist/index.js",
-		"sandbox-vite-dev-bun": "bun --bun vite dev",
-		"solid-dev-node": "vite",
-		"sandbox-vite-build": "vite build",
+		"vite-playground-preview": "bun dist/index.js",
+		"vite-playground-dev": "bun --bun vite dev",
+		"vite-playground-build": "vite build",
 		"clean:node": "rm -rf node_modules",
 		"clean:dist": "rm -rf dist"
 	},
 	"dependencies": {
-		"@synergy-js/fusion": "workspace:*"
+		"@synergy-js/fusion-vite": "workspace:*",
+		"@synergy-js/verdict": "workspace:*"
 	},
 	"devDependencies": {
+		"@rstest/core": "catalog:",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/bun": "catalog:",
 		"@types/node": "catalog:",
-		"rstack": "catalog:",
 		"tailwindcss": "catalog:",
 		"typescript": "catalog:",
 		"vite": "catalog:",
-		"vite-plugin-solid": "^2.11.16",
-		"wireit": "catalog:"
+		"vite-plugin-solid": "^2.11.16"
 	},
 	"peerDependencies": {
 		"solid-js": "^1.9.18"

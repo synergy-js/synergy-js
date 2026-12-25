@@ -8,3 +8,4 @@ publish.ts
 /.env
 
 /.turbo/
+/packages/codec/

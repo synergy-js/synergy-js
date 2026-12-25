@@ -1,10 +1,9 @@
-import { mount } from "@synergy-js/kinetic"
-import { createResource, createSignal } from "@synergy-js/kinetic/signals"
 import { createTokens, createVariants } from "@synergy-js/prism"
 import { inject, InjectionToken } from "@synergy-js/infusion"
 
-
 import { getHomeDir, readLocalFile } from "./fn01.server.ts"
+import {createResource, createSignal} from "solid-js"
+import {render} from "solid-js/web"
 
 const tokens = createTokens({
 	colors: {
@@ -39,14 +38,14 @@ const token = new InjectionToken("Hi", {
 })
 
 const Counter = () => {
-	const [count, setCount] = createSignal(0)
+	const [count, setCount] = createSignal(0, {name: "Counter"})
 	
 	const infusion = inject<{db: number}>(token)
 	
 	return (
 		<div class="p-4">
 			<p>{infusion.db}</p>
-			<p>Count: {count}</p>
+			<p>Count: {count()}</p>
 			<button onClick={setCount((_n) => count() + 1)} class={variants({variant: "medium"})}>
 				Click me
 			</button>
@@ -55,8 +54,8 @@ const Counter = () => {
 }
 
 const Home = () => {
-	const [dir] = createResource(() => getHomeDir())
-	const [file] = createResource(() => readLocalFile("/Users/mpayne/test3.txt"))
+	const [dir] = createResource(() => getHomeDir(), {name: "HomeDir"})
+	const [file] = createResource(() => readLocalFile("/Users/mpayne/test3.txt"), {name: "Local File"})
 	return (
 		<div>
 			<Counter />
@@ -65,5 +64,5 @@ const Home = () => {
 		</div>
 	)
 }
-
-mount(() => <Home />, document.getElementById("root")!)
+//
+render(() => <Home />, document.getElementById('root')!);

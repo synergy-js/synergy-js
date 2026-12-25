@@ -5,6 +5,7 @@
 		"module": "ESNext",
 		"pretty": true,
 		"moduleResolution": "bundler",
+		"noUncheckedIndexedAccess": false,
 		"erasableSyntaxOnly": true,
 		"rewriteRelativeImportExtensions": true,
 		"noFallthroughCasesInSwitch": true,

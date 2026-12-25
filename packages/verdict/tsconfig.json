@@ -9,7 +9,7 @@
 		"isolatedDeclarations": true
 	},
 	"exclude": [
-		"./rstack.config.ts",
+		"rslib.config.ts",
 		"tests",
 		"playground"
 	]

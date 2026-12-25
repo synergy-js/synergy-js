@@ -1,4 +1,8 @@
-# @synergy-js/codec
+<div align="center">
+<h1>Verdict</h1>
+  <img src="./logo.svg" alt="Verdict" width="250" height="250" />
+  <p>Typed, zero-throw error handling and exhaustive pattern matching for TypeScript.</p>
+</div>
 
 JIT-compiled, Rust Serde inspired schema validator and multi-format serializer for TypeScript. 
 Compiles schemas into unrolled JavaScript functions for JSON validation, compact `DataView` 
@@ -122,7 +126,8 @@ const decoded = UserPacketCodec.fromBinary(bytes)
 ```
 
 ### Standard Schema v1 (~standard)
-Every compiled codec exposes ["~standard"] (version: 1) so you can pass it directly to Standard Schema-compatible routers and form libraries without adapter wrappers
+Every compiled codec exposes ["~standard"] (version: 1) so you can pass it directly to Standard Schema-compatible 
+routers and form libraries without adapter wrappers
 ```ts
 const result = UserPacketCodec["~standard"].validate(unknownInput)
 ```

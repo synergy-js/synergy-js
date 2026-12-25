@@ -1,15 +1,15 @@
 {
-	"name": "chrono-bus-playground",
+	"name": "relay-playground",
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"chrono-bus-playground": "bun --bun rsbuild dev",
+		"relay-playground": "bun --bun rsbuild dev",
 		"clean:node": "rm -rf node_modules",
 		"clean:dist": "rm -rf dist"
 	},
 	"devDependencies": {
 		"@rsbuild/core": "catalog:",
 		"@synergy-js/prism": "workspace:*",
-		"@synergy-js/chrono-bus": "workspace:*"
+		"@synergy-js/relay": "workspace:*"
 	}
 }

@@ -1,6 +1,6 @@
 import { homedir } from "node:os"
 import { readFile } from "node:fs/promises"
-import { tryAsync, ResultAsync } from "@synergy-js/verdict"
+import { tryAsync} from "@synergy-js/verdict"
 
 export const getHomeDir = () => homedir()
 

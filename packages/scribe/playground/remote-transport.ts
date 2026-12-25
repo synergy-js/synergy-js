@@ -4,16 +4,16 @@ const mockLogServer = Bun.serve({
 	port: 0, // 0 tells Bun to dynamically pick any available random open port
 	async fetch(req) {
 		const url = new URL(req.url)
-		
+
 		if(req.method === "POST" && url.pathname === "/logs") {
 			const payload = await req.json() // Parse the sent log array
-			
+
 			console.log("\n[Received Remote Shipments]:")
 			console.log(JSON.stringify(payload, null, 2))
-			
+
 			return new Response("OK", {status: 200})
 		}
-		
+
 		return new Response("Not Found", {status: 404})
 	},
 })
@@ -26,7 +26,7 @@ console.log(`Mock Server listening on ${localTargetUrl}`)
 const testTransports = [
 	// Print warnings and errors onto the terminal screen
 	withFilter("warn", consoleTransport()),
-	
+
 	// Point the remote shipper directly to your local ephemeral server!
 	withFilter("info", remoteStorageTransport(localTargetUrl, 3)),
 ]

@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, test } from "rstack/test"
+import { afterAll, beforeAll, describe, expect, test } from "bun:test"
 import { err, ok, tryAsync } from "../src"
 
 describe("HTTP Fetch Integration", () => {

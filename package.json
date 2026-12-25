@@ -1,21 +1,58 @@
 {
 	"name": "synergy-js",
 	"type": "module",
+	"description": "Modular Typescript Ecosystem",
 	"devEngines": {
 		"packageManager": {
 			"name": "pnpm",
-			"version": "^12.23.0"
+			"version": "^12.28.0"
 		}
 	},
 	"scripts": {
+		"clean-dist": "pnpm -r clean:dist",
+		"clean-node": "pnpm -r clean:node",
+		"clean:all": "pnpm clean:dist && pnpm clean:node && rm -rf node_modules && rm pnpm-lock.yaml",
+		"codec:build": "turbo codec-build",
+		"codec:test": "turbo codec-test",
+		"dev-tools": "turbo devtools --port 5050 --no-open",
+		"env-guard:build": "turbo env-guard-build",
+		"env-guard:test": "turbo env-guard-test",
+		"generate-banner": "bun generate-banner.ts",
+		"fusion:common:build": "turbo fusion-common-build && pnpm i",
+		"fusion:rsbuild:build": "turbo fusion-rsbuild-build && pnpm i",
+		"fusion:test": "turbo fusion-test",
+		"fusion:vite:build": "turbo fusion-vite-build && pnpm i",
+		"httpx:build": "turbo httpx-build",
+		"httpx:test": "turbo httpx-test",
+		"infusion:build": "turbo infusion-build",
+		"infusion:test": "turbo infusion-test",
+		"nexus:build": "turbo nexus-build",
+		"nexus:test": "turbo nexus-test",
+		"prism:build": "turbo prism-build",
+		"prism:test": "turbo prism-test",
+		"reaper:build": "turbo reaper-build",
+		"reaper:test": "turbo reaper-test",
+		"relay:build": "turbo relay-build",
+		"relay:playground": "turbo relay-playground",
+		"relay:test": "turbo relay-test",
+		"rsbuild:playground:build": "turbo rsbuild-playground-build",
+		"rsbuild:playground:dev": "turbo rsbuild-playground-dev",
+		"rsbuild:playground:preview": "turbo rsbuild-playground-preview",
+		"scribe:build": "turbo scribe-build",
+		"scribe:playground": "turbo scribe-playground",
+		"scribe:test": "turbo scribe-test",
+		"verdict:build": "turbo verdict-build",
+		"verdict:playground": "turbo verdict-playground",
+		"verdict:test": "turbo verdict-test",
+		"vite:playground:build": "turbo vite-playground-build",
+		"vite:playground:dev": "turbo vite-playground-dev",
+		"vite:playground:preview": "turbo vite-playground-preview"
 	},
 	"devDependencies": {
-		"@rstest/adapter-rsbuild": "catalog:",
 		"@types/bun": "catalog:",
 		"@types/node": "catalog:",
-		"rstack": "catalog:",
 		"taze": "catalog:",
-		"release-please": "^17.11.2",
-		"wireit": "catalog:"
+		"turbo": "catalog:",
+		"@resvg/resvg-js": "^2.6.2"
 	}
 }

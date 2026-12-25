@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+    <defs>
+        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#151D2E" />
+            <stop offset="100%" stop-color="#090D16" />
+        </linearGradient>
+        <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#2A3447" />
+            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.55" />
+        </linearGradient>
+        <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+            <stop offset="60%" stop-color="#6366F1" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="leftTrack" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" />
+            <stop offset="100%" stop-color="#60A5FA" />
+        </linearGradient>
+        <linearGradient id="rightTrack" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#818CF8" />
+            <stop offset="100%" stop-color="#6366F1" />
+        </linearGradient>
+    </defs>
+
+    <rect x="6" y="6" width="244" height="244" rx="56" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="8" />
+    <circle cx="128" cy="128" r="96" fill="url(#coreGlow)" />
+
+    <g stroke="#232D3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <line x1="128" y1="32" x2="128" y2="224" />
+        <line x1="34" y1="128" x2="222" y2="128" />
+        <polyline points="114,208 128,222 142,208" />
+    </g>
+
+    <!-- Right Track (Err -> Converges inward) -->
+    <path d="M 178 68 L 178 106 L 128 164" fill="none" stroke="url(#rightTrack)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Left Track (Ok -> Layered over with dark cutout halo) -->
+    <path d="M 78 68 L 78 106 L 128 164" fill="none" stroke="#0B0F17" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 78 68 L 78 106 L 128 164" fill="none" stroke="url(#leftTrack)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+
+    <circle cx="78" cy="68" r="15" fill="#38BDF8" />
+    <circle cx="178" cy="68" r="15" fill="#818CF8" />
+
+    <!-- Hybrid Verdict Core -->
+    <circle cx="128" cy="164" r="24" fill="#0B0F17" stroke="#60A5FA" stroke-width="6" />
+    <g transform="translate(128, 164) rotate(45)">
+        <rect x="-11" y="-11" width="22" height="22" rx="5" fill="#38BDF8" />
+        <rect x="-4" y="-4" width="8" height="8" rx="1.5" fill="#FFFFFF" />
+    </g>
+</svg>

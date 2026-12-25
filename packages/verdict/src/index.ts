@@ -10,3 +10,5 @@ export { Err, err } from "./err.ts"
 export type { TryAsyncOptions, AppError, Result, InferErr, InferOk, ResultTuple, RetryOptions } from "./types.ts"
 /** Result aggregation, error guards, and nullable-value conversion. */
 export { all, isAppError, result, fromNullable } from "./utils.ts"
+
+export { match, matchBy, variant } from "./match.ts"

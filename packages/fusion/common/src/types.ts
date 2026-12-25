@@ -30,3 +30,8 @@ export interface ClientStubResult {
 	code: string
 	functions: FusionServerFunctionMetadata[]
 }
+
+export interface GeneratedServerAssets {
+	entryCode: string
+	modules: Array<{ fileName: string; code: string }>
+}

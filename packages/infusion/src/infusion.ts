@@ -181,7 +181,9 @@ export class Infusion {
 				return instance
 			}
 			catch(err) {
-				if(options?.optional) return null
+				if(options?.optional) {
+					return null
+				}
 				throw err
 			}
 		}

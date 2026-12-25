@@ -36,8 +36,7 @@ export class Ok<T> {
 	): Promise<Result<U, E2>> {
 		return fn(this.value)
 	}
-	
-	/** Return this success unchanged. */
+
 	/** Return this success unchanged; no error value is available to recover. */
 	orElse<T2, E2>(_fn: (err: never) => Result<T2, E2>): Result<T, E2> {
 		return this

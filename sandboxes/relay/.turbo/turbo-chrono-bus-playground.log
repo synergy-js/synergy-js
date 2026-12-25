@@ -1,0 +1,9 @@
+$ bun --bun rsbuild dev
+[1m[36mRsbuild v2.3.10
+[39m[22m
+  ➜  [2mLocal:    [22m[36mhttp://localhost:8010/[39m
+  ➜  [2mNetwork:[22m  [2muse[22m [1m--host[22m [2mto expose[22m
+  ➜  [2mpress[22m [1mh + enter[22m [2mto show shortcuts[22m
+
+[1m[36mstart  [39m[22m build started...
+[1m[32mready  [39m[22m built in [1m0.06s[22m

@@ -44,10 +44,7 @@ export class SyncPipeline<T, E> {
 	}
 	
 	/** Convert a success that fails a predicate into an error. */
-	filter<E2>(
-		predicate: (val: T) => boolean,
-		onFalse: (val: T) => E2,
-	): SyncPipeline<T, E | E2> {
+	filter<E2>(predicate: (val: T) => boolean, onFalse: (val: T) => E2,): SyncPipeline<T, E | E2> {
 		return new SyncPipeline(this._result.filter(predicate, onFalse))
 	}
 	

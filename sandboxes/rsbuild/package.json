@@ -1,44 +1,27 @@
 {
-	"name": "rsbuild-sandbox",
+	"name": "rsbuild-fusion-sandbox",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"dev": "wireit",
-		"build": "wireit"
-	},
-	"wireit": {
-		"build": {
-			"command": "bun --bun rs build"
-		},
-		"dev": {
-			"command": "rs dev",
-			"clean": "if-file-deleted",
-			"service": true,
-			"dependencies": [
-				"../../packages/prism:build",
-				"../../packages/kinetic:build",
-				"../../packages/rsbuild-plugin-kinetic:build",
-				"../../packages/fusion:build"
-			],
-			"files": [
-				"src/**/*.ts"
-			],
-			"readyWhen": {
-				"lineMatches": "Rsbuild v2.3.4"
-			}
-		}
+		"rsbuild-playground-dev": "bun --bun rsbuild dev",
+		"rsbuild-playground-build": "bun --bun rsbuild build",
+		"rsbuild-playground-preview": "bun dist/index.js",
+		"clean:node": "rm -rf node_modules",
+		"clean:dist": "rm -rf dist"
 	},
 	"devDependencies": {
+		"@rsbuild/core": "catalog:",
+		"@rsbuild/plugin-babel": "^2.1.0",
+		"@rsbuild/plugin-solid": "^1.2.2",
+		"@rsbuild/plugin-tailwindcss": "^2.0.3",
+		"@rstest/core": "catalog:",
+		"@synergy-js/fusion-rsbuild": "workspace:*",
 		"@synergy-js/infusion": "workspace:*",
-		"@synergy-js/fusion": "workspace:*",
-		"@synergy-js/kinetic": "workspace:*",
 		"@synergy-js/prism": "workspace:*",
 		"@synergy-js/verdict": "workspace:*",
-		"@synergy-js/rsbuild-plugin-kinetic": "workspace:*",
 		"@types/node": "catalog:",
-		"rstack": "catalog:",
-		"typescript": "catalog:",
-		"wireit": "catalog:"
+		"solid-js": "^1.9.17",
+		"tailwindcss": "^4.3.3"
 	}
 }

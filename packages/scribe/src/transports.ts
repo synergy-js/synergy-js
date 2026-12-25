@@ -1,149 +1,160 @@
-import type { LogLevel, LogPayload, LogTransport } from "./types.ts"
-import { logWeights } from "./types.ts"
+import { createWriteStream, mkdirSync, type WriteStream } from "node:fs"
+import { dirname } from "node:path"
+import { inspect } from "node:util"
+import { colors } from "./colors.ts"
+import {
+	type ConsoleTransportOptions,
+	type LogPayload,
+	type LogTransport,
+} from "./types.ts"
 
-/**
- * Terminal console output
- * @returns {LogTransport}
- */
-export const consoleTransport = (): LogTransport => {
-	// 1. Get an incremental, high-performance binary stream sink straight to stdout
-	const writer = Bun.stdout.writer() //
-	
-	const RESET = Bun.color("reset", "ansi-16")
-	const GRAY = Bun.color("gray", "ansi-16")
-	const MAGENTA = Bun.color("magenta", "ansi-16")
-	
-	const levelColors: Record<LogLevel, string> = {
-		debug: Bun.color("cyan", "ansi-16") ?? "cyan",
-		info: Bun.color("green", "ansi-16") ?? "green",
-		warn: Bun.color("yellow", "ansi-16") ?? "yellow",
-		error: Bun.color("red", "ansi-16") ?? "red",
-		trace: Bun.color("magenta", "ansi-16") ?? "magenta",
-	}
-	
-	const cachedTags = Object.fromEntries(
-		Object.entries(levelColors).map(([level, color]) => [level, `${color}${level.toUpperCase().padEnd(5)}${RESET}`]),
-	) as Record<LogLevel, string>
-	
-	return (payload) => {
-		// Directly drop the payload fields straight into the stream without any string slicing
-		const timeTag = `${GRAY}${payload.timestamp}${RESET}`
-		
-		const levelTag = cachedTags[payload.level]
-		
-		const contextTag = payload.context ? ` ${GRAY}[${payload.context}]${RESET}` : ""
-		
-		const durationTag = payload.durationMs !== undefined ? ` ${MAGENTA}(+${payload.durationMs}ms)${RESET}` : ""
-		
-		writer.write(`${timeTag} ${levelTag}${contextTag}: ${payload.message}${durationTag}\n`)
-		
-		if(!payload.args) {
-			return
+const levelColor: Record<LogPayload["level"], (text: string) => string> = {
+	trace: colors.magenta,
+	debug: colors.cyan,
+	info: colors.blue,
+	success: colors.bold.green,
+	warn: colors.bold.yellow,
+	error: colors.bold.red,
+}
+
+const levelPillColor: Record<LogPayload["level"], (text: string) => string> = {
+	trace: colors.bold.bgMagenta.black,
+	debug: colors.bold.bgCyan.black,
+	info: colors.bold.bgBlue.black,
+	success: colors.bold.bgGreen.black,
+	warn: colors.bold.bgYellow.black,
+	error: colors.bold.bgRed.black,
+}
+
+const levelLabels: Record<LogPayload["level"], string> = {
+	trace: "TRACE  ",
+	debug: "DEBUG  ",
+	info: "INFO   ",
+	success: "SUCCESS",
+	warn: "WARN   ",
+	error: "ERROR  ",
+}
+
+// Uses Node/Bun's native C++ stream buffer instead of manual JS string concatenation
+const createCorkedWriter = (stream: NodeJS.WriteStream | WriteStream) => {
+	let corked = false
+
+	const uncork = () => {
+		if (corked) {
+			corked = false
+			stream.uncork()
 		}
-		
-		for(let i = 0; i < payload.args.length; i++) {
+	}
+
+	return {
+		write(chunk: string, immediate = false) {
+			if (!corked) {
+				stream.cork()
+				corked = true
+				queueMicrotask(uncork)
+			}
+			stream.write(chunk)
+			if (immediate) uncork()
+		},
+		flush: uncork,
+	}
+}
+
+export const consoleTransport = (
+	options: ConsoleTransportOptions = {}
+): LogTransport => {
+
+	const showTimestamps = options.timestamps ?? false
+	const contextStyle = options.contextStyle ?? "bracket"
+	const out = createCorkedWriter(process.stdout)
+	const err = createCorkedWriter(process.stderr)
+
+	return (payload) => {
+		const isErr = payload.level === "error" || payload.level === "warn"
+		const writer = isErr ? err : out
+		const colorize = levelColor[payload.level]
+
+		const time = showTimestamps ? `${colors.dim(payload.timestamp)} ` : ""
+		const level = `${colorize(levelLabels[payload.level])} `
+
+		const ctx = payload.context
+			? contextStyle === "pill"
+				? `${levelPillColor[payload.level](` ${payload.context} `)} `
+				: `${colorize(`[${payload.context}]`)} `
+			: ""
+		const duration = payload.durationMs !== undefined
+			? ` ${colorize(`(+${payload.durationMs}ms)`)}`
+			: ""
+
+		writer.write(`${time}${level}${ctx}${payload.message}${duration}\n`, payload.level === "error")
+
+		if (!payload.args) return
+
+		for (let i = 0; i < payload.args.length; i++) {
 			const arg = payload.args[i]
-			
-			if(typeof arg === "object" && arg !== null) {
-				writer.write(Bun.inspect(arg, {colors: true}) + "\n")
-			}
-			else {
-				writer.write(`  └─ ${arg}\n`)
-			}
+			const formatted = typeof arg === "object" && arg !== null
+				? inspect(arg, { colors: true, depth: 4 })
+				: `  ${colors.dim("└─")} ${String(arg)}`
+
+			writer.write(`${formatted}\n`)
 		}
-		
+	}
+}
+
+export const fileTransport = (outputPath: string): LogTransport => {
+	mkdirSync(dirname(outputPath), { recursive: true })
+	const stream = createWriteStream(outputPath, { flags: "a" })
+	const writer = createCorkedWriter(stream)
+
+	process.once("exit", () => {
 		writer.flush()
-	}
-}
-
-/**
- * Writes logs to a file using a file sink
- * @param {string} outputPath
- * @returns {LogTransport}
- */
-export const fileTransport = async (outputPath: string): Promise<LogTransport> => {
-	const importedFsModule = await import("node:fs/promises")
-	const importedPathModule = await import("node:path")
-	
-	await importedFsModule.mkdir(importedPathModule.dirname(outputPath), {
-		recursive: true,
+		stream.end()
 	})
-	
-	const file = Bun.file(outputPath)
-	const writer = file.writer()
-	
-	process.on("exit", () => writer.end())
-	
+
 	return (payload) => {
-		writer.write(`${JSON.stringify(payload)}\n`)
-		
-		if(payload.level === "error") {
-			writer.flush()
-		}
+		const record = JSON.stringify({
+			level: payload.level,
+			timestamp: payload.timestamp,
+			...(payload.context && { context: payload.context }),
+			message: payload.message,
+			...(payload.durationMs !== undefined && { durationMs: payload.durationMs }),
+			...(payload.args && { args: payload.args }),
+		})
+
+		writer.write(`${record}\n`, payload.level === "error")
 	}
 }
 
-/**
- * Asynchronous remote storage bulk log shipper
- * @param {string} endpointUrl
- * @param {number} maxBatchSize
- * @returns {LogTransport}
- */
-export const remoteStorageTransport = (endpointUrl: string, maxBatchSize = 10): LogTransport => {
+export const remoteTransport = (
+	endpointUrl: string,
+	maxBatchSize = 20): LogTransport => {
 	let queue: LogPayload[] = []
-	
-	const flushQueue = async (isExiting = false) => {
-		if(queue.length === 0) {
-			return
-		}
-		const batchToSend = [...queue]
-		queue = [] // Drain instantly to keep main thread execution clean
-		
+
+	const flush = async (isExiting = false) => {
+		if (queue.length === 0) return
+		const batch = queue
+		queue = []
+
 		try {
-			// standard fetch block used natively across both runtime tracks
 			await fetch(endpointUrl, {
 				method: "POST",
-				headers: {"Content-Type": "application/json"},
-				body: JSON.stringify({logs: batchToSend}),
-				// If the process is exiting, set a strict network drop signal so it doesn't hang
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ logs: batch }),
 				signal: isExiting ? AbortSignal.timeout(500) : undefined,
 			})
-		}
-		catch {
-			// Fail silently on unreachable servers
-		}
-	}
-	
-	// Force an automatic, clean batch dispatch when the application lifecycle ends
-	process.on("beforeExit", async () => {
-		if(queue.length > 0) {
-			// Await the standard async fetch call cleanly before the thread lets go
-			await flushQueue(true)
-		}
-	})
-	
-	return async (payload) => {
-		queue.push(payload)
-		
-		// If we hit our batch ceiling threshold or an error occurs, flush out immediately
-		if(queue.length >= maxBatchSize || payload.level === "error") {
-			await flushQueue()
+		} catch {
+			// Fail silently so unreachable telemetry never crashes the app
 		}
 	}
-}
 
-/**
- *
- * @param {LogLevel} minLevel
- * @param {LogTransport} transport
- * @returns {LogTransport}
- */
-export const withFilter = (minLevel: LogLevel, transport: LogTransport): LogTransport => {
-	const minWeight = logWeights[minLevel]
-	
+	process.once("beforeExit", async () => {
+		if (queue.length > 0) await flush(true)
+	})
+
 	return (payload) => {
-		if((logWeights[payload.level] ?? 2) >= minWeight) {
-			return transport(payload)
+		queue.push(payload)
+		if (queue.length >= maxBatchSize || payload.level === "error") {
+			void flush()
 		}
 	}
 }

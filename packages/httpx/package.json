@@ -27,7 +27,7 @@
 	},
 	"scripts": {
 		"httpx-build": "bun --bun rslib",
-		"httpx-test": "bun --bun rstest",
+		"httpx-test": "bun test",
 		"clean:node": "rm -rf node_modules",
 		"clean:dist": "rm -rf dist"
 	},

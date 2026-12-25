@@ -1,4 +1,4 @@
-import { describe, expect, it } from "@rstest/core"
+import { describe, expect, it } from "bun:test"
 import { Infusion, Service, getServiceMeta, inject, InjectionToken } from "../src"
 
 
