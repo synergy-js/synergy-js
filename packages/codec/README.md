@@ -1,12 +1,9 @@
 <div align="center">
-<h1>Verdict</h1>
-  <img src="./logo.svg" alt="Verdict" width="250" height="250" />
-  <p>Typed, zero-throw error handling and exhaustive pattern matching for TypeScript.</p>
+<h1>Codec</h1>
+  <img src="./logo.svg" alt="codec" width="250" height="250" />
+  <p>JIT-compiled, Rust Serde inspired schema validator and multi-format serializer for TypeScript. .</p>
 </div>
 
-JIT-compiled, Rust Serde inspired schema validator and multi-format serializer for TypeScript. 
-Compiles schemas into unrolled JavaScript functions for JSON validation, compact `DataView` 
-binary (`Uint8Array`) serialization, Standard Schema v1 (`~standard`), and `@synergy-js/verdict` `Result` pipelines.
 
 ## Features
 

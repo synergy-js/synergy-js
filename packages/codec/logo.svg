@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+    <defs>
+        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#151D2E" />
+            <stop offset="100%" stop-color="#090D16" />
+        </linearGradient>
+        <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#2A3447" />
+            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.55" />
+        </linearGradient>
+        <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+            <stop offset="60%" stop-color="#6366F1" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="outerShell" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#818CF8" />
+            <stop offset="100%" stop-color="#6366F1" />
+        </linearGradient>
+        <linearGradient id="innerC" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" />
+            <stop offset="100%" stop-color="#60A5FA" />
+        </linearGradient>
+    </defs>
+
+    <rect x="6" y="6" width="244" height="244" rx="56" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="8" />
+    <circle cx="128" cy="128" r="96" fill="url(#coreGlow)" />
+
+    <g stroke="#232D3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <line x1="128" y1="32" x2="128" y2="224" />
+        <line x1="34" y1="128" x2="222" y2="128" />
+        <polyline points="48,114 34,128 48,142" />
+        <polyline points="208,114 222,128 208,142" />
+    </g>
+
+    <!-- Outer Wire Bracket -->
+    <path d="M 136 66 A 62 62 0 0 1 136 190" fill="none" stroke="url(#outerShell)" stroke-width="24" stroke-linecap="round" />
+
+    <!-- Horizontal Transform Pipe with Dark Cutout Halo -->
+    <line x1="108" y1="128" x2="196" y2="128" stroke="#0B0F17" stroke-width="26" stroke-linecap="round" />
+    <line x1="108" y1="128" x2="196" y2="128" stroke="#60A5FA" stroke-width="16" stroke-linecap="round" />
+
+    <!-- Inner Bold 'C' -->
+    <path d="M 122 82 A 46 46 0 1 0 122 174" fill="none" stroke="url(#innerC)" stroke-width="24" stroke-linecap="round" />
+    <circle cx="122" cy="82" r="13" fill="#38BDF8" />
+    <circle cx="122" cy="174" r="13" fill="#60A5FA" />
+
+    <!-- Hybrid Codec Core -->
+    <circle cx="148" cy="128" r="22" fill="#0B0F17" stroke="#60A5FA" stroke-width="6" />
+    <g transform="translate(148, 128) rotate(45)">
+        <rect x="-10" y="-10" width="20" height="20" rx="4.5" fill="#38BDF8" />
+        <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.5" fill="#FFFFFF" />
+    </g>
+</svg>

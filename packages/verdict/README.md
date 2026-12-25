@@ -1,6 +1,9 @@
-# Verdict
+<div align="center">
+<h1>Verdict</h1>
+  <img src="./logo.svg" alt="Verdict" width="250" height="250" />
+  <p>Rust-inspired `Ok` / `Err` / `Result` primitives, fluent pipelines, and resilient async execution..</p>
+</div>
 
-**Rust-inspired `Ok` / `Err` / `Result` primitives, fluent pipelines, and resilient async execution.**
 
 ---
 
