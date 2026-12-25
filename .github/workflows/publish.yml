@@ -11,10 +11,8 @@ on:
           - fusion
           - httpx
           - infusion
-          - kinetic
           - nexus
           - prism
-          - rsbuild-plugin-nexus
           - scribe
           - signals
           - tap
@@ -24,7 +22,7 @@ on:
         required: true
         type: boolean
       release-tag-version:
-        description: "Tag version (pkg@0.1.0-alpha, beta, ..."
+        description: "Tag version (pkg@0.1.0-alpha, beta, ...)"
         required: true
         type: choice
         options:
