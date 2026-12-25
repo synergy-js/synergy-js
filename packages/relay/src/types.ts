@@ -1,11 +1,4 @@
-import type { EventEngine } from "./engine.ts"
-
-export type Listener<T = unknown> = (payload: T, meta: EventMeta) => void | Promise<void>
-
-export type Responder<TReq = unknown, TRes = unknown> = (
-	payload: TReq,
-	meta: EventMeta,
-) => TRes | Promise<TRes>
+import type { EventEngine } from "./engine/event-engine.ts"
 
 export interface EventMeta {
 	readonly id: number
@@ -13,6 +6,9 @@ export interface EventMeta {
 	readonly timestamp: number
 	readonly replayed?: boolean
 	readonly correlationId?: string
+	readonly causationId?: string
+	readonly replyTo?: string
+	readonly headers?: Record<string, string>
 }
 
 export interface StoredEvent<T = unknown> {
@@ -20,12 +16,29 @@ export interface StoredEvent<T = unknown> {
 	readonly payload: T
 }
 
-export interface DeadLetterEvent<T = unknown> {
+export interface DeadLetterEntry<T = unknown> {
 	readonly originalMeta: EventMeta
 	readonly payload: T
 	readonly error: unknown
+	readonly handler?: string
 	readonly failedAt: number
 }
+
+export type DeadLetterEvent<T = unknown> = DeadLetterEntry<T>
+
+export type EventHandler<T = unknown> = (
+	payload: T,
+	meta: EventMeta,
+) => void | Promise<void>
+
+export type Listener<T = unknown> = EventHandler<T>
+
+export type RequestHandler<TReq = unknown, TRes = unknown> = (
+	payload: TReq,
+	meta: EventMeta,
+) => TRes | Promise<TRes>
+
+export type Responder<TReq = unknown, TRes = unknown> = RequestHandler<TReq, TRes>
 
 export interface ReplayFilter {
 	event?: string
@@ -34,28 +47,57 @@ export interface ReplayFilter {
 }
 
 export interface ConsumerOptions {
-	/** Consumer group ID for automatic offset tracking (Kafka-style) */
 	group?: string
-	/** Replay missed buffered events from this consumer's last offset on attach */
 	fromBeginning?: boolean
+	priority?: number
 }
 
 export interface StreamOptions {
-	/** Optional consumer group ID to resume from last offset */
 	group?: string
-	/** Replay buffered matching events before waiting for live ones */
 	replay?: boolean
-	/** AbortSignal to close the stream externally */
 	signal?: AbortSignal
+	maxQueueSize?: number
+	overflowStrategy?: "drop-oldest" | "drop-newest" | "error"
+}
+
+export interface EmitOptions {
+	correlationId?: string
+	causationId?: string
+	replyTo?: string
+	headers?: Record<string, string>
 }
 
 export interface RequestOptions {
-	/** Timeout in milliseconds before rejecting (default: 5000ms) */
 	timeoutMs?: number
+	correlationId?: string
+	headers?: Record<string, string>
 }
 
 export interface OnOptions extends ConsumerOptions {
-	/** Optional custom EventEngine instance (defaults to shared `events`) */
 	engine?: EventEngine
 }
 
+export interface RetryOptions {
+	attempts?: number
+	delayMs?: number
+	backoff?: number
+	jitterMs?: number
+	retryIf?: (error: unknown, attempt: number) => boolean
+	onRetry?: (error: unknown, attempt: number, nextDelayMs: number) => void
+}
+
+export interface OffsetStore {
+	get(group: string): number | Promise<number>
+	set(group: string, offset: number): void | Promise<void>
+	delete(group: string): void | Promise<void>
+	clear?(): void | Promise<void>
+	entries?(): Record<string, number> | Promise<Record<string, number>>
+}
+
+export interface EngineOptions {
+	historySize?: number
+	deadLetterSize?: number
+	offsetStore?: OffsetStore
+	requestTimeoutMs?: number
+	onUnhandledError?: (entry: DeadLetterEntry) => void
+}

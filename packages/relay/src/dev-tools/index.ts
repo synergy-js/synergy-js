@@ -1,6 +1,6 @@
 import { adoptIn } from "@synergy-js/prism"
 import { badge, btn, row, styles, tabBtn } from "./styles.ts"
-import type { EventEngine } from "../engine.ts"
+import type { EventEngine } from "../engine/event-engine.ts"
 import type { StoredEvent } from "../types.ts"
 
 export interface DevtoolsOptions {
@@ -34,7 +34,7 @@ export const attachDevtools = (
 	}
 
 	if (options.exposeGlobal !== false) {
-		;(window as unknown as Record<string, unknown>).__CHRONO_BUS__ = bus
+		;(window as unknown as Record<string, unknown>).__RELAY__ = bus
 	}
 
 	const host = el("div", { className: styles.host })
@@ -58,7 +58,7 @@ export const attachDevtools = (
 		if (!isOpen) {
 			const badges = [
 				el("span", { text: "⚡ relay" }),
-				el("span", { className: badge({ tone: "info" }), text: String(stats.historySize) }),
+				el("span", { className: badge({ tone: "info" }), text: String(stats.historyCount) }),
 			]
 			if (stats.deadLetterCount > 0) {
 				badges.push(
@@ -82,7 +82,7 @@ export const attachDevtools = (
 
 		const tabs = (
 			[
-				["events", `Events (${stats.historySize})`],
+				["events", `Events (${stats.historyCount})`],
 				["groups", `Consumers (${groupEntries.length})`],
 				["topics", `Topics & RPC (${stats.topics.length + stats.responders.length})`],
 			] as const
@@ -167,8 +167,7 @@ export const attachDevtools = (
 									className: btn({ tone: "neutral" }),
 									text: "Reset Offset",
 									onClick: () => {
-										bus.resetOffset(group)
-										render()
+										void bus.resetOffset(group).then(render)
 									},
 								}),
 							]),
@@ -183,13 +182,10 @@ export const attachDevtools = (
 			const topicCards =
 				stats.topics.length === 0
 					? [el("span", { className: styles.seq, text: "No active topic subscriptions." })]
-					: stats.topics.map((t) =>
+					: stats.topics.map((pattern) =>
 						el("div", { className: styles.cardRow }, [
-							el("strong", { className: styles.eventName, text: t.pattern }),
-							el("span", {
-								className: badge({ tone: "info" }),
-								text: `${t.subscribers} sub${t.subscribers === 1 ? "" : "s"}`,
-							}),
+							el("strong", { className: styles.eventName, text: pattern }),
+							el("span", { className: badge({ tone: "info" }), text: "Subscribed" }),
 						]),
 					)
 
@@ -245,11 +241,7 @@ export const attachDevtools = (
 							text: "↻ Replay Event",
 							onClick: () => {
 								if (!selectedEvent) return
-								void bus.replay({
-									event: selectedEvent.meta.event,
-									sinceId: selectedEvent.meta.id,
-									limit: 1,
-								})
+								void bus.emit(selectedEvent.meta.event, selectedEvent.payload)
 							},
 						}),
 					]),

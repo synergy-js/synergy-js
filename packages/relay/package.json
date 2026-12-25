@@ -44,6 +44,9 @@
 		"dist",
 		"README.md"
 	],
+	"dependencies": {
+		"@synergy-js/verdict": "workspace:*"
+	},
 	"devDependencies": {
 		"@rsdoctor/core": "catalog:",
 		"@rslib/core": "catalog:",

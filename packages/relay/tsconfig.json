@@ -6,6 +6,7 @@
 		"lib": ["ESNext", "DOM"],
 		"declarationDir": "./dist",
 		"isolatedDeclarations": false,
+		"erasableSyntaxOnly": false,
 		"types": ["node", "bun"]
 	},
 	"exclude": [
