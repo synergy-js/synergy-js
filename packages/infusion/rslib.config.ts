@@ -14,6 +14,9 @@ export default defineConfig({
 				entry: {
 					index: "src/**"
 				}
+			},
+			output: {
+				minify: true
 			}
 		},
 	],

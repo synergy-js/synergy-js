@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="JsonSchemaMappingsProjectConfiguration">
+    <state>
+      <map>
+        <entry key="GitHub Funding">
+          <value>
+            <SchemaInfo>
+              <option name="name" value="GitHub Funding" />
+              <option name="relativePathToSchema" value="https://www.schemastore.org/github-funding.json" />
+              <option name="applicationDefined" value="true" />
+              <option name="patterns">
+                <list>
+                  <Item>
+                    <option name="path" value=".github/funding.yml" />
+                  </Item>
+                </list>
+              </option>
+            </SchemaInfo>
+          </value>
+        </entry>
+        <entry key="GitHub Workflow">
+          <value>
+            <SchemaInfo>
+              <option name="name" value="GitHub Workflow" />
+              <option name="relativePathToSchema" value="https://www.schemastore.org/github-workflow.json" />
+              <option name="applicationDefined" value="true" />
+              <option name="patterns">
+                <list>
+                  <Item>
+                    <option name="path" value=".github/workflows/publish.yml" />
+                  </Item>
+                </list>
+              </option>
+            </SchemaInfo>
+          </value>
+        </entry>
+        <entry key="Turborepo">
+          <value>
+            <SchemaInfo>
+              <option name="name" value="Turborepo" />
+              <option name="relativePathToSchema" value="https://turborepo.org/schema.json" />
+              <option name="applicationDefined" value="true" />
+              <option name="patterns">
+                <list>
+                  <Item>
+                    <option name="path" value="turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/env-guard/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/fusion/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/httpx/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/infusion/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/nexus/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/prism/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/scribe/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/tap/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/verdict/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/fusion/src/common/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/fusion/src/rsbuild/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/fusion/src/vite/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/fusion/vite/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="sandboxes/rsbuild/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="sandboxes/vite/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/fusion/common/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/event-bus/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/chrono-bus/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="sandboxes/chrono-bus/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/relay/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="sandboxes/relay/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/codec/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/reaper/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/fusion/rsbuild/turbo.json" />
+                  </Item>
+                </list>
+              </option>
+            </SchemaInfo>
+          </value>
+        </entry>
+        <entry key="release-please-config.json">
+          <value>
+            <SchemaInfo>
+              <option name="name" value="release-please-config.json" />
+              <option name="relativePathToSchema" value="https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json" />
+              <option name="applicationDefined" value="true" />
+              <option name="patterns">
+                <list>
+                  <Item>
+                    <option name="path" value="release-please-config.json" />
+                  </Item>
+                </list>
+              </option>
+            </SchemaInfo>
+          </value>
+        </entry>
+      </map>
+    </state>
+  </component>
+</project>

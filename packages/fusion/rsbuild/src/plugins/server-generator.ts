@@ -41,10 +41,7 @@ export class FusionSeverGeneratorPlugin {
 
 						mkdirSync(`${this._context.distPath}/server-fn`, { recursive: true })
 
-						const productionFunctions = new Map<
-							string,
-							Map<string, FusionServerFunctionMetadata>
-						>()
+						const productionFunctions = new Map<string, Map<string, FusionServerFunctionMetadata>>()
 
 						for (const module of compilation.modules) {
 							if (!("resource" in module) || typeof module.resource !== "string") {

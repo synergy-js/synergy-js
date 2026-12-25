@@ -2,8 +2,8 @@
 	"extends": "../../tsconfig.base.json",
 	"compilerOptions": {
 		"rootDir": "./src",
-		"jsx": "react-jsx",
-		"jsxImportSource": "@synergy-js/kinetic",
+		"jsx": "preserve",
+		"jsxImportSource": "solid-js",
 		"types": [
 			"node",
 			"bun",

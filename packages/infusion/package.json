@@ -29,7 +29,7 @@
 	},
 	"scripts": {
 		"infusion-build": "bun --bun rslib",
-		"infusion-test": "bun --bun rstest",
+		"infusion-test": "bun test",
 		"clean:node": "rm -rf node_modules",
 		"clean:dist": "rm -rf dist"
 	},

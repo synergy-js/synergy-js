@@ -3,7 +3,7 @@ import { defineConfig } from "@rslib/core"
 export default defineConfig({
 	lib: [
 		{
-			id: "env-guard",
+			id: "verdict",
 			bundle: false,
 			format: "esm",
 			syntax: "esnext",
@@ -14,6 +14,9 @@ export default defineConfig({
 				entry: {
 					index: "./src/**"
 				}
+			},
+			output: {
+				minify: true
 			}
 		},
 	],

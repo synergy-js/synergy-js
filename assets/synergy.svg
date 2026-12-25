@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+    <defs>
+        <!-- Deep Dark Squircle Gradient -->
+        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#151D2E" />
+            <stop offset="100%" stop-color="#090D16" />
+        </linearGradient>
+
+        <!-- Flagship Luminous Border Rim -->
+        <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.7" />
+            <stop offset="50%" stop-color="#334155" />
+            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.7" />
+        </linearGradient>
+
+        <!-- Radiant Center Ecosystem Glow -->
+        <radialGradient id="synergyGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28" />
+            <stop offset="55%" stop-color="#6366F1" stop-opacity="0.1" />
+            <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Upper Cyan Strand -->
+        <linearGradient id="topStrand" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" />
+            <stop offset="100%" stop-color="#60A5FA" />
+        </linearGradient>
+
+        <!-- Lower Periwinkle Strand -->
+        <linearGradient id="bottomStrand" x1="100%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#6366F1" />
+            <stop offset="100%" stop-color="#818CF8" />
+        </linearGradient>
+    </defs>
+
+    <!-- Base Squircle -->
+    <rect x="6" y="6" width="244" height="244" rx="56" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="8" />
+    <circle cx="128" cy="128" r="102" fill="url(#synergyGlow)" />
+
+    <!-- Architectural Hexagon + Crosshair Grid -->
+    <g stroke="#232D3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <polygon points="128,30 213,79 213,177 128,226 43,177 43,79" />
+        <line x1="128" y1="30" x2="128" y2="226" />
+        <line x1="30" y1="128" x2="226" y2="128" />
+    </g>
+
+    <!-- Lower Periwinkle 'S' Strand (Sweeps from center down and left) -->
+    <path
+            d="M 104 128 L 152 128 A 28 28 0 0 1 152 184 L 78 184"
+            fill="none"
+            stroke="url(#bottomStrand)"
+            stroke-width="24"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+    />
+
+    <!-- Upper Cyan 'S' Strand (Sweeps from top-right through center with dark cutout halo) -->
+    <path
+            d="M 178 72 L 104 72 A 28 28 0 0 0 104 128 L 152 128"
+            fill="none"
+            stroke="#0B0F17"
+            stroke-width="34"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+    />
+    <path
+            d="M 178 72 L 104 72 A 28 28 0 0 0 104 128 L 152 128"
+            fill="none"
+            stroke="url(#topStrand)"
+            stroke-width="24"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+    />
+
+    <!-- Terminal Ecosystem Nodes -->
+    <circle cx="178" cy="72" r="15" fill="#38BDF8" />
+    <circle cx="78" cy="184" r="15" fill="#818CF8" />
+
+    <!-- Central Synergy Core (Where both strands lock together) -->
+    <circle cx="128" cy="128" r="25" fill="#0B0F17" stroke="#60A5FA" stroke-width="6" />
+    <g transform="translate(128, 128) rotate(45)">
+        <rect x="-12" y="-12" width="24" height="24" rx="5.5" fill="#38BDF8" />
+        <rect x="-4.5" y="-4.5" width="9" height="9" rx="1.5" fill="#FFFFFF" />
+    </g>
+</svg>

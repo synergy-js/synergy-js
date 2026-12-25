@@ -1,4 +1,4 @@
-import type { HttpHandlerFn, HttpInterceptorFn } from "@synergy-js/srvr"
+import type { HttpHandlerFn, HttpInterceptorFn } from "@synergy-js/nexus"
 
 export const authGuard: HttpInterceptorFn = async (req: Request, next: HttpHandlerFn): Promise<unknown> => {
 	// create new url from request.url

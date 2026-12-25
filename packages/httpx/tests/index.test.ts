@@ -1,5 +1,5 @@
 import { type Server } from "bun"
-import { afterAll, beforeAll, describe, expect, it } from "@rstest/core"
+import { afterAll, beforeAll, describe, expect, it } from "bun:test"
 import { HttpClient, HttpError, HttpStatusCodes } from "../src"
 
 let server: Server<undefined>

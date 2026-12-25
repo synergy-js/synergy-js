@@ -1,7 +1,19 @@
 {
 	"name": "@synergy-js/scribe",
-	"version": "1.0.1",
-	"description": "",
+	"version": "0.1.0",
+	"description": "Zero-dependency, stream-corked terminal and file logger for Node and Bun with Proxy-chained ANSI colors, scoped child contexts, and millisecond-cached timestamps.",
+	"keywords": [
+		"logger",
+		"logging",
+		"ansi-colors",
+		"terminal",
+		"ndjson",
+		"structured-logging",
+		"bun",
+		"nodejs",
+		"typescript",
+		"zero-dependencies"
+	],
 	"license": "MIT",
 	"repository": {
 		"type": "git",
@@ -13,33 +25,29 @@
 		"dist",
 		"README.md"
 	],
-	"scripts": {
-		"build": "wireit"
+	"publishConfig": {
+		"access": "public"
 	},
-	"wireit": {
-		"build": {
-			"command": "rs lib",
-			"clean": "if-file-deleted",
-			"files": [
-				"src/**/*.ts"
-			],
-			"output": [
-				"dist/**"
-			]
-		}
+	"scripts": {
+		"scribe-build": "bun --bun rslib",
+		"scribe-test": "bun --bun rstest",
+		"scribe-playground": "bun playground/index.ts",
+		"clean:node": "rm -rf node_modules",
+		"clean:dist": "rm -rf dist"
 	},
 	"exports": {
 		".": {
+			"aot": "./dist/index.aot.ts",
 			"types": "./dist/index.d.ts",
 			"import": "./dist/index.js"
 		}
 	},
 	"devDependencies": {
-		"@rsdoctor/rspack-plugin": "catalog:",
+		"@rsdoctor/core": "catalog:",
+		"@rslib/core": "catalog:",
+		"@rstest/core": "catalog:",
 		"@types/bun": "catalog:",
 		"@types/node": "catalog:",
-		"rstack": "catalog:",
-		"typescript": "catalog:",
-		"wireit": "catalog:"
+		"typescript": "catalog:"
 	}
 }

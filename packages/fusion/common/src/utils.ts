@@ -1,6 +1,7 @@
+import {type AppError, err, isAppError, ok, type Result, tryAsync} from "@synergy-js/verdict"
 import {createHash, randomBytes} from "node:crypto"
 import {readFileSync} from "node:fs"
-import { SyntaxKind, type Node } from "typescript/ast"
+import {type Node, SyntaxKind} from "typescript/ast"
 import {
 	isCallExpression,
 	isExportAssignment,
@@ -12,20 +13,8 @@ import {
 	isStringLiteral,
 	isVariableStatement,
 } from "typescript/ast/is"
-import {
-	err,
-	isAppError,
-	ok,
-	tryAsync,
-	type AppError,
-	type Result,
-} from "@synergy-js/verdict"
-import { useTsApi } from "./ts-api.ts"
-import type {
-	ClientStubResult,
-	FusionServerFunctionMetadata,
-	ServerModule,
-} from "./types.ts"
+import {useTsApi} from "./ts-api.ts"
+import type {ClientStubResult, FusionServerFunctionMetadata, GeneratedServerAssets, ServerModule} from "./types.ts"
 
 export const generateHash = (length: number): string => {
 	return randomBytes(length).toString("base64url")
@@ -65,18 +54,17 @@ export const parseFns = async (
 				continue
 			}
 
-			const modifiers =
-				"modifiers" in stmt && Array.isArray(stmt.modifiers)
-					? stmt.modifiers
-					: []
-			const hasExport = modifiers.some(
-				(m) => m.kind === SyntaxKind.ExportKeyword,
-			)
-			if (!hasExport) continue
+			const modifiers = "modifiers" in stmt && Array.isArray(stmt.modifiers)
+				? stmt.modifiers
+				: []
 
-			const isDefault = modifiers.some(
-				(m) => m.kind === SyntaxKind.DefaultKeyword,
-			)
+			const hasExport = modifiers.some((m) => m.kind === SyntaxKind.ExportKeyword)
+			if (!hasExport) {
+				continue
+			}
+
+			const isDefault = modifiers.some((m) => m.kind === SyntaxKind.DefaultKeyword)
+
 			if (isDefault) {
 				exportedFns.push("default")
 				continue
@@ -96,7 +84,7 @@ export const parseFns = async (
 		}
 	}
 
-	return { exportedFns }
+	return {exportedFns}
 }
 
 /**
@@ -127,7 +115,7 @@ export const parseServerFunctionStubs = async (
 					const method = params.get("method")
 
 					if (id && method) {
-						functions.push({ id, method, sourcePath })
+						functions.push({id, method, sourcePath})
 					}
 				}
 			}
@@ -153,11 +141,11 @@ export const createClientStubs = async (
 	const fileHash = generateHash(6)
 	const clientSource: string[] = []
 	const functions: FusionServerFunctionMetadata[] = []
-	const { exportedFns } = await parseFns(filePath, sourceCode)
+	const {exportedFns} = await parseFns(filePath, sourceCode)
 
 	for (const exportedFn of exportedFns) {
 		const fnId = `fn_${fileHash}_${exportedFn}`
-		functions.push({ id: fnId, method: exportedFn, sourcePath: filePath })
+		functions.push({id: fnId, method: exportedFn, sourcePath: filePath})
 
 		const fnUrl = isBuild
 			? `/fusion/rpc?id=${fnId}&method=${exportedFn}`
@@ -226,9 +214,9 @@ export const useDevServerFnHandler = async (
 					status: 500,
 					cause,
 				}),
-			}).map((serverModule) => ({ serverModule, args })),
+			}).map((serverModule) => ({serverModule, args})),
 		)
-		.andThen(({ serverModule, args }) => {
+		.andThen(({serverModule, args}) => {
 			const targetFunction = serverModule[targetMethod]
 
 			if (typeof targetFunction !== "function") {
@@ -253,24 +241,20 @@ export const useDevServerFnHandler = async (
 		})
 
 	return execution.match({
-		Ok: (result) => Response.json({ result }, { status: 200 }),
+		Ok: (result) => Response.json({result}, {status: 200}),
 		Err: (error) =>
 			Response.json(
 				{
 					error: {
-						...(error.code ? { code: error.code } : {}),
+						...(error.code ? {code: error.code} : {}),
 						message: error.message,
 					},
 				},
-				{ status: error.status ?? 500 },
+				{status: error.status ?? 500},
 			),
 	})
 }
 
-export interface GeneratedServerAssets {
-	entryCode: string
-	modules: Array<{ fileName: string; code: string }>
-}
 
 export const buildServerAssets = async (
 	productionFunctions: Map<string, Map<string, FusionServerFunctionMetadata>>,
@@ -291,10 +275,10 @@ export const buildServerAssets = async (
 		const assetPath = `server-fn/${moduleId}.js`
 
 		const transpiledCode = await transpile(srcFilePath, serverFnSource)
-		modules.push({ fileName: assetPath, code: transpiledCode })
+		modules.push({fileName: assetPath, code: transpiledCode})
 
 		headerLines.push(`import * as ${moduleName} from "./${assetPath}"`)
-		for (const { id, method } of fileFunctions.values()) {
+		for (const {id, method} of fileFunctions.values()) {
 			headerLines.push(
 				`serverFns.set(${JSON.stringify(id)}, ${moduleName}[${JSON.stringify(method)}])`,
 			)

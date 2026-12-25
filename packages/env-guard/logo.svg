@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+    <defs>
+        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#151D2E" />
+            <stop offset="100%" stop-color="#090D16" />
+        </linearGradient>
+        <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#2A3447" />
+            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.55" />
+        </linearGradient>
+        <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+            <stop offset="60%" stop-color="#6366F1" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="eGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" />
+            <stop offset="50%" stop-color="#60A5FA" />
+            <stop offset="100%" stop-color="#818CF8" />
+        </linearGradient>
+    </defs>
+
+    <rect x="6" y="6" width="244" height="244" rx="56" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="8" />
+    <circle cx="128" cy="128" r="96" fill="url(#coreGlow)" />
+
+    <g stroke="#232D3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <line x1="128" y1="32" x2="128" y2="224" />
+        <line x1="34" y1="128" x2="222" y2="128" />
+        <polyline points="46,114 60,128 46,142" />
+        <polyline points="210,114 196,128 210,142" />
+    </g>
+
+    <!-- Outer 'E' Frame -->
+    <path d="M 176 74 L 84 74 L 84 182 L 176 182" fill="none" stroke="url(#eGrad)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Middle 'E' Crossbar with Dark Cutout Halo -->
+    <line x1="84" y1="128" x2="162" y2="128" stroke="#0B0F17" stroke-width="32" stroke-linecap="round" />
+    <line x1="84" y1="128" x2="162" y2="128" stroke="url(#eGrad)" stroke-width="22" stroke-linecap="round" />
+
+    <circle cx="176" cy="74" r="15" fill="#38BDF8" />
+    <circle cx="162" cy="128" r="14" fill="#60A5FA" />
+    <circle cx="176" cy="182" r="15" fill="#818CF8" />
+
+    <!-- Hybrid Validation Core -->
+    <circle cx="114" cy="128" r="22" fill="#0B0F17" stroke="#60A5FA" stroke-width="6" />
+    <g transform="translate(114, 128) rotate(45)">
+        <rect x="-10" y="-10" width="20" height="20" rx="4.5" fill="#38BDF8" />
+        <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.5" fill="#FFFFFF" />
+    </g>
+</svg>

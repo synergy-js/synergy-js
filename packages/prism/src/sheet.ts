@@ -34,3 +34,9 @@ export const getOrInsertAtom = (
 	
 	return className
 }
+
+export const adoptIn = (target: Document | ShadowRoot = document): void => {
+	if (!target.adoptedStyleSheets.includes(sheet)) {
+		target.adoptedStyleSheets = [...target.adoptedStyleSheets, sheet]
+	}
+}

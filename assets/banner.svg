@@ -1,0 +1,769 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <defs>
+    <linearGradient id="bannerBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D121D" />
+      <stop offset="50%" stop-color="#090D16" />
+      <stop offset="100%" stop-color="#0F1624" />
+    </linearGradient>
+
+    <linearGradient id="bannerBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.45" />
+    </linearGradient>
+
+    <radialGradient id="topGlow" cx="50%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+      <stop offset="55%" stop-color="#6366F1" stop-opacity="0.07" />
+      <stop offset="100%" stop-color="#090D16" stop-opacity="0" />
+    </radialGradient>
+
+    <pattern id="dotGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="16" r="1.2" fill="#1E293B" />
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="2" y="2" width="1276" height="636" rx="28" fill="url(#bannerBg)" stroke="url(#bannerBorder)" stroke-width="3" />
+  <rect x="2" y="2" width="1276" height="636" rx="28" fill="url(#dotGrid)" opacity="0.65" />
+  <rect x="2" y="2" width="1276" height="636" rx="28" fill="url(#topGlow)" />
+
+  <!-- Circuit Bus Lines -->
+  <line x1="640" y1="184" x2="640" y2="232" stroke="#1E293B" stroke-width="2" />
+  <line x1="116" y1="232" x2="1164" y2="232" stroke="#1E293B" stroke-width="2" />
+  <line x1="116" y1="232" x2="116" y2="266" stroke="#1E293B" stroke-width="2" />
+  <line x1="247" y1="232" x2="247" y2="266" stroke="#1E293B" stroke-width="2" />
+  <line x1="378" y1="232" x2="378" y2="266" stroke="#1E293B" stroke-width="2" />
+  <line x1="509" y1="232" x2="509" y2="266" stroke="#1E293B" stroke-width="2" />
+  <line x1="640" y1="232" x2="640" y2="266" stroke="#1E293B" stroke-width="2" />
+  <line x1="771" y1="232" x2="771" y2="266" stroke="#1E293B" stroke-width="2" />
+  <line x1="902" y1="232" x2="902" y2="266" stroke="#1E293B" stroke-width="2" />
+  <line x1="1033" y1="232" x2="1033" y2="266" stroke="#1E293B" stroke-width="2" />
+  <line x1="1164" y1="232" x2="1164" y2="266" stroke="#1E293B" stroke-width="2" />
+
+
+  <!-- Synergy Hero Header -->
+  <g transform="translate(454, 48)">
+    <g transform="scale(0.4375)">
+    <defs>
+        <!-- Deep Dark Squircle Gradient -->
+        <linearGradient id="synergy-hero-bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#151D2E" />
+            <stop offset="100%" stop-color="#090D16" />
+        </linearGradient>
+
+        <!-- Flagship Luminous Border Rim -->
+        <linearGradient id="synergy-hero-borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.7" />
+            <stop offset="50%" stop-color="#334155" />
+            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.7" />
+        </linearGradient>
+
+        <!-- Radiant Center Ecosystem Glow -->
+        <radialGradient id="synergy-hero-synergyGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28" />
+            <stop offset="55%" stop-color="#6366F1" stop-opacity="0.1" />
+            <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Upper Cyan Strand -->
+        <linearGradient id="synergy-hero-topStrand" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" />
+            <stop offset="100%" stop-color="#60A5FA" />
+        </linearGradient>
+
+        <!-- Lower Periwinkle Strand -->
+        <linearGradient id="synergy-hero-bottomStrand" x1="100%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#6366F1" />
+            <stop offset="100%" stop-color="#818CF8" />
+        </linearGradient>
+    </defs>
+
+    <!-- Base Squircle -->
+    <rect x="6" y="6" width="244" height="244" rx="56" fill="url(#synergy-hero-bgGrad)" stroke="url(#synergy-hero-borderGrad)" stroke-width="8" />
+    <circle cx="128" cy="128" r="102" fill="url(#synergy-hero-synergyGlow)" />
+
+    <!-- Architectural Hexagon + Crosshair Grid -->
+    <g stroke="#232D3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <polygon points="128,30 213,79 213,177 128,226 43,177 43,79" />
+        <line x1="128" y1="30" x2="128" y2="226" />
+        <line x1="30" y1="128" x2="226" y2="128" />
+    </g>
+
+    <!-- Lower Periwinkle 'S' Strand (Sweeps from center down and left) -->
+    <path
+            d="M 104 128 L 152 128 A 28 28 0 0 1 152 184 L 78 184"
+            fill="none"
+            stroke="url(#synergy-hero-bottomStrand)"
+            stroke-width="24"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+    />
+
+    <!-- Upper Cyan 'S' Strand (Sweeps from top-right through center with dark cutout halo) -->
+    <path
+            d="M 178 72 L 104 72 A 28 28 0 0 0 104 128 L 152 128"
+            fill="none"
+            stroke="#0B0F17"
+            stroke-width="34"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+    />
+    <path
+            d="M 178 72 L 104 72 A 28 28 0 0 0 104 128 L 152 128"
+            fill="none"
+            stroke="url(#synergy-hero-topStrand)"
+            stroke-width="24"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+    />
+
+    <!-- Terminal Ecosystem Nodes -->
+    <circle cx="178" cy="72" r="15" fill="#38BDF8" />
+    <circle cx="78" cy="184" r="15" fill="#818CF8" />
+
+    <!-- Central Synergy Core (Where both strands lock together) -->
+    <circle cx="128" cy="128" r="25" fill="#0B0F17" stroke="#60A5FA" stroke-width="6" />
+    <g transform="translate(128, 128) rotate(45)">
+        <rect x="-12" y="-12" width="24" height="24" rx="5.5" fill="#38BDF8" />
+        <rect x="-4.5" y="-4.5" width="9" height="9" rx="1.5" fill="#FFFFFF" />
+    </g>
+
+</g>
+    <text x="134" y="56" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="48" font-weight="800" letter-spacing="-1.5">SynergyJS</text>
+    <text x="136" y="86" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="500" letter-spacing="0.3">The Next Generation TypeScript Ecosystem</text>
+  </g>
+
+  <!-- Ecosystem Package Tiles -->
+
+  <!-- NEXUS -->
+  <g transform="translate(68, 266)">
+    <g transform="scale(0.375)">
+    <defs>
+        <!-- Deep Dark Squircle Gradient -->
+        <linearGradient id="pkg-nexus-bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#151D2E" />
+            <stop offset="100%" stop-color="#090D16" />
+        </linearGradient>
+
+        <!-- Flagship Border Accent Gradient -->
+        <linearGradient id="pkg-nexus-borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#2A3447" />
+            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.55" />
+        </linearGradient>
+
+        <!-- Subtle Center Ambient Glow -->
+        <radialGradient id="pkg-nexus-nexusGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+            <stop offset="60%" stop-color="#6366F1" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Left Pillar Gradient -->
+        <linearGradient id="pkg-nexus-nLeft" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#60A5FA" />
+            <stop offset="100%" stop-color="#38BDF8" />
+        </linearGradient>
+
+        <!-- Right Pillar Gradient -->
+        <linearGradient id="pkg-nexus-nRight" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#818CF8" />
+            <stop offset="100%" stop-color="#6366F1" />
+        </linearGradient>
+
+        <!-- Diagonal Bridge Gradient -->
+        <linearGradient id="pkg-nexus-nDiag" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" />
+            <stop offset="50%" stop-color="#60A5FA" />
+            <stop offset="100%" stop-color="#818CF8" />
+        </linearGradient>
+    </defs>
+
+    <!-- Base Squircle with Subtle Gradient Rim -->
+    <rect x="6" y="6" width="244" height="244" rx="56" fill="url(#pkg-nexus-bgGrad)" stroke="url(#pkg-nexus-borderGrad)" stroke-width="8" />
+
+    <!-- Ambient Flagship Glow -->
+    <circle cx="128" cy="128" r="96" fill="url(#pkg-nexus-nexusGlow)" />
+
+    <!-- Architectural Hexagon Frame + Technical Crosshair -->
+    <g stroke="#232D3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <!-- Subtle Outer Hexagon Ring (Nod to NestJS/Angular architecture) -->
+        <polygon points="128,32 211,80 211,176 128,224 45,176 45,80" />
+        <!-- Crosshair Axes -->
+        <line x1="128" y1="32" x2="128" y2="224" />
+        <line x1="34" y1="128" x2="222" y2="128" />
+    </g>
+
+    <!-- Left 'N' Pillar (Bottom-Left to Top-Left) -->
+    <line x1="78" y1="184" x2="78" y2="72" stroke="url(#pkg-nexus-nLeft)" stroke-width="24" stroke-linecap="round" />
+
+    <!-- Right 'N' Pillar (Top-Right to Bottom-Right) -->
+    <line x1="178" y1="72" x2="178" y2="184" stroke="url(#pkg-nexus-nRight)" stroke-width="24" stroke-linecap="round" />
+
+    <!-- Diagonal 'N' Bridge (Layered on top with subtle dark halo for crisp 3D fold) -->
+    <line x1="78" y1="72" x2="178" y2="184" stroke="#0B0F17" stroke-width="34" stroke-linecap="round" />
+    <line x1="78" y1="72" x2="178" y2="184" stroke="url(#pkg-nexus-nDiag)" stroke-width="24" stroke-linecap="round" />
+
+    <!-- Four Corner Terminal Nodes -->
+    <circle cx="78" cy="72" r="15" fill="#38BDF8" />
+    <circle cx="78" cy="184" r="14" fill="#60A5FA" />
+    <circle cx="178" cy="72" r="14" fill="#818CF8" />
+    <circle cx="178" cy="184" r="15" fill="#6366F1" />
+
+    <!-- Center 'Nexus' Core (Double-Ring + Diamond Heart) -->
+    <circle cx="128" cy="128" r="24" fill="#0B0F17" stroke="#60A5FA" stroke-width="6" />
+    <g transform="translate(128, 128) rotate(45)">
+        <rect x="-11" y="-11" width="22" height="22" rx="5" fill="#38BDF8" />
+        <rect x="-4" y="-4" width="8" height="8" rx="1.5" fill="#FFFFFF" />
+    </g>
+
+</g>
+    <text x="48" y="122" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">nexus</text>
+    <text x="48" y="140" text-anchor="middle" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">HTTP Core</text>
+  </g>
+
+  <!-- FUSION -->
+  <g transform="translate(199, 266)">
+    <g transform="scale(0.375)">
+    <defs>
+        <linearGradient id="pkg-fusion-bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#151D2E" />
+            <stop offset="100%" stop-color="#090D16" />
+        </linearGradient>
+
+        <linearGradient id="pkg-fusion-borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#2A3447" />
+            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.55" />
+        </linearGradient>
+
+        <radialGradient id="pkg-fusion-fusionGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+            <stop offset="60%" stop-color="#6366F1" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="pkg-fusion-cyanStrand" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#38BDF8" />
+            <stop offset="100%" stop-color="#60A5FA" />
+        </linearGradient>
+
+        <linearGradient id="pkg-fusion-indigoStrand" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#6366F1" />
+            <stop offset="100%" stop-color="#818CF8" />
+        </linearGradient>
+    </defs>
+
+    <!-- Base Squircle -->
+    <rect x="6" y="6" width="244" height="244" rx="56" fill="url(#pkg-fusion-bgGrad)" stroke="url(#pkg-fusion-borderGrad)" stroke-width="8" />
+    <circle cx="128" cy="128" r="96" fill="url(#pkg-fusion-fusionGlow)" />
+
+    <!-- Subtle Technical Crosshair -->
+    <g stroke="#232D3F" stroke-width="4" stroke-linecap="round" fill="none">
+        <line x1="128" y1="32" x2="128" y2="224" />
+        <line x1="34" y1="128" x2="222" y2="128" />
+    </g>
+
+    <!-- Server Strand (Bottom-Left Vertical Spine rising to Middle Crossbar) -->
+    <path
+            d="M 86 184 L 86 128 L 158 128"
+            fill="none"
+            stroke="url(#pkg-fusion-indigoStrand)"
+            stroke-width="24"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+    />
+
+    <!-- Client Strand (Top-Left Spine + Top Bar, layered over with crisp dark cutout) -->
+    <path
+            d="M 86 136 L 86 72 L 178 72"
+            fill="none"
+            stroke="#0B0F17"
+            stroke-width="34"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+    />
+    <path
+            d="M 86 136 L 86 72 L 178 72"
+            fill="none"
+            stroke="url(#pkg-fusion-cyanStrand)"
+            stroke-width="24"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+    />
+
+    <!-- Terminal Nodes -->
+    <circle cx="178" cy="72" r="15" fill="#38BDF8" />
+    <circle cx="158" cy="128" r="14" fill="#818CF8" />
+    <circle cx="86" cy="184" r="14" fill="#6366F1" />
+
+    <!-- Central Fusion Core where Client & Server Meet -->
+    <circle cx="86" cy="128" r="22" fill="#0B0F17" stroke="#60A5FA" stroke-width="6" />
+    <g transform="translate(86, 128) rotate(45)">
+        <rect x="-10" y="-10" width="20" height="20" rx="4.5" fill="#38BDF8" />
+        <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.5" fill="#FFFFFF" />
+    </g>
+
+</g>
+    <text x="48" y="122" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">fusion</text>
+    <text x="48" y="140" text-anchor="middle" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">Server RPC</text>
+  </g>
+
+  <!-- INFUSION -->
+  <g transform="translate(330, 266)">
+    <g transform="scale(0.375)">
+    <defs>
+        <linearGradient id="pkg-infusion-bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#151D2E" />
+            <stop offset="100%" stop-color="#090D16" />
+        </linearGradient>
+        <linearGradient id="pkg-infusion-borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#2A3447" />
+            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.55" />
+        </linearGradient>
+        <radialGradient id="pkg-infusion-coreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+            <stop offset="60%" stop-color="#6366F1" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="pkg-infusion-shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" />
+            <stop offset="100%" stop-color="#818CF8" />
+        </linearGradient>
+        <linearGradient id="pkg-infusion-streamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#60A5FA" />
+            <stop offset="100%" stop-color="#818CF8" />
+        </linearGradient>
+    </defs>
+
+    <rect x="6" y="6" width="244" height="244" rx="56" fill="url(#pkg-infusion-bgGrad)" stroke="url(#pkg-infusion-borderGrad)" stroke-width="8" />
+    <circle cx="128" cy="128" r="96" fill="url(#pkg-infusion-coreGlow)" />
+
+    <g stroke="#232D3F" stroke-width="4" stroke-linecap="round" fill="none">
+        <line x1="128" y1="32" x2="128" y2="224" />
+        <line x1="34" y1="128" x2="222" y2="128" />
+    </g>
+
+    <!-- Outer Crest -->
+    <path d="M 74 84 L 128 64 L 182 84 L 172 156 L 128 192 L 84 156 Z" fill="none" stroke="url(#pkg-infusion-shieldGrad)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Central 'I' Pillar with Dark Cutout Halo -->
+    <line x1="128" y1="64" x2="128" y2="192" stroke="#0B0F17" stroke-width="34" stroke-linecap="round" />
+    <line x1="128" y1="64" x2="128" y2="192" stroke="url(#pkg-infusion-streamGrad)" stroke-width="24" stroke-linecap="round" />
+
+    <circle cx="128" cy="64" r="15" fill="#38BDF8" />
+    <circle cx="128" cy="192" r="15" fill="#818CF8" />
+
+    <!-- Hybrid Infusion Core -->
+    <circle cx="128" cy="128" r="24" fill="#0B0F17" stroke="#60A5FA" stroke-width="6" />
+    <g transform="translate(128, 128) rotate(45)">
+        <rect x="-11" y="-11" width="22" height="22" rx="5" fill="#38BDF8" />
+        <rect x="-4" y="-4" width="8" height="8" rx="1.5" fill="#FFFFFF" />
+    </g>
+
+</g>
+    <text x="48" y="122" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">infusion</text>
+    <text x="48" y="140" text-anchor="middle" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">DI Container</text>
+  </g>
+
+  <!-- VERDICT -->
+  <g transform="translate(461, 266)">
+    <g transform="scale(0.375)">
+    <defs>
+        <linearGradient id="pkg-verdict-bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#151D2E" />
+            <stop offset="100%" stop-color="#090D16" />
+        </linearGradient>
+        <linearGradient id="pkg-verdict-borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#2A3447" />
+            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.55" />
+        </linearGradient>
+        <radialGradient id="pkg-verdict-coreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+            <stop offset="60%" stop-color="#6366F1" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="pkg-verdict-leftTrack" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" />
+            <stop offset="100%" stop-color="#60A5FA" />
+        </linearGradient>
+        <linearGradient id="pkg-verdict-rightTrack" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#818CF8" />
+            <stop offset="100%" stop-color="#6366F1" />
+        </linearGradient>
+    </defs>
+
+    <rect x="6" y="6" width="244" height="244" rx="56" fill="url(#pkg-verdict-bgGrad)" stroke="url(#pkg-verdict-borderGrad)" stroke-width="8" />
+    <circle cx="128" cy="128" r="96" fill="url(#pkg-verdict-coreGlow)" />
+
+    <g stroke="#232D3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <line x1="128" y1="32" x2="128" y2="224" />
+        <line x1="34" y1="128" x2="222" y2="128" />
+        <polyline points="114,208 128,222 142,208" />
+    </g>
+
+    <!-- Right Track (Err -> Converges inward) -->
+    <path d="M 178 68 L 178 106 L 128 164" fill="none" stroke="url(#pkg-verdict-rightTrack)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Left Track (Ok -> Layered over with dark cutout halo) -->
+    <path d="M 78 68 L 78 106 L 128 164" fill="none" stroke="#0B0F17" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 78 68 L 78 106 L 128 164" fill="none" stroke="url(#pkg-verdict-leftTrack)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+
+    <circle cx="78" cy="68" r="15" fill="#38BDF8" />
+    <circle cx="178" cy="68" r="15" fill="#818CF8" />
+
+    <!-- Hybrid Verdict Core -->
+    <circle cx="128" cy="164" r="24" fill="#0B0F17" stroke="#60A5FA" stroke-width="6" />
+    <g transform="translate(128, 164) rotate(45)">
+        <rect x="-11" y="-11" width="22" height="22" rx="5" fill="#38BDF8" />
+        <rect x="-4" y="-4" width="8" height="8" rx="1.5" fill="#FFFFFF" />
+    </g>
+
+</g>
+    <text x="48" y="122" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">verdict</text>
+    <text x="48" y="140" text-anchor="middle" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">Error Handling</text>
+  </g>
+
+  <!-- CODEC -->
+  <g transform="translate(592, 266)">
+    <g transform="scale(0.375)">
+    <defs>
+        <linearGradient id="pkg-codec-bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#151D2E" />
+            <stop offset="100%" stop-color="#090D16" />
+        </linearGradient>
+        <linearGradient id="pkg-codec-borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#2A3447" />
+            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.55" />
+        </linearGradient>
+        <radialGradient id="pkg-codec-coreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+            <stop offset="60%" stop-color="#6366F1" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="pkg-codec-outerShell" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#818CF8" />
+            <stop offset="100%" stop-color="#6366F1" />
+        </linearGradient>
+        <linearGradient id="pkg-codec-innerC" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" />
+            <stop offset="100%" stop-color="#60A5FA" />
+        </linearGradient>
+    </defs>
+
+    <rect x="6" y="6" width="244" height="244" rx="56" fill="url(#pkg-codec-bgGrad)" stroke="url(#pkg-codec-borderGrad)" stroke-width="8" />
+    <circle cx="128" cy="128" r="96" fill="url(#pkg-codec-coreGlow)" />
+
+    <g stroke="#232D3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <line x1="128" y1="32" x2="128" y2="224" />
+        <line x1="34" y1="128" x2="222" y2="128" />
+        <polyline points="48,114 34,128 48,142" />
+        <polyline points="208,114 222,128 208,142" />
+    </g>
+
+    <!-- Outer Wire Bracket -->
+    <path d="M 136 66 A 62 62 0 0 1 136 190" fill="none" stroke="url(#pkg-codec-outerShell)" stroke-width="24" stroke-linecap="round" />
+
+    <!-- Horizontal Transform Pipe with Dark Cutout Halo -->
+    <line x1="108" y1="128" x2="196" y2="128" stroke="#0B0F17" stroke-width="26" stroke-linecap="round" />
+    <line x1="108" y1="128" x2="196" y2="128" stroke="#60A5FA" stroke-width="16" stroke-linecap="round" />
+
+    <!-- Inner Bold 'C' -->
+    <path d="M 122 82 A 46 46 0 1 0 122 174" fill="none" stroke="url(#pkg-codec-innerC)" stroke-width="24" stroke-linecap="round" />
+    <circle cx="122" cy="82" r="13" fill="#38BDF8" />
+    <circle cx="122" cy="174" r="13" fill="#60A5FA" />
+
+    <!-- Hybrid Codec Core -->
+    <circle cx="148" cy="128" r="22" fill="#0B0F17" stroke="#60A5FA" stroke-width="6" />
+    <g transform="translate(148, 128) rotate(45)">
+        <rect x="-10" y="-10" width="20" height="20" rx="4.5" fill="#38BDF8" />
+        <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.5" fill="#FFFFFF" />
+    </g>
+
+</g>
+    <text x="48" y="122" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">codec</text>
+    <text x="48" y="140" text-anchor="middle" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">Serde Engine</text>
+  </g>
+
+  <!-- HTTPX -->
+  <g transform="translate(723, 266)">
+    <g transform="scale(0.375)">
+    <defs>
+        <linearGradient id="pkg-httpx-bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#151D2E" />
+            <stop offset="100%" stop-color="#090D16" />
+        </linearGradient>
+        <linearGradient id="pkg-httpx-borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#2A3447" />
+            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.55" />
+        </linearGradient>
+        <radialGradient id="pkg-httpx-coreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+            <stop offset="60%" stop-color="#6366F1" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="pkg-httpx-leftPillar" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" />
+            <stop offset="100%" stop-color="#60A5FA" />
+        </linearGradient>
+        <linearGradient id="pkg-httpx-rightPillar" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#818CF8" />
+            <stop offset="100%" stop-color="#6366F1" />
+        </linearGradient>
+        <linearGradient id="pkg-httpx-crossPipe" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#38BDF8" />
+            <stop offset="100%" stop-color="#818CF8" />
+        </linearGradient>
+    </defs>
+
+    <rect x="6" y="6" width="244" height="244" rx="56" fill="url(#pkg-httpx-bgGrad)" stroke="url(#pkg-httpx-borderGrad)" stroke-width="8" />
+    <circle cx="128" cy="128" r="96" fill="url(#pkg-httpx-coreGlow)" />
+
+    <g stroke="#232D3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <line x1="128" y1="32" x2="128" y2="224" />
+        <line x1="34" y1="128" x2="222" y2="128" />
+        <polyline points="48,114 34,128 48,142" />
+        <polyline points="208,114 222,128 208,142" />
+    </g>
+
+    <!-- Left & Right 'H' Pillars -->
+    <line x1="78" y1="68" x2="78" y2="188" stroke="url(#pkg-httpx-leftPillar)" stroke-width="24" stroke-linecap="round" />
+    <line x1="178" y1="68" x2="178" y2="188" stroke="url(#pkg-httpx-rightPillar)" stroke-width="24" stroke-linecap="round" />
+
+    <!-- Horizontal Bridge with Dark Cutout Halo -->
+    <line x1="78" y1="128" x2="178" y2="128" stroke="#0B0F17" stroke-width="32" stroke-linecap="round" />
+    <line x1="78" y1="128" x2="178" y2="128" stroke="url(#pkg-httpx-crossPipe)" stroke-width="22" stroke-linecap="round" />
+
+    <circle cx="78" cy="68" r="15" fill="#38BDF8" />
+    <circle cx="78" cy="188" r="15" fill="#60A5FA" />
+    <circle cx="178" cy="68" r="15" fill="#818CF8" />
+    <circle cx="178" cy="188" r="15" fill="#6366F1" />
+
+    <!-- Hybrid Interceptor Core -->
+    <circle cx="128" cy="128" r="24" fill="#0B0F17" stroke="#60A5FA" stroke-width="6" />
+    <g transform="translate(128, 128) rotate(45)">
+        <rect x="-11" y="-11" width="22" height="22" rx="5" fill="#38BDF8" />
+        <rect x="-4" y="-4" width="8" height="8" rx="1.5" fill="#FFFFFF" />
+    </g>
+
+</g>
+    <text x="48" y="122" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">httpx</text>
+    <text x="48" y="140" text-anchor="middle" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">HTTP Client</text>
+  </g>
+
+  <!-- ENV-GUARD -->
+  <g transform="translate(854, 266)">
+    <g transform="scale(0.375)">
+    <defs>
+        <linearGradient id="pkg-env-guard-bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#151D2E" />
+            <stop offset="100%" stop-color="#090D16" />
+        </linearGradient>
+        <linearGradient id="pkg-env-guard-borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#2A3447" />
+            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.55" />
+        </linearGradient>
+        <radialGradient id="pkg-env-guard-coreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+            <stop offset="60%" stop-color="#6366F1" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="pkg-env-guard-eGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" />
+            <stop offset="50%" stop-color="#60A5FA" />
+            <stop offset="100%" stop-color="#818CF8" />
+        </linearGradient>
+    </defs>
+
+    <rect x="6" y="6" width="244" height="244" rx="56" fill="url(#pkg-env-guard-bgGrad)" stroke="url(#pkg-env-guard-borderGrad)" stroke-width="8" />
+    <circle cx="128" cy="128" r="96" fill="url(#pkg-env-guard-coreGlow)" />
+
+    <g stroke="#232D3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <line x1="128" y1="32" x2="128" y2="224" />
+        <line x1="34" y1="128" x2="222" y2="128" />
+        <polyline points="46,114 60,128 46,142" />
+        <polyline points="210,114 196,128 210,142" />
+    </g>
+
+    <!-- Outer 'E' Frame -->
+    <path d="M 176 74 L 84 74 L 84 182 L 176 182" fill="none" stroke="url(#pkg-env-guard-eGrad)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Middle 'E' Crossbar with Dark Cutout Halo -->
+    <line x1="84" y1="128" x2="162" y2="128" stroke="#0B0F17" stroke-width="32" stroke-linecap="round" />
+    <line x1="84" y1="128" x2="162" y2="128" stroke="url(#pkg-env-guard-eGrad)" stroke-width="22" stroke-linecap="round" />
+
+    <circle cx="176" cy="74" r="15" fill="#38BDF8" />
+    <circle cx="162" cy="128" r="14" fill="#60A5FA" />
+    <circle cx="176" cy="182" r="15" fill="#818CF8" />
+
+    <!-- Hybrid Validation Core -->
+    <circle cx="114" cy="128" r="22" fill="#0B0F17" stroke="#60A5FA" stroke-width="6" />
+    <g transform="translate(114, 128) rotate(45)">
+        <rect x="-10" y="-10" width="20" height="20" rx="4.5" fill="#38BDF8" />
+        <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.5" fill="#FFFFFF" />
+    </g>
+
+</g>
+    <text x="48" y="122" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">env-guard</text>
+    <text x="48" y="140" text-anchor="middle" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">Env Schema</text>
+  </g>
+
+  <!-- PRISM -->
+  <g transform="translate(985, 266)">
+    <g transform="scale(0.375)">
+    <defs>
+        <linearGradient id="pkg-prism-bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#151D2E" />
+            <stop offset="100%" stop-color="#090D16" />
+        </linearGradient>
+
+        <linearGradient id="pkg-prism-borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#2A3447" />
+            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.55" />
+        </linearGradient>
+
+        <radialGradient id="pkg-prism-prismGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+            <stop offset="60%" stop-color="#6366F1" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="pkg-prism-pSpine" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#60A5FA" />
+            <stop offset="100%" stop-color="#38BDF8" />
+        </linearGradient>
+
+        <linearGradient id="pkg-prism-pBowl" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" />
+            <stop offset="50%" stop-color="#60A5FA" />
+            <stop offset="100%" stop-color="#818CF8" />
+        </linearGradient>
+    </defs>
+
+    <!-- Base Squircle -->
+    <rect x="6" y="6" width="244" height="244" rx="56" fill="url(#pkg-prism-bgGrad)" stroke="url(#pkg-prism-borderGrad)" stroke-width="8" />
+    <circle cx="128" cy="128" r="96" fill="url(#pkg-prism-prismGlow)" />
+
+    <!-- Subtle Technical Crosshair & Refracted Light Rays -->
+    <g stroke="#232D3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <line x1="128" y1="32" x2="128" y2="224" />
+        <line x1="34" y1="128" x2="222" y2="128" />
+        <!-- Subtle Refracted Rays Fanning Right -->
+        <line x1="168" y1="104" x2="216" y2="80" />
+        <line x1="168" y1="128" x2="222" y2="128" />
+        <line x1="168" y1="152" x2="216" y2="176" />
+    </g>
+
+    <!-- 'P' Bowl (Faceted/Rounded Loop layered behind spine) -->
+    <path
+            d="M 88 72 L 138 72 A 34 34 0 0 1 138 140 L 88 140"
+            fill="none"
+            stroke="url(#pkg-prism-pBowl)"
+            stroke-width="24"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+    />
+
+    <!-- 'P' Vertical Spine (Layered on top with dark cutout halo) -->
+    <line x1="88" y1="188" x2="88" y2="72" stroke="#0B0F17" stroke-width="34" stroke-linecap="round" />
+    <line x1="88" y1="188" x2="88" y2="72" stroke="url(#pkg-prism-pSpine)" stroke-width="24" stroke-linecap="round" />
+
+    <!-- Terminal Nodes -->
+    <circle cx="88" cy="72" r="15" fill="#38BDF8" />
+    <circle cx="88" cy="188" r="15" fill="#60A5FA" />
+
+    <!-- Hybrid Prism Refraction Core (Positioned at the 'P' return junction) -->
+    <circle cx="132" cy="140" r="22" fill="#0B0F17" stroke="#60A5FA" stroke-width="6" />
+    <g transform="translate(132, 140) rotate(45)">
+        <rect x="-10" y="-10" width="20" height="20" rx="4.5" fill="#38BDF8" />
+        <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.5" fill="#FFFFFF" />
+    </g>
+
+</g>
+    <text x="48" y="122" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">prism</text>
+    <text x="48" y="140" text-anchor="middle" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">CSS-in-JS</text>
+  </g>
+
+  <!-- RELAY -->
+  <g transform="translate(1116, 266)">
+    <g transform="scale(0.375)">
+    <defs>
+        <linearGradient id="pkg-relay-bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#151D2E" />
+            <stop offset="100%" stop-color="#090D16" />
+        </linearGradient>
+
+        <linearGradient id="pkg-relay-borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
+            <stop offset="50%" stop-color="#2A3447" />
+            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.55" />
+        </linearGradient>
+
+        <radialGradient id="pkg-relay-prismGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+            <stop offset="60%" stop-color="#6366F1" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
+        </radialGradient>
+
+        <linearGradient id="pkg-relay-pSpine" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#60A5FA" />
+            <stop offset="100%" stop-color="#38BDF8" />
+        </linearGradient>
+
+        <linearGradient id="pkg-relay-prismFacet" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38BDF8" />
+            <stop offset="50%" stop-color="#60A5FA" />
+            <stop offset="100%" stop-color="#818CF8" />
+        </linearGradient>
+    </defs>
+
+    <!-- Base Squircle -->
+    <rect x="6" y="6" width="244" height="244" rx="56" fill="url(#pkg-relay-bgGrad)" stroke="url(#pkg-relay-borderGrad)" stroke-width="8" />
+    <circle cx="128" cy="128" r="96" fill="url(#pkg-relay-prismGlow)" />
+
+    <!-- Subtle Technical Crosshair & Refracted Rays -->
+    <g stroke="#232D3F" stroke-width="4" stroke-linecap="round" fill="none">
+        <line x1="128" y1="32" x2="128" y2="224" />
+        <line x1="34" y1="128" x2="222" y2="128" />
+        <line x1="176" y1="106" x2="220" y2="82" />
+        <line x1="176" y1="106" x2="222" y2="132" />
+    </g>
+
+    <!-- Triangular Prism 'P' Facet -->
+    <polyline
+            points="88,72 176,106 88,140"
+            fill="none"
+            stroke="url(#pkg-relay-prismFacet)"
+            stroke-width="24"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+    />
+
+    <!-- 'P' Vertical Spine with Dark Cutout Halo -->
+    <line x1="88" y1="188" x2="88" y2="72" stroke="#0B0F17" stroke-width="34" stroke-linecap="round" />
+    <line x1="88" y1="188" x2="88" y2="72" stroke="url(#pkg-relay-pSpine)" stroke-width="24" stroke-linecap="round" />
+
+    <!-- Terminal Nodes -->
+    <circle cx="88" cy="72" r="15" fill="#38BDF8" />
+    <circle cx="88" cy="188" r="15" fill="#60A5FA" />
+
+    <!-- Hybrid Prism Apex Core -->
+    <circle cx="176" cy="106" r="22" fill="#0B0F17" stroke="#60A5FA" stroke-width="6" />
+    <g transform="translate(176, 106) rotate(45)">
+        <rect x="-10" y="-10" width="20" height="20" rx="4.5" fill="#38BDF8" />
+        <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.5" fill="#FFFFFF" />
+    </g>
+
+</g>
+    <text x="48" y="122" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">relay</text>
+    <text x="48" y="140" text-anchor="middle" fill="#64748B" font-family="system-ui, sans-serif" font-size="11">Kafka × RxJS</text>
+  </g>
+
+</svg>

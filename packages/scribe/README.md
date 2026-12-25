@@ -6,9 +6,9 @@ Structured, context-aware logging with pluggable transports. Emit level-tagged p
 
 - `trace`, `debug`, `info`, `warn` and `error` levels with named child contexts (`api::users`)
 - Transport pipeline: each log payload is dispatched to every configured transport
-- Built-in transports: console (ANSI-coloured), JSON-lines file and batched remote shipper
+- Built-in transports: console (ANSI-colored), JSON-lines file and batched remote shipper
 - `withFilter()` for per-transport minimum levels
-- Chainable ANSI colour helpers (`colors.bold.green(...)`) and live-line progress output
+- Chainable ANSI color helpers (`colors.bold.green(...)`) and live-line progress output
 - A `LogTransport` is just `(payload: LogPayload) => void | Promise<void>`
 
 > The built-in console and file transports use Bun APIs (`Bun.stdout.writer`, `Bun.file`). Custom transports work in any runtime.

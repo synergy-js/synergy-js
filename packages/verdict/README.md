@@ -4,9 +4,9 @@
 
 ---
 
-## Why Verdict over `neverthrow`?
+## Why Verdict?
 
-| Feature | Verdict | `neverthrow` |
+| Feature | Verdict | Others |
 | :--- | :--- | :--- |
 | **Structured `AppError` out of the box** | ✅ Built-in `{ code, message, status, context }` | ❌ Manual `fromThrowable` wrappers everywhere |
 | **Built-in async retries & backoff** | ✅ `attempts`, `delayMs`, `backoffFactor`, `withJitter` | ❌ Requires external retry libraries |
@@ -29,9 +29,9 @@ npm install @synergy-js/verdict
 
 ---
 
-## Quick Start
+## Examples
 
-### 1. Wrapping Synchronous Operations (`trySync`)
+### Wrapping Synchronous Operations (`trySync`)
 
 ```ts
 import { trySync } from "@synergy-js/verdict"
@@ -60,7 +60,7 @@ const message = parsed.match({
 })
 ```
 
-### 2. Resilient Async Operations with Retries (`tryAsync`)
+### Async Operations with Retries (`tryAsync`)
 
 ```ts
 import { tryAsync } from "@synergy-js/verdict"
@@ -76,6 +76,9 @@ const user = await tryAsync(
 		return res.json() as Promise<{id: string; name: string}>
 	},
 	{
+		// `attempts` counts total calls, not retries. The optional `signal` stops future calls and 
+		// interrupts retry delays. Pass the same signal to the underlying operation
+		// (as with `fetch` above) to cancel in-flight work.
 		attempts: 4,
 		delayMs: 250,
 		backoffFactor: 2,
@@ -91,9 +94,9 @@ const user = await tryAsync(
 // `user` is a string here: ResultAsync.unwrapOr() resolves to the value or fallback.
 ```
 
-`attempts` counts total calls, not retries. The optional `signal` stops future calls and interrupts retry delays. Pass the same signal to the underlying operation (as with `fetch` above) to cancel in-flight work.
+## Basic Matching
 
-Awaiting a `ResultAsync` directly returns a `Result`, which can be narrowed or matched:
+Awaiting a `ResultAsync` directly returns a `Result`, which can be narrowed or matched
 
 ```ts
 const result = await tryAsync(() => loadProfile(), "PROFILE_LOAD_FAILED")
@@ -106,7 +109,7 @@ const profile = result.match({
 })
 ```
 
-### 3. Chaining Pipelines (`pipeSync` & `pipeAsync`)
+### Chaining Pipelines (`pipeSync` & `pipeAsync`)
 
 ```ts
 import { Err, Ok, pipeAsync, tryAsync } from "@synergy-js/verdict"
@@ -127,7 +130,7 @@ const result = await pipeAsync(tryAsync(() => fetchOrder(orderId), "ORDER_FETCH_
 	})
 ```
 
-### 4. Combining Multiple Results (`result.all`)
+### Combining Multiple Results (`result.all`)
 
 ```ts
 import { Ok, Err, result } from "@synergy-js/verdict"
@@ -144,7 +147,7 @@ if(combined.isOk()) {
 }
 ```
 
-### 5. Escape Hatches (`toTuple`, `toNullable`, `fromNullable`)
+### Escape Hatches (`toTuple`, `toNullable`, `fromNullable`)
 
 ```ts
 import { Err, fromNullable, Ok } from "@synergy-js/verdict"
@@ -157,15 +160,15 @@ const tokenResult = fromNullable(process.env.API_TOKEN, () => ({
 
 // Convert a Result to a Go-style [error, data] tuple at an integration boundary.
 const [parseError, parsed] = new Ok(JSON.parse(input)).toTuple()
-if(parseError) console.error(parseError.message)
+if(parseError) {
+	console.error(parseError.message)
+}
 
 const [failure, value] = new Err(new Error("Unavailable")).toTuple()
 // failure is Error; value is null.
 ```
 
-`tryExecute` is not part of this package's public API; use `trySync` or `tryAsync` to capture thrown errors.
-
-### 6. Structured errors
+### Structured errors
 
 Define stable error codes at application boundaries and preserve the original cause:
 
@@ -183,41 +186,12 @@ const parseUser = (input: string) =>
 	}))
 ```
 
-### 7. Async cancellation and error mapping
-
-```ts
-import { tryAsync } from "@synergy-js/verdict"
-
-const controller = new AbortController()
-const result = await tryAsync(
-	() => fetch("/api/report", {signal: controller.signal}).then((response) => {
-		if(!response.ok) throw new Error(`HTTP ${response.status}`)
-		return response.json() as Promise<Report>
-	}),
-	{
-		attempts: 3,
-		delayMs: 100,
-		backoffFactor: 2,
-		signal: controller.signal,
-		mapError: (cause) => ({
-			code: controller.signal.aborted ? "CANCELLED" : "REPORT_FAILED",
-			message: cause instanceof Error ? cause.message : String(cause),
-			cause,
-		}),
-	},
-)
-```
-
 ---
 
 ## API Reference
-
-### Core Types
 
 * **`Ok<T>` / `Err<E>`** — Discriminated result classes with `isOk()` / `isErr()`, `match()`, `map()` / `mapErr()`, `andThen()` / `orElse()`, `filter()`, side-effect inspection, unwrapping, and tuple/nullable conversion.
 * **`ResultAsync<T, E>`** — Thenable (`PromiseLike<Result<T, E>>`); `await` resolves to an `Ok` or `Err`, not the raw value. Supports async `map`, `mapErr`, `andThen`, `orElse`, `filter`, `match`, and conversions.
 * **`AppError`** — `{ code: string; message: string; status?: number; context?: Record<string, unknown>; cause?: unknown }`
 * **Type Helpers** — `InferOk<R>`, `InferErr<R>`, `ResultTuple<T, E>`
 * **Factories and helpers** — `ok`, `err`, `trySync`, `tryAsync`, `pipeSync`, `pipeAsync`, `fromNullable`, `result.all` / `all`, `isAppError`
-
-`result.all([...])` returns the first `Err`, or an `Ok` containing the positionally typed values when all entries succeed.

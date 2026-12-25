@@ -2,8 +2,18 @@
 	"name": "@synergy-js/prism",
 	"version": "0.1.0",
 	"type": "module",
-	"description": "Zero-overhead atomic CSS-in-JS engine built on constructable stylesheets (`CSSStyleSheet`), deterministic last-wins slot merging (`cx`), native CSS custom property tokens, and type-safe variant recipes.",
-	"keywords": ["atomic css", "css-in-js", "constructable stylesheets"],
+	"description": "Zero-compiler atomic CSS-in-JS engine powered by constructable stylesheets (CSSStyleSheet), deterministic last-wins slot merging, native CSS variable tokens, and variant recipes.",
+	"keywords": [
+		"css-in-js",
+		"atomic-css",
+		"constructable-stylesheets",
+		"design-tokens",
+		"css-variables",
+		"variants",
+		"stylex",
+		"zero-runtime",
+		"typescript"
+	],
 	"license": "MIT",
 	"repository": {
 		"type": "git",

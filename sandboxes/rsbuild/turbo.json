@@ -8,12 +8,12 @@
 		},
 		"rsbuild-playground-build": {
 			"cache": false,
-			"persistent": true
+			"dependsOn": ["^fusion-rsbuild-build"]
 		},
 		"rsbuild-playground-preview": {
 			"cache": false,
 			"persistent": true,
-			"dependsOn": ["^fusion-rsbuild-build"]
+			"dependsOn": ["rsbuild-playground-build"]
 		}
 	}
 }

@@ -1,10 +1,10 @@
 {
 	"extends": ["//"],
 	"tasks": {
-		"chrono-bus-playground-dev": {
+		"relay-playground": {
 			"cache": false,
 			"persistent": true,
-			"dependsOn": ["^chrono-bus-build"]
+			"dependsOn": ["^relay-build"]
 		}
 	}
 }

@@ -6,7 +6,6 @@ export type ProviderScope = "Singleton" | "Transient" | "Request"
 
 export type AnyToken = | (new (...args: never[]) => unknown) | {readonly description: string; readonly type: "InjectionToken"}
 
-
 export type Provider =
 	| (new (...args: never[]) => unknown)
 	| {provide: AnyToken; useValue: unknown; multi?: boolean}

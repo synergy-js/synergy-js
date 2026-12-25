@@ -1,7 +1,19 @@
 {
 	"name": "@synergy-js/env-guard",
-	"version": "0.1.1",
-	"description": "",
+	"version": "0.1.0",
+	"description": "Lightweight, Zod-free environment variable schema builder, type coercer, and Proxy gateway for Node, Bun, and browsers with eager or lazy validatio",
+	"keywords": [
+		"env",
+		"environment-variables",
+		"dotenv",
+		"config",
+		"validation",
+		"coercion",
+		"schema",
+		"proxy",
+		"bun",
+		"typescript"
+	],
 	"license": "MIT",
 	"repository": {
 		"type": "git",
@@ -10,7 +22,7 @@
 	},
 	"scripts": {
 		"env-guard-build": "bun --bun rslib",
-		"env-guard-test": "bun --bun rstest",
+		"env-guard-test": "bun test",
 		"clean:node": "rm -rf node_modules",
 		"clean:dist": "rm -rf dist"
 	},
@@ -25,6 +37,9 @@
 		"dist",
 		"README.md"
 	],
+	"dependencies": {
+		"@synergy-js/verdict": "workspace:*"
+	},
 	"devDependencies": {
 		"@rsdoctor/core": "catalog:",
 		"@rslib/core": "catalog:",

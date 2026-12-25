@@ -19,7 +19,7 @@ export const guard = <T>(value: T, cleanup: (value: T) => void | Promise<unknown
 		use: (fn) =>
 			scope(async (defer) => {
 				defer(release)
-				return await fn(value)
+				return fn(value)
 			}),
 		release: async () => {
 			await release()

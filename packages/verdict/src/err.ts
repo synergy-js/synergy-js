@@ -30,9 +30,7 @@ export class Err<E> {
 	}
 	
 	/** Return this error unchanged. */
-	async andThenAsync<U, E2>(
-		_fn: (val: never) => Promise<Result<U, E2>>,
-	): Promise<Result<U, E | E2>> {
+	async andThenAsync<U, E2>(_fn: (val: never) => Promise<Result<U, E2>>): Promise<Result<U, E | E2>> {
 		return this
 	}
 	
@@ -64,10 +62,7 @@ export class Err<E> {
 	}
 	
 	/** Return this error unchanged; no success value is available to filter. */
-	filter<E2>(
-		_predicate: (val: never) => boolean,
-		_onFalse: (val: never) => E2,
-	): Result<never, E | E2> {
+	filter<E2>(_predicate: (val: never) => boolean, _onFalse: (val: never) => E2): Result<never, E | E2> {
 		return this
 	}
 	
@@ -91,9 +86,7 @@ export class Err<E> {
 	
 	/** Throw an Error prefixed with the supplied message. */
 	expect(message: string): never {
-		throw new Error(
-			`${message}: ${this.error instanceof Error ? this.error.message : String(this.error)}`,
-		)
+		throw new Error(`${message}: ${this.error instanceof Error ? this.error.message : String(this.error)}`,)
 	}
 	
 	/** Return the supplied fallback. */

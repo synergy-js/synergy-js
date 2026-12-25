@@ -1,9 +1,10 @@
-import { render } from "solid-js/web";
-import "./styles.css";
-import { App } from "./app.tsx";
+import {render} from "solid-js/web"
+//@ts-ignore
+import "./styles.css"
+import {App} from "./app.tsx"
 
-const root = document.getElementById("root");
+const root = document.getElementById("root")
 
 if (root) {
-  render(() => <App />, root);
+	render(() => <App/>, root)
 }

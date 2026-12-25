@@ -11,7 +11,6 @@ export default defineConfig({
 	plugins: [
 		fusionPlugin({
 			preset: "bun",
-			logLevel: "normal",
 		}),
 		pluginBabel({
 			include: /\.(?:jsx|tsx)$/,
