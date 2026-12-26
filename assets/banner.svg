@@ -139,84 +139,51 @@
   <!-- NEXUS -->
   <g transform="translate(68, 266)">
     <g transform="scale(0.375)">
-    <defs>
-        <!-- Deep Dark Squircle Gradient -->
-        <linearGradient id="pkg-nexus-bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#151D2E" />
-            <stop offset="100%" stop-color="#090D16" />
-        </linearGradient>
-
-        <!-- Flagship Border Accent Gradient -->
-        <linearGradient id="pkg-nexus-borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
-            <stop offset="50%" stop-color="#2A3447" />
-            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.55" />
-        </linearGradient>
-
-        <!-- Subtle Center Ambient Glow -->
-        <radialGradient id="pkg-nexus-nexusGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
-            <stop offset="60%" stop-color="#6366F1" stop-opacity="0.08" />
-            <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
-        </radialGradient>
-
-        <!-- Left Pillar Gradient -->
-        <linearGradient id="pkg-nexus-nLeft" x1="0%" y1="100%" x2="0%" y2="0%">
-            <stop offset="0%" stop-color="#60A5FA" />
-            <stop offset="100%" stop-color="#38BDF8" />
-        </linearGradient>
-
-        <!-- Right Pillar Gradient -->
-        <linearGradient id="pkg-nexus-nRight" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#818CF8" />
-            <stop offset="100%" stop-color="#6366F1" />
-        </linearGradient>
-
-        <!-- Diagonal Bridge Gradient -->
-        <linearGradient id="pkg-nexus-nDiag" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38BDF8" />
-            <stop offset="50%" stop-color="#60A5FA" />
-            <stop offset="100%" stop-color="#818CF8" />
-        </linearGradient>
-    </defs>
-
-    <!-- Base Squircle with Subtle Gradient Rim -->
-    <rect x="6" y="6" width="244" height="244" rx="56" fill="url(#pkg-nexus-bgGrad)" stroke="url(#pkg-nexus-borderGrad)" stroke-width="8" />
-
-    <!-- Ambient Flagship Glow -->
-    <circle cx="128" cy="128" r="96" fill="url(#pkg-nexus-nexusGlow)" />
-
-    <!-- Architectural Hexagon Frame + Technical Crosshair -->
-    <g stroke="#232D3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <!-- Subtle Outer Hexagon Ring (Nod to NestJS/Angular architecture) -->
-        <polygon points="128,32 211,80 211,176 128,224 45,176 45,80" />
-        <!-- Crosshair Axes -->
-        <line x1="128" y1="32" x2="128" y2="224" />
-        <line x1="34" y1="128" x2="222" y2="128" />
-    </g>
-
-    <!-- Left 'N' Pillar (Bottom-Left to Top-Left) -->
-    <line x1="78" y1="184" x2="78" y2="72" stroke="url(#pkg-nexus-nLeft)" stroke-width="24" stroke-linecap="round" />
-
-    <!-- Right 'N' Pillar (Top-Right to Bottom-Right) -->
-    <line x1="178" y1="72" x2="178" y2="184" stroke="url(#pkg-nexus-nRight)" stroke-width="24" stroke-linecap="round" />
-
-    <!-- Diagonal 'N' Bridge (Layered on top with subtle dark halo for crisp 3D fold) -->
-    <line x1="78" y1="72" x2="178" y2="184" stroke="#0B0F17" stroke-width="34" stroke-linecap="round" />
-    <line x1="78" y1="72" x2="178" y2="184" stroke="url(#pkg-nexus-nDiag)" stroke-width="24" stroke-linecap="round" />
-
-    <!-- Four Corner Terminal Nodes -->
-    <circle cx="78" cy="72" r="15" fill="#38BDF8" />
-    <circle cx="78" cy="184" r="14" fill="#60A5FA" />
-    <circle cx="178" cy="72" r="14" fill="#818CF8" />
-    <circle cx="178" cy="184" r="15" fill="#6366F1" />
-
-    <!-- Center 'Nexus' Core (Double-Ring + Diamond Heart) -->
-    <circle cx="128" cy="128" r="24" fill="#0B0F17" stroke="#60A5FA" stroke-width="6" />
-    <g transform="translate(128, 128) rotate(45)">
-        <rect x="-11" y="-11" width="22" height="22" rx="5" fill="#38BDF8" />
-        <rect x="-4" y="-4" width="8" height="8" rx="1.5" fill="#FFFFFF" />
-    </g>
+<path d="M194 6H62C31.0721 6 6 31.0721 6 62V194C6 224.928 31.0721 250 62 250H194C224.928 250 250 224.928 250 194V62C250 31.0721 224.928 6 194 6Z" fill="url(#pkg-nexus-paint0_linear_2002_1626)" stroke-width="8" stroke="url(#pkg-nexus-paint1_linear_2002_1626)"/>
+<path d="M128 224C181.019 224 224 181.019 224 128C224 74.9807 181.019 32 128 32C74.9807 32 32 74.9807 32 128C32 181.019 74.9807 224 128 224Z" fill="url(#pkg-nexus-paint2_radial_2002_1626)"/>
+<path d="M128 32L211 80V176L128 224L45 176V80L128 32Z" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#232D3F"/>
+<path d="M128 32V224" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#232D3F"/>
+<path d="M34 128H222" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#232D3F"/>
+<path d="M78 184V72" stroke-width="24" stroke-linecap="round" stroke="url(#pkg-nexus-paint3_linear_2002_1626)"/>
+<path d="M178 72V184" stroke-width="24" stroke-linecap="round" stroke="url(#pkg-nexus-paint4_linear_2002_1626)"/>
+<path d="M78 72L178 184" stroke-width="34" stroke-linecap="round" stroke="#0B0F17"/>
+<path d="M78 72L178 184" stroke-width="24" stroke-linecap="round" stroke="url(#pkg-nexus-paint5_linear_2002_1626)"/>
+<path d="M78 87C86.2843 87 93 80.2843 93 72C93 63.7157 86.2843 57 78 57C69.7157 57 63 63.7157 63 72C63 80.2843 69.7157 87 78 87Z" fill="#38BDF8"/>
+<path d="M78 198C85.732 198 92 191.732 92 184C92 176.268 85.732 170 78 170C70.268 170 64 176.268 64 184C64 191.732 70.268 198 78 198Z" fill="#60A5FA"/>
+<path d="M178 86C185.732 86 192 79.732 192 72C192 64.268 185.732 58 178 58C170.268 58 164 64.268 164 72C164 79.732 170.268 86 178 86Z" fill="#818CF8"/>
+<path d="M178 199C186.284 199 193 192.284 193 184C193 175.716 186.284 169 178 169C169.716 169 163 175.716 163 184C163 192.284 169.716 199 178 199Z" fill="#6366F1"/>
+<path d="M128 152C141.255 152 152 141.255 152 128C152 114.745 141.255 104 128 104C114.745 104 104 114.745 104 128C104 141.255 114.745 152 128 152Z" fill="#0B0F17" stroke-width="6" stroke="#60A5FA"/>
+<path d="M140.021 124.464L131.536 115.979C129.583 114.027 126.417 114.027 124.464 115.979L115.979 124.464C114.027 126.417 114.027 129.583 115.979 131.536L124.464 140.021C126.417 141.973 129.583 141.973 131.536 140.021L140.021 131.536C141.973 129.583 141.973 126.417 140.021 124.464Z" fill="#38BDF8"/>
+<path d="M132.596 126.939L129.061 123.404C128.475 122.818 127.525 122.818 126.939 123.404L123.404 126.939C122.818 127.525 122.818 128.475 123.404 129.061L126.939 132.596C127.525 133.182 128.475 133.182 129.061 132.596L132.596 129.061C133.182 128.475 133.182 127.525 132.596 126.939Z" fill="white"/>
+<defs>
+<linearGradient id="pkg-nexus-paint0_linear_2002_1626" x1="6" y1="6" x2="250" y2="250" gradientUnits="userSpaceOnUse">
+<stop stop-color="#151D2E"/>
+<stop offset="1" stop-color="#090D16"/>
+</linearGradient>
+<linearGradient id="pkg-nexus-paint1_linear_2002_1626" x1="6" y1="6" x2="250" y2="250" gradientUnits="userSpaceOnUse">
+<stop stop-color="#38BDF8" stop-opacity="0.55"/>
+<stop offset="0.5" stop-color="#2A3447"/>
+<stop offset="1" stop-color="#818CF8" stop-opacity="0.55"/>
+</linearGradient>
+<radialGradient id="pkg-nexus-paint2_radial_2002_1626" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(128 128) scale(96)">
+<stop stop-color="#38BDF8" stop-opacity="0.22"/>
+<stop offset="0.6" stop-color="#6366F1" stop-opacity="0.08"/>
+<stop offset="1" stop-color="#0B0F17" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="pkg-nexus-paint3_linear_2002_1626" x1="78" y1="184" x2="78" y2="72" gradientUnits="userSpaceOnUse">
+<stop stop-color="#60A5FA"/>
+<stop offset="1" stop-color="#38BDF8"/>
+</linearGradient>
+<linearGradient id="pkg-nexus-paint4_linear_2002_1626" x1="178" y1="72" x2="178" y2="184" gradientUnits="userSpaceOnUse">
+<stop stop-color="#818CF8"/>
+<stop offset="1" stop-color="#6366F1"/>
+</linearGradient>
+<linearGradient id="pkg-nexus-paint5_linear_2002_1626" x1="78" y1="72" x2="189.285" y2="171.361" gradientUnits="userSpaceOnUse">
+<stop stop-color="#38BDF8"/>
+<stop offset="0.5" stop-color="#60A5FA"/>
+<stop offset="1" stop-color="#818CF8"/>
+</linearGradient>
+</defs>
 
 </g>
     <text x="48" y="122" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">nexus</text>
@@ -313,55 +280,42 @@
   <!-- INFUSION -->
   <g transform="translate(330, 266)">
     <g transform="scale(0.375)">
-    <defs>
-        <linearGradient id="pkg-infusion-bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#151D2E" />
-            <stop offset="100%" stop-color="#090D16" />
-        </linearGradient>
-        <linearGradient id="pkg-infusion-borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
-            <stop offset="50%" stop-color="#2A3447" />
-            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.55" />
-        </linearGradient>
-        <radialGradient id="pkg-infusion-coreGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
-            <stop offset="60%" stop-color="#6366F1" stop-opacity="0.08" />
-            <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
-        </radialGradient>
-        <linearGradient id="pkg-infusion-shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38BDF8" />
-            <stop offset="100%" stop-color="#818CF8" />
-        </linearGradient>
-        <linearGradient id="pkg-infusion-streamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#60A5FA" />
-            <stop offset="100%" stop-color="#818CF8" />
-        </linearGradient>
-    </defs>
-
-    <rect x="6" y="6" width="244" height="244" rx="56" fill="url(#pkg-infusion-bgGrad)" stroke="url(#pkg-infusion-borderGrad)" stroke-width="8" />
-    <circle cx="128" cy="128" r="96" fill="url(#pkg-infusion-coreGlow)" />
-
-    <g stroke="#232D3F" stroke-width="4" stroke-linecap="round" fill="none">
-        <line x1="128" y1="32" x2="128" y2="224" />
-        <line x1="34" y1="128" x2="222" y2="128" />
-    </g>
-
-    <!-- Outer Crest -->
-    <path d="M 74 84 L 128 64 L 182 84 L 172 156 L 128 192 L 84 156 Z" fill="none" stroke="url(#pkg-infusion-shieldGrad)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
-
-    <!-- Central 'I' Pillar with Dark Cutout Halo -->
-    <line x1="128" y1="64" x2="128" y2="192" stroke="#0B0F17" stroke-width="34" stroke-linecap="round" />
-    <line x1="128" y1="64" x2="128" y2="192" stroke="url(#pkg-infusion-streamGrad)" stroke-width="24" stroke-linecap="round" />
-
-    <circle cx="128" cy="64" r="15" fill="#38BDF8" />
-    <circle cx="128" cy="192" r="15" fill="#818CF8" />
-
-    <!-- Hybrid Infusion Core -->
-    <circle cx="128" cy="128" r="24" fill="#0B0F17" stroke="#60A5FA" stroke-width="6" />
-    <g transform="translate(128, 128) rotate(45)">
-        <rect x="-11" y="-11" width="22" height="22" rx="5" fill="#38BDF8" />
-        <rect x="-4" y="-4" width="8" height="8" rx="1.5" fill="#FFFFFF" />
-    </g>
+<path d="M194 6H62C31.0721 6 6 31.0721 6 62V194C6 224.928 31.0721 250 62 250H194C224.928 250 250 224.928 250 194V62C250 31.0721 224.928 6 194 6Z" fill="url(#pkg-infusion-paint0_linear_2002_1611)" stroke-width="8" stroke="url(#pkg-infusion-paint1_linear_2002_1611)"/>
+<path d="M128 224C181.019 224 224 181.019 224 128C224 74.9807 181.019 32 128 32C74.9807 32 32 74.9807 32 128C32 181.019 74.9807 224 128 224Z" fill="url(#pkg-infusion-paint2_radial_2002_1611)"/>
+<path d="M128 32V224" stroke-width="4" stroke-linecap="round" stroke="#232D3F"/>
+<path d="M34 128H222" stroke-width="4" stroke-linecap="round" stroke="#232D3F"/>
+<path d="M74 84L128 64L182 84L172 156L128 192L84 156L74 84Z" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" stroke="url(#pkg-infusion-paint3_linear_2002_1611)"/>
+<path d="M128 64V192" stroke-width="34" stroke-linecap="round" stroke="#0B0F17"/>
+<path d="M128 64V192" stroke-width="24" stroke-linecap="round" stroke="url(#pkg-infusion-paint4_linear_2002_1611)"/>
+<path d="M128 79C136.284 79 143 72.2843 143 64C143 55.7157 136.284 49 128 49C119.716 49 113 55.7157 113 64C113 72.2843 119.716 79 128 79Z" fill="#38BDF8"/>
+<path d="M128 207C136.284 207 143 200.284 143 192C143 183.716 136.284 177 128 177C119.716 177 113 183.716 113 192C113 200.284 119.716 207 128 207Z" fill="#818CF8"/>
+<path d="M128 152C141.255 152 152 141.255 152 128C152 114.745 141.255 104 128 104C114.745 104 104 114.745 104 128C104 141.255 114.745 152 128 152Z" fill="#0B0F17" stroke-width="6" stroke="#60A5FA"/>
+<path d="M140.021 124.464L131.536 115.979C129.583 114.027 126.417 114.027 124.464 115.979L115.979 124.464C114.027 126.417 114.027 129.583 115.979 131.536L124.464 140.021C126.417 141.973 129.583 141.973 131.536 140.021L140.021 131.536C141.973 129.583 141.973 126.417 140.021 124.464Z" fill="#38BDF8"/>
+<path d="M132.596 126.939L129.061 123.404C128.475 122.818 127.525 122.818 126.939 123.404L123.404 126.939C122.818 127.525 122.818 128.475 123.404 129.061L126.939 132.596C127.525 133.182 128.475 133.182 129.061 132.596L132.596 129.061C133.182 128.475 133.182 127.525 132.596 126.939Z" fill="white"/>
+<defs>
+<linearGradient id="pkg-infusion-paint0_linear_2002_1611" x1="6" y1="6" x2="250" y2="250" gradientUnits="userSpaceOnUse">
+<stop stop-color="#151D2E"/>
+<stop offset="1" stop-color="#090D16"/>
+</linearGradient>
+<linearGradient id="pkg-infusion-paint1_linear_2002_1611" x1="6" y1="6" x2="250" y2="250" gradientUnits="userSpaceOnUse">
+<stop stop-color="#38BDF8" stop-opacity="0.55"/>
+<stop offset="0.5" stop-color="#2A3447"/>
+<stop offset="1" stop-color="#818CF8" stop-opacity="0.55"/>
+</linearGradient>
+<radialGradient id="pkg-infusion-paint2_radial_2002_1611" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(128 128) scale(96)">
+<stop stop-color="#38BDF8" stop-opacity="0.22"/>
+<stop offset="0.6" stop-color="#6366F1" stop-opacity="0.08"/>
+<stop offset="1" stop-color="#0B0F17" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="pkg-infusion-paint3_linear_2002_1611" x1="74" y1="64" x2="200.175" y2="170.46" gradientUnits="userSpaceOnUse">
+<stop stop-color="#38BDF8"/>
+<stop offset="1" stop-color="#818CF8"/>
+</linearGradient>
+<linearGradient id="pkg-infusion-paint4_linear_2002_1611" x1="128" y1="64" x2="128" y2="192" gradientUnits="userSpaceOnUse">
+<stop stop-color="#60A5FA"/>
+<stop offset="1" stop-color="#818CF8"/>
+</linearGradient>
+</defs>
 
 </g>
     <text x="48" y="122" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">infusion</text>
@@ -492,64 +446,51 @@
   <!-- HTTPX -->
   <g transform="translate(723, 266)">
     <g transform="scale(0.375)">
-    <defs>
-        <linearGradient id="pkg-httpx-bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#151D2E" />
-            <stop offset="100%" stop-color="#090D16" />
-        </linearGradient>
-        <linearGradient id="pkg-httpx-borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
-            <stop offset="50%" stop-color="#2A3447" />
-            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.55" />
-        </linearGradient>
-        <radialGradient id="pkg-httpx-coreGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
-            <stop offset="60%" stop-color="#6366F1" stop-opacity="0.08" />
-            <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
-        </radialGradient>
-        <linearGradient id="pkg-httpx-leftPillar" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#38BDF8" />
-            <stop offset="100%" stop-color="#60A5FA" />
-        </linearGradient>
-        <linearGradient id="pkg-httpx-rightPillar" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#818CF8" />
-            <stop offset="100%" stop-color="#6366F1" />
-        </linearGradient>
-        <linearGradient id="pkg-httpx-crossPipe" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#38BDF8" />
-            <stop offset="100%" stop-color="#818CF8" />
-        </linearGradient>
-    </defs>
-
-    <rect x="6" y="6" width="244" height="244" rx="56" fill="url(#pkg-httpx-bgGrad)" stroke="url(#pkg-httpx-borderGrad)" stroke-width="8" />
-    <circle cx="128" cy="128" r="96" fill="url(#pkg-httpx-coreGlow)" />
-
-    <g stroke="#232D3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <line x1="128" y1="32" x2="128" y2="224" />
-        <line x1="34" y1="128" x2="222" y2="128" />
-        <polyline points="48,114 34,128 48,142" />
-        <polyline points="208,114 222,128 208,142" />
-    </g>
-
-    <!-- Left & Right 'H' Pillars -->
-    <line x1="78" y1="68" x2="78" y2="188" stroke="url(#pkg-httpx-leftPillar)" stroke-width="24" stroke-linecap="round" />
-    <line x1="178" y1="68" x2="178" y2="188" stroke="url(#pkg-httpx-rightPillar)" stroke-width="24" stroke-linecap="round" />
-
-    <!-- Horizontal Bridge with Dark Cutout Halo -->
-    <line x1="78" y1="128" x2="178" y2="128" stroke="#0B0F17" stroke-width="32" stroke-linecap="round" />
-    <line x1="78" y1="128" x2="178" y2="128" stroke="url(#pkg-httpx-crossPipe)" stroke-width="22" stroke-linecap="round" />
-
-    <circle cx="78" cy="68" r="15" fill="#38BDF8" />
-    <circle cx="78" cy="188" r="15" fill="#60A5FA" />
-    <circle cx="178" cy="68" r="15" fill="#818CF8" />
-    <circle cx="178" cy="188" r="15" fill="#6366F1" />
-
-    <!-- Hybrid Interceptor Core -->
-    <circle cx="128" cy="128" r="24" fill="#0B0F17" stroke="#60A5FA" stroke-width="6" />
-    <g transform="translate(128, 128) rotate(45)">
-        <rect x="-11" y="-11" width="22" height="22" rx="5" fill="#38BDF8" />
-        <rect x="-4" y="-4" width="8" height="8" rx="1.5" fill="#FFFFFF" />
-    </g>
+<path d="M194 6H62C31.0721 6 6 31.0721 6 62V194C6 224.928 31.0721 250 62 250H194C224.928 250 250 224.928 250 194V62C250 31.0721 224.928 6 194 6Z" fill="url(#pkg-httpx-paint0_linear_2002_1575)" stroke-width="8" stroke="url(#pkg-httpx-paint1_linear_2002_1575)"/>
+<path d="M128 224C181.019 224 224 181.019 224 128C224 74.9807 181.019 32 128 32C74.9807 32 32 74.9807 32 128C32 181.019 74.9807 224 128 224Z" fill="url(#pkg-httpx-paint2_radial_2002_1575)"/>
+<path d="M128 32V224" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#232D3F"/>
+<path d="M34 128H222" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#232D3F"/>
+<path d="M48 114L34 128L48 142" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#232D3F"/>
+<path d="M208 114L222 128L208 142" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#232D3F"/>
+<path d="M78 68V188" stroke-width="24" stroke-linecap="round" stroke="url(#pkg-httpx-paint3_linear_2002_1575)"/>
+<path d="M178 68V188" stroke-width="24" stroke-linecap="round" stroke="url(#pkg-httpx-paint4_linear_2002_1575)"/>
+<path d="M78 128H178" stroke-width="32" stroke-linecap="round" stroke="#0B0F17"/>
+<path d="M78 128H178" stroke-width="22" stroke-linecap="round" stroke="url(#pkg-httpx-paint5_linear_2002_1575)"/>
+<path d="M78 83C86.2843 83 93 76.2843 93 68C93 59.7157 86.2843 53 78 53C69.7157 53 63 59.7157 63 68C63 76.2843 69.7157 83 78 83Z" fill="#38BDF8"/>
+<path d="M78 203C86.2843 203 93 196.284 93 188C93 179.716 86.2843 173 78 173C69.7157 173 63 179.716 63 188C63 196.284 69.7157 203 78 203Z" fill="#60A5FA"/>
+<path d="M178 83C186.284 83 193 76.2843 193 68C193 59.7157 186.284 53 178 53C169.716 53 163 59.7157 163 68C163 76.2843 169.716 83 178 83Z" fill="#818CF8"/>
+<path d="M178 203C186.284 203 193 196.284 193 188C193 179.716 186.284 173 178 173C169.716 173 163 179.716 163 188C163 196.284 169.716 203 178 203Z" fill="#6366F1"/>
+<path d="M128 152C141.255 152 152 141.255 152 128C152 114.745 141.255 104 128 104C114.745 104 104 114.745 104 128C104 141.255 114.745 152 128 152Z" fill="#0B0F17" stroke-width="6" stroke="#60A5FA"/>
+<path d="M140.021 124.464L131.536 115.979C129.583 114.027 126.417 114.027 124.464 115.979L115.979 124.464C114.027 126.417 114.027 129.583 115.979 131.536L124.464 140.021C126.417 141.973 129.583 141.973 131.536 140.021L140.021 131.536C141.973 129.583 141.973 126.417 140.021 124.464Z" fill="#38BDF8"/>
+<path d="M132.596 126.939L129.061 123.404C128.475 122.818 127.525 122.818 126.939 123.404L123.404 126.939C122.818 127.525 122.818 128.475 123.404 129.061L126.939 132.596C127.525 133.182 128.475 133.182 129.061 132.596L132.596 129.061C133.182 128.475 133.182 127.525 132.596 126.939Z" fill="white"/>
+<defs>
+<linearGradient id="pkg-httpx-paint0_linear_2002_1575" x1="6" y1="6" x2="250" y2="250" gradientUnits="userSpaceOnUse">
+<stop stop-color="#151D2E"/>
+<stop offset="1" stop-color="#090D16"/>
+</linearGradient>
+<linearGradient id="pkg-httpx-paint1_linear_2002_1575" x1="6" y1="6" x2="250" y2="250" gradientUnits="userSpaceOnUse">
+<stop stop-color="#38BDF8" stop-opacity="0.55"/>
+<stop offset="0.5" stop-color="#2A3447"/>
+<stop offset="1" stop-color="#818CF8" stop-opacity="0.55"/>
+</linearGradient>
+<radialGradient id="pkg-httpx-paint2_radial_2002_1575" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(128 128) scale(96)">
+<stop stop-color="#38BDF8" stop-opacity="0.22"/>
+<stop offset="0.6" stop-color="#6366F1" stop-opacity="0.08"/>
+<stop offset="1" stop-color="#0B0F17" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="pkg-httpx-paint3_linear_2002_1575" x1="78" y1="68" x2="78" y2="188" gradientUnits="userSpaceOnUse">
+<stop stop-color="#38BDF8"/>
+<stop offset="1" stop-color="#60A5FA"/>
+</linearGradient>
+<linearGradient id="pkg-httpx-paint4_linear_2002_1575" x1="178" y1="68" x2="178" y2="188" gradientUnits="userSpaceOnUse">
+<stop stop-color="#818CF8"/>
+<stop offset="1" stop-color="#6366F1"/>
+</linearGradient>
+<linearGradient id="pkg-httpx-paint5_linear_2002_1575" x1="78" y1="128" x2="178" y2="128" gradientUnits="userSpaceOnUse">
+<stop stop-color="#38BDF8"/>
+<stop offset="1" stop-color="#818CF8"/>
+</linearGradient>
+</defs>
 
 </g>
     <text x="48" y="122" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">httpx</text>
@@ -617,74 +558,46 @@
   <!-- PRISM -->
   <g transform="translate(985, 266)">
     <g transform="scale(0.375)">
-    <defs>
-        <linearGradient id="pkg-prism-bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#151D2E" />
-            <stop offset="100%" stop-color="#090D16" />
-        </linearGradient>
-
-        <linearGradient id="pkg-prism-borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
-            <stop offset="50%" stop-color="#2A3447" />
-            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.55" />
-        </linearGradient>
-
-        <radialGradient id="pkg-prism-prismGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
-            <stop offset="60%" stop-color="#6366F1" stop-opacity="0.08" />
-            <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
-        </radialGradient>
-
-        <linearGradient id="pkg-prism-pSpine" x1="0%" y1="100%" x2="0%" y2="0%">
-            <stop offset="0%" stop-color="#60A5FA" />
-            <stop offset="100%" stop-color="#38BDF8" />
-        </linearGradient>
-
-        <linearGradient id="pkg-prism-pBowl" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38BDF8" />
-            <stop offset="50%" stop-color="#60A5FA" />
-            <stop offset="100%" stop-color="#818CF8" />
-        </linearGradient>
-    </defs>
-
-    <!-- Base Squircle -->
-    <rect x="6" y="6" width="244" height="244" rx="56" fill="url(#pkg-prism-bgGrad)" stroke="url(#pkg-prism-borderGrad)" stroke-width="8" />
-    <circle cx="128" cy="128" r="96" fill="url(#pkg-prism-prismGlow)" />
-
-    <!-- Subtle Technical Crosshair & Refracted Light Rays -->
-    <g stroke="#232D3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <line x1="128" y1="32" x2="128" y2="224" />
-        <line x1="34" y1="128" x2="222" y2="128" />
-        <!-- Subtle Refracted Rays Fanning Right -->
-        <line x1="168" y1="104" x2="216" y2="80" />
-        <line x1="168" y1="128" x2="222" y2="128" />
-        <line x1="168" y1="152" x2="216" y2="176" />
-    </g>
-
-    <!-- 'P' Bowl (Faceted/Rounded Loop layered behind spine) -->
-    <path
-            d="M 88 72 L 138 72 A 34 34 0 0 1 138 140 L 88 140"
-            fill="none"
-            stroke="url(#pkg-prism-pBowl)"
-            stroke-width="24"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-    />
-
-    <!-- 'P' Vertical Spine (Layered on top with dark cutout halo) -->
-    <line x1="88" y1="188" x2="88" y2="72" stroke="#0B0F17" stroke-width="34" stroke-linecap="round" />
-    <line x1="88" y1="188" x2="88" y2="72" stroke="url(#pkg-prism-pSpine)" stroke-width="24" stroke-linecap="round" />
-
-    <!-- Terminal Nodes -->
-    <circle cx="88" cy="72" r="15" fill="#38BDF8" />
-    <circle cx="88" cy="188" r="15" fill="#60A5FA" />
-
-    <!-- Hybrid Prism Refraction Core (Positioned at the 'P' return junction) -->
-    <circle cx="132" cy="140" r="22" fill="#0B0F17" stroke="#60A5FA" stroke-width="6" />
-    <g transform="translate(132, 140) rotate(45)">
-        <rect x="-10" y="-10" width="20" height="20" rx="4.5" fill="#38BDF8" />
-        <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.5" fill="#FFFFFF" />
-    </g>
+<path d="M194 6H62C31.0721 6 6 31.0721 6 62V194C6 224.928 31.0721 250 62 250H194C224.928 250 250 224.928 250 194V62C250 31.0721 224.928 6 194 6Z" fill="url(#pkg-prism-paint0_linear_2002_1645)" stroke-width="8" stroke="url(#pkg-prism-paint1_linear_2002_1645)"/>
+<path d="M128 224C181.019 224 224 181.019 224 128C224 74.9807 181.019 32 128 32C74.9807 32 32 74.9807 32 128C32 181.019 74.9807 224 128 224Z" fill="url(#pkg-prism-paint2_radial_2002_1645)"/>
+<path d="M128 32V224" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#232D3F"/>
+<path d="M34 128H222" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#232D3F"/>
+<path d="M168 104L216 80" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#232D3F"/>
+<path d="M168 128H222" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#232D3F"/>
+<path d="M168 152L216 176" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#232D3F"/>
+<path d="M88 72H138C147.017 72 155.665 75.5821 162.042 81.9584C168.418 88.3346 172 96.9826 172 106C172 115.017 168.418 123.665 162.042 130.042C155.665 136.418 147.017 140 138 140H88" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" stroke="url(#pkg-prism-paint3_linear_2002_1645)"/>
+<path d="M88 188V72" stroke-width="34" stroke-linecap="round" stroke="#0B0F17"/>
+<path d="M88 188V72" stroke-width="24" stroke-linecap="round" stroke="url(#pkg-prism-paint4_linear_2002_1645)"/>
+<path d="M88 87C96.2843 87 103 80.2843 103 72C103 63.7157 96.2843 57 88 57C79.7157 57 73 63.7157 73 72C73 80.2843 79.7157 87 88 87Z" fill="#38BDF8"/>
+<path d="M88 203C96.2843 203 103 196.284 103 188C103 179.716 96.2843 173 88 173C79.7157 173 73 179.716 73 188C73 196.284 79.7157 203 88 203Z" fill="#60A5FA"/>
+<path d="M132 162C144.15 162 154 152.15 154 140C154 127.85 144.15 118 132 118C119.85 118 110 127.85 110 140C110 152.15 119.85 162 132 162Z" fill="#0B0F17" stroke-width="6" stroke="#60A5FA"/>
+<path d="M142.96 136.818L135.182 129.04C133.425 127.282 130.575 127.282 128.818 129.04L121.04 136.818C119.282 138.575 119.282 141.425 121.04 143.182L128.818 150.96C130.575 152.717 133.425 152.717 135.182 150.96L142.96 143.182C144.718 141.425 144.718 138.575 142.96 136.818Z" fill="#38BDF8"/>
+<path d="M135.889 138.939L133.061 136.111C132.475 135.525 131.525 135.525 130.939 136.111L128.111 138.939C127.525 139.525 127.525 140.475 128.111 141.061L130.939 143.889C131.525 144.475 132.475 144.475 133.061 143.889L135.889 141.061C136.475 140.475 136.475 139.525 135.889 138.939Z" fill="white"/>
+<defs>
+<linearGradient id="pkg-prism-paint0_linear_2002_1645" x1="6" y1="6" x2="250" y2="250" gradientUnits="userSpaceOnUse">
+<stop stop-color="#151D2E"/>
+<stop offset="1" stop-color="#090D16"/>
+</linearGradient>
+<linearGradient id="pkg-prism-paint1_linear_2002_1645" x1="6" y1="6" x2="250" y2="250" gradientUnits="userSpaceOnUse">
+<stop stop-color="#38BDF8" stop-opacity="0.55"/>
+<stop offset="0.5" stop-color="#2A3447"/>
+<stop offset="1" stop-color="#818CF8" stop-opacity="0.55"/>
+</linearGradient>
+<radialGradient id="pkg-prism-paint2_radial_2002_1645" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(128 128) scale(96)">
+<stop stop-color="#38BDF8" stop-opacity="0.22"/>
+<stop offset="0.6" stop-color="#6366F1" stop-opacity="0.08"/>
+<stop offset="1" stop-color="#0B0F17" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="pkg-prism-paint3_linear_2002_1645" x1="88" y1="72" x2="154.51" y2="154.159" gradientUnits="userSpaceOnUse">
+<stop stop-color="#38BDF8"/>
+<stop offset="0.5" stop-color="#60A5FA"/>
+<stop offset="1" stop-color="#818CF8"/>
+</linearGradient>
+<linearGradient id="pkg-prism-paint4_linear_2002_1645" x1="88" y1="188" x2="88" y2="72" gradientUnits="userSpaceOnUse">
+<stop stop-color="#60A5FA"/>
+<stop offset="1" stop-color="#38BDF8"/>
+</linearGradient>
+</defs>
 
 </g>
     <text x="48" y="122" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">prism</text>
@@ -694,72 +607,53 @@
   <!-- RELAY -->
   <g transform="translate(1116, 266)">
     <g transform="scale(0.375)">
-    <defs>
-        <linearGradient id="pkg-relay-bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#151D2E" />
-            <stop offset="100%" stop-color="#090D16" />
-        </linearGradient>
-
-        <linearGradient id="pkg-relay-borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55" />
-            <stop offset="50%" stop-color="#2A3447" />
-            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.55" />
-        </linearGradient>
-
-        <radialGradient id="pkg-relay-prismGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
-            <stop offset="60%" stop-color="#6366F1" stop-opacity="0.08" />
-            <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
-        </radialGradient>
-
-        <linearGradient id="pkg-relay-pSpine" x1="0%" y1="100%" x2="0%" y2="0%">
-            <stop offset="0%" stop-color="#60A5FA" />
-            <stop offset="100%" stop-color="#38BDF8" />
-        </linearGradient>
-
-        <linearGradient id="pkg-relay-prismFacet" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#38BDF8" />
-            <stop offset="50%" stop-color="#60A5FA" />
-            <stop offset="100%" stop-color="#818CF8" />
-        </linearGradient>
-    </defs>
-
-    <!-- Base Squircle -->
-    <rect x="6" y="6" width="244" height="244" rx="56" fill="url(#pkg-relay-bgGrad)" stroke="url(#pkg-relay-borderGrad)" stroke-width="8" />
-    <circle cx="128" cy="128" r="96" fill="url(#pkg-relay-prismGlow)" />
-
-    <!-- Subtle Technical Crosshair & Refracted Rays -->
-    <g stroke="#232D3F" stroke-width="4" stroke-linecap="round" fill="none">
-        <line x1="128" y1="32" x2="128" y2="224" />
-        <line x1="34" y1="128" x2="222" y2="128" />
-        <line x1="176" y1="106" x2="220" y2="82" />
-        <line x1="176" y1="106" x2="222" y2="132" />
-    </g>
-
-    <!-- Triangular Prism 'P' Facet -->
-    <polyline
-            points="88,72 176,106 88,140"
-            fill="none"
-            stroke="url(#pkg-relay-prismFacet)"
-            stroke-width="24"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-    />
-
-    <!-- 'P' Vertical Spine with Dark Cutout Halo -->
-    <line x1="88" y1="188" x2="88" y2="72" stroke="#0B0F17" stroke-width="34" stroke-linecap="round" />
-    <line x1="88" y1="188" x2="88" y2="72" stroke="url(#pkg-relay-pSpine)" stroke-width="24" stroke-linecap="round" />
-
-    <!-- Terminal Nodes -->
-    <circle cx="88" cy="72" r="15" fill="#38BDF8" />
-    <circle cx="88" cy="188" r="15" fill="#60A5FA" />
-
-    <!-- Hybrid Prism Apex Core -->
-    <circle cx="176" cy="106" r="22" fill="#0B0F17" stroke="#60A5FA" stroke-width="6" />
-    <g transform="translate(176, 106) rotate(45)">
-        <rect x="-10" y="-10" width="20" height="20" rx="4.5" fill="#38BDF8" />
-        <rect x="-3.5" y="-3.5" width="7" height="7" rx="1.5" fill="#FFFFFF" />
-    </g>
+<path d="M194 6H62C31.0721 6 6 31.0721 6 62V194C6 224.928 31.0721 250 62 250H194C224.928 250 250 224.928 250 194V62C250 31.0721 224.928 6 194 6Z" fill="url(#pkg-relay-paint0_linear_2002_1411)" stroke-width="8" stroke="url(#pkg-relay-paint1_linear_2002_1411)"/>
+<path d="M128 224C181.019 224 224 181.019 224 128C224 74.9807 181.019 32 128 32C74.9807 32 32 74.9807 32 128C32 181.019 74.9807 224 128 224Z" fill="url(#pkg-relay-paint2_radial_2002_1411)"/>
+<path d="M128 32V224" stroke-width="4" stroke-linecap="round" stroke="#232D3F"/>
+<path d="M34 128H222" stroke-width="4" stroke-linecap="round" stroke="#232D3F"/>
+<path d="M176 106L220 82" stroke-width="4" stroke-linecap="round" stroke="#232D3F"/>
+<path d="M176 106L222 132" stroke-width="4" stroke-linecap="round" stroke="#232D3F"/>
+<path d="M88 72L176 106L88 140" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" stroke="url(#pkg-relay-paint3_linear_2002_1411)"/>
+<path d="M88 203C96.2843 203 103 196.284 103 188C103 179.716 96.2843 173 88 173C79.7157 173 73 179.716 73 188C73 196.284 79.7157 203 88 203Z" fill="#60A5FA"/>
+<path d="M176 128C188.15 128 198 118.15 198 106C198 93.8497 188.15 84 176 84C163.85 84 154 93.8497 154 106C154 118.15 163.85 128 176 128Z" fill="#0B0F17" stroke-width="6" stroke="#60A5FA"/>
+<path d="M186.96 102.818L179.182 95.0398C177.425 93.2825 174.575 93.2825 172.818 95.0398L165.04 102.818C163.282 104.575 163.282 107.425 165.04 109.182L172.818 116.96C174.575 118.718 177.425 118.718 179.182 116.96L186.96 109.182C188.718 107.425 188.718 104.575 186.96 102.818Z" fill="#38BDF8"/>
+<path d="M179.889 104.939L177.061 102.111C176.475 101.525 175.525 101.525 174.939 102.111L172.111 104.939C171.525 105.525 171.525 106.475 172.111 107.061L174.939 109.889C175.525 110.475 176.475 110.475 177.061 109.889L179.889 107.061C180.475 106.475 180.475 105.525 179.889 104.939Z" fill="white"/>
+<path d="M186.96 102.818L179.182 95.0398C177.425 93.2825 174.575 93.2825 172.818 95.0398L165.04 102.818C163.282 104.575 163.282 107.425 165.04 109.182L172.818 116.96C174.575 118.718 177.425 118.718 179.182 116.96L186.96 109.182C188.718 107.425 188.718 104.575 186.96 102.818Z" fill="#38BDF8"/>
+<path d="M179.889 104.939L177.061 102.111C176.475 101.525 175.525 101.525 174.939 102.111L172.111 104.939C171.525 105.525 171.525 106.475 172.111 107.061L174.939 109.889C175.525 110.475 176.475 110.475 177.061 109.889L179.889 107.061C180.475 106.475 180.475 105.525 179.889 104.939Z" fill="white"/>
+<path d="M113 142C117.276 151.876 158.808 191.649 160.225 193.155" stroke-width="18" stroke-linejoin="bevel" stroke="url(#pkg-relay-paint4_linear_2002_1411)"/>
+<path d="M154 201C161.732 201 168 195.079 168 187.776C168 180.472 161.732 174.552 154 174.552C146.268 174.552 140 180.472 140 187.776C140 195.079 146.268 201 154 201Z" fill="#8294EF"/>
+<path d="M88 188V72" stroke-width="34" stroke-linecap="round" stroke="#0B0F17"/>
+<path d="M88 188V72" stroke-width="24" stroke-linecap="round" stroke="url(#pkg-relay-paint5_linear_2002_1411)"/>
+<path d="M88 87C96.2843 87 103 80.2843 103 72C103 63.7157 96.2843 57 88 57C79.7157 57 73 63.7157 73 72C73 80.2843 79.7157 87 88 87Z" fill="#38BDF8"/>
+<defs>
+<linearGradient id="pkg-relay-paint0_linear_2002_1411" x1="6" y1="6" x2="250" y2="250" gradientUnits="userSpaceOnUse">
+<stop stop-color="#151D2E"/>
+<stop offset="1" stop-color="#090D16"/>
+</linearGradient>
+<linearGradient id="pkg-relay-paint1_linear_2002_1411" x1="6" y1="6" x2="250" y2="250" gradientUnits="userSpaceOnUse">
+<stop stop-color="#38BDF8" stop-opacity="0.55"/>
+<stop offset="0.5" stop-color="#2A3447"/>
+<stop offset="1" stop-color="#818CF8" stop-opacity="0.55"/>
+</linearGradient>
+<radialGradient id="pkg-relay-paint2_radial_2002_1411" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(128 128) scale(96)">
+<stop stop-color="#38BDF8" stop-opacity="0.22"/>
+<stop offset="0.6" stop-color="#6366F1" stop-opacity="0.08"/>
+<stop offset="1" stop-color="#0B0F17" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="pkg-relay-paint3_linear_2002_1411" x1="88" y1="72" x2="153.801" y2="157.154" gradientUnits="userSpaceOnUse">
+<stop stop-color="#38BDF8"/>
+<stop offset="0.5" stop-color="#60A5FA"/>
+<stop offset="1" stop-color="#818CF8"/>
+</linearGradient>
+<linearGradient id="pkg-relay-paint4_linear_2002_1411" x1="132.523" y1="145.317" x2="132.523" y2="193.65" gradientUnits="userSpaceOnUse">
+<stop offset="0.240385" stop-color="#6C9CF9"/>
+<stop offset="1" stop-color="#8F90EA"/>
+</linearGradient>
+<linearGradient id="pkg-relay-paint5_linear_2002_1411" x1="88" y1="188" x2="88" y2="72" gradientUnits="userSpaceOnUse">
+<stop stop-color="#60A5FA"/>
+<stop offset="1" stop-color="#38BDF8"/>
+</linearGradient>
+</defs>
 
 </g>
     <text x="48" y="122" text-anchor="middle" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="600">relay</text>
