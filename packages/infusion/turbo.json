@@ -3,7 +3,8 @@
 	"tasks": {
 		"infusion-build": {
 			"cache": true,
-			"outputs": ["dist/**"]
+			"outputs": ["dist/**"],
+			"dependsOn": ["^codec-build", "^sentinel-build"]
 		},
 		"infusion-test": {
 			"cache": false,

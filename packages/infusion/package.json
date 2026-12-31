@@ -33,6 +33,10 @@
 		"clean:node": "rm -rf node_modules",
 		"clean:dist": "rm -rf dist"
 	},
+	"dependencies": {
+		"@synergy-js/verdict": "workspace:*",
+		"@synergy-js/sentinel": "workspace:*"
+	},
 	"devDependencies": {
 		"@rsdoctor/core": "catalog:",
 		"@rslib/core": "catalog:",

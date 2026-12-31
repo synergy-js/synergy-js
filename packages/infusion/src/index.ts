@@ -1,4 +1,5 @@
-export { Infusion, getActiveContainer, inject } from "./infusion.ts"
+export { Infusion } from "./infusion.ts"
+export { getActiveContainer, inject, tryInject, setContextResolver } from "./context.ts"
 export { InjectionToken, type ProviderToken } from "./injection-token.ts"
 export type {
 	TokenType,
@@ -9,6 +10,7 @@ export type {
 	AnyToken,
 	InjectableMetadata,
 	InjectOptions,
+	ServiceOptions,
 } from "./types.ts"
 export { INJECTABLE_META } from "./types.ts"
 export { Service, getServiceMeta } from "./service.ts"
