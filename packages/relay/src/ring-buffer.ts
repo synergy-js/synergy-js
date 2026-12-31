@@ -1,29 +1,32 @@
 export class RingBuffer<T> {
-	private readonly buffer: Array<T | undefined>
-	private head = 0
-	private count = 0
+	private readonly _buffer: Array<T | undefined>
+	private _head = 0
+	private _count = 0
 
 	constructor(private readonly capacity: number) {
-		this.buffer = new Array<T | undefined>(Math.max(0, capacity))
+		this._buffer = new Array<T | undefined>(Math.max(0, capacity))
 	}
 
 	push(item: T): void {
-		if (this.capacity <= 0) return
+		if (this.capacity <= 0) {
+			return
+		}
 
-		const index = (this.head + this.count) % this.capacity
-		this.buffer[index] = item
+		const index = (this._head + this._count) % this.capacity
+		this._buffer[index] = item
 
-		if (this.count < this.capacity) {
-			this.count++
-		} else {
-			this.head = (this.head + 1) % this.capacity
+		if (this._count < this.capacity) {
+			this._count++
+		}
+		else {
+			this._head = (this._head + 1) % this.capacity
 		}
 	}
 
 	toArray(): T[] {
 		const result: T[] = []
-		for (let i = 0; i < this.count; i++) {
-			const item = this.buffer[(this.head + i) % this.capacity]
+		for (let i = 0; i < this._count; i++) {
+			const item = this._buffer[(this._head + i) % this.capacity]
 			if (item !== undefined) {
 				result.push(item)
 			}
@@ -36,12 +39,12 @@ export class RingBuffer<T> {
 	}
 
 	clear(): void {
-		this.buffer.fill(undefined)
-		this.head = 0
-		this.count = 0
+		this._buffer.fill(undefined)
+		this._head = 0
+		this._count = 0
 	}
 
 	get size(): number {
-		return this.count
+		return this._count
 	}
 }

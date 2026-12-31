@@ -8,6 +8,8 @@ import type {
 } from "../types.ts"
 import { patternToRegex } from "./matcher.ts"
 
+import { tryAsync } from "@synergy-js/verdict"
+
 export interface Subscription {
 	id: number
 	pattern: string
@@ -81,23 +83,27 @@ export class Dispatcher {
 	}
 
 	async invoke(sub: Subscription, event: StoredEvent): Promise<void> {
-		try {
-			await sub.handler(event.payload, event.meta)
-		} catch (error) {
-			const entry: DeadLetterEntry = {
-				originalMeta: event.meta,
-				payload: event.payload,
-				error,
-				handler: sub.group ?? sub.pattern,
-				failedAt: Date.now(),
-			}
-			this.deadLetters.push(entry)
-			this.onUnhandledError?.(entry)
-		} finally {
+		const res = await tryAsync(
+			async () => sub.handler(event.payload, event.meta),
+			"EVENT_HANDLER_ERROR",
+		)
+
+		if (res.isOk()) {
 			if (sub.group) {
 				await this.offsets.set(sub.group, event.meta.id)
 			}
+			return
 		}
+
+		const entry: DeadLetterEntry = {
+			originalMeta: event.meta,
+			payload: event.payload,
+			error: res.error,
+			handler: sub.group ?? sub.pattern,
+			failedAt: Date.now(),
+		}
+		this.deadLetters.push(entry)
+		this.onUnhandledError?.(entry)
 	}
 
 	getDeadLetters(): DeadLetterEntry[] {

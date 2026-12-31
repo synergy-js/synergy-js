@@ -1,3 +1,4 @@
+import type {AppError} from "@synergy-js/verdict"
 import type { EventEngine } from "./engine/event-engine.ts"
 
 export interface EventMeta {
@@ -19,7 +20,7 @@ export interface StoredEvent<T = unknown> {
 export interface DeadLetterEntry<T = unknown> {
 	readonly originalMeta: EventMeta
 	readonly payload: T
-	readonly error: unknown
+	readonly error: AppError
 	readonly handler?: string
 	readonly failedAt: number
 }
@@ -100,4 +101,30 @@ export interface EngineOptions {
 	offsetStore?: OffsetStore
 	requestTimeoutMs?: number
 	onUnhandledError?: (entry: DeadLetterEntry) => void
+}
+
+export interface StorageStoreOptions {
+	key?: string
+	flushIntervalMs?: number
+	crossTabSync?: boolean
+}
+
+export interface AsyncKeyValueDriver {
+	get(key: string): Promise<string | null>
+	set(key: string, value: string): Promise<void>
+	delete(key: string): Promise<void>
+}
+
+export interface EngineStats {
+	seq: number
+	topics: string[]
+	responders: string[]
+	offsets: Record<string, number>
+	historyCount: number
+	deadLetterCount: number
+}
+
+export interface StreamSubscription {
+	unsubscribe(): void
+	readonly closed: boolean
 }

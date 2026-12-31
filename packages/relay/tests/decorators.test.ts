@@ -1,4 +1,4 @@
-import { describe, expect, it } from "@rstest/core"
+import { describe, expect, it } from "bun:test"
 import { Debounce, EventEngine, Once, On, Respond, Retry, Throttle } from "../src"
 
 const flush = (ms = 0) => new Promise<void>((resolve) => setTimeout(resolve, ms))

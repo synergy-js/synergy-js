@@ -1,9 +1,7 @@
-export interface StreamSubscription {
-	unsubscribe(): void
-	readonly closed: boolean
-}
+import {type AppError, tryAsync} from "@synergy-js/verdict"
+import type {StreamSubscription} from "./types.ts"
 
-function createNotifier() {
+const createNotifier = () => {
 	let resolve: (() => void) | null = null
 	return {
 		wait(): Promise<void> {
@@ -74,7 +72,9 @@ export class EventStream<T> implements AsyncIterable<T> {
 	take(count: number): EventStream<T> {
 		const parent = this
 		return new EventStream<T>(async function* () {
-			if (count <= 0) return
+			if (count <= 0) {
+				return
+			}
 			let taken = 0
 			for await (const item of parent) {
 				yield item
@@ -86,7 +86,9 @@ export class EventStream<T> implements AsyncIterable<T> {
 	takeUntil(signal: AbortSignal): EventStream<T> {
 		const parent = this
 		return new EventStream<T>(async function* () {
-			if (signal.aborted) return
+			if (signal.aborted) {
+				return
+			}
 			const iterator = parent[Symbol.asyncIterator]()
 			const abortPromise = new Promise<{ done: true; value: undefined }>((resolve) => {
 				signal.addEventListener(
@@ -99,10 +101,13 @@ export class EventStream<T> implements AsyncIterable<T> {
 			try {
 				while (!signal.aborted) {
 					const result = await Promise.race([iterator.next(), abortPromise])
-					if (result.done) break
+					if (result.done) {
+						break
+					}
 					yield result.value
 				}
-			} finally {
+			}
+			finally {
 				if (iterator.return) {
 					await iterator.return()
 				}
@@ -130,7 +135,8 @@ export class EventStream<T> implements AsyncIterable<T> {
 							notifier.trigger()
 						}, ms)
 					}
-				} finally {
+				}
+				finally {
 					done = true
 					if (timer) clearTimeout(timer)
 					notifier.trigger()
@@ -178,13 +184,17 @@ export class EventStream<T> implements AsyncIterable<T> {
 								timer = null
 							}
 							notifier.trigger()
-						} else {
+						}
+						else {
 							scheduleFlush()
 						}
 					}
-				} finally {
+				}
+				finally {
 					done = true
-					if (timer) clearTimeout(timer)
+					if (timer) {
+						clearTimeout(timer)
+					}
 					timer = null
 					notifier.trigger()
 				}
@@ -208,56 +218,70 @@ export class EventStream<T> implements AsyncIterable<T> {
 		return new EventStream<U>(async function* () {
 			const queue: U[] = []
 			let active = streams.length
+			let streamError: unknown = null
+			let hasError = false
 			const notifier = createNotifier()
+			const abortController = new AbortController()
 
 			if (active === 0) return
 
 			for (const s of streams) {
-				;(async () => {
-					try {
-						for await (const item of s) {
-							queue.push(item)
-							notifier.trigger()
-						}
-					} finally {
-						active--
+				void tryAsync(async () => {
+					for await (const item of s.takeUntil(abortController.signal)) {
+						if (hasError) break
+						queue.push(item)
 						notifier.trigger()
 					}
-				})()
+				}).then((res) => {
+					if (res.isErr() && !hasError) {
+						hasError = true
+						streamError = res.error
+						abortController.abort()
+					}
+					active--
+					notifier.trigger()
+				})
 			}
 
-			while (active > 0 || queue.length > 0) {
+			while ((active > 0 || queue.length > 0) && !hasError) {
 				if (queue.length === 0) {
 					await notifier.wait()
 				}
-				while (queue.length > 0) {
+				while (queue.length > 0 && !hasError) {
 					yield queue.shift() as U
 				}
+			}
+
+			if (hasError) {
+				throw streamError
 			}
 		})
 	}
 
-	subscribe(
-		onNext: (value: T) => void | Promise<void>,
-		onError?: (err: unknown) => void,
-		onComplete?: () => void,
-	): StreamSubscription {
+
+	subscribe(onNext: (value: T) => void | Promise<void>, onError?: (err: AppError) => void, onComplete?: () => void): StreamSubscription {
 		const controller = new AbortController()
 		let closed = false
 
-		;(async () => {
-			try {
-				for await (const item of this.takeUntil(controller.signal)) {
-					if (controller.signal.aborted) break
-					await onNext(item)
+		void tryAsync(async () => {
+			for await (const item of this.takeUntil(controller.signal)) {
+				if (controller.signal.aborted) {
+					break
 				}
-				if (!controller.signal.aborted) onComplete?.()
-			} catch (err) {
-				if (!controller.signal.aborted) onError?.(err)
-			} finally {
-				closed = true
+				await onNext(item)
 			}
-		})()
+		}, "EVENT_STREAM_ERROR").then((res) => {
+			closed = true
+			if (controller.signal.aborted) {
+				return
+			}
+			if (res.isOk()) {
+				onComplete?.()
+			}
+			else {
+				onError?.(res.error)
+			}
+		})
 
 		return {
 			get closed() {

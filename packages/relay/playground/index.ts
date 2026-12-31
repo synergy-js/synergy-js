@@ -33,7 +33,11 @@ new UserService()
 
 // Call it from anywhere without importing UserService directly:
 const user = await bus.request<{ id: string }, { name: string }>("user:get", { id: "u1" })
-console.log("RPC Response:", user.name) // -> "Alice"
+
+if(user.isOk()) {
+	console.log("RPC Response:", user.value.name) // -> "Alice"
+}
+
 
 // ============================================================================
 // 3. Declarative Class Workers (`@On`, `@Retry`, `@Debounce`, Wildcards)
@@ -41,7 +45,7 @@ console.log("RPC Response:", user.name) // -> "Alice"
 class OrderWorker {
 	// Listens to ALL "order:*" events with Kafka-style consumer group offset tracking
 	@On("order:*", { engine: bus, group: "fulfillment-group", fromBeginning: true })
-	@Retry(3, 50) // Automatically retries up to 3x on transient failures
+	@Retry({attempts: 3, delayMs: 50}) // Automatically retries up to 3x on transient failures
 	async handleOrderEvent(payload: unknown, meta: EventMeta) {
 		console.log(`[Fulfillment #${meta.id}] ${meta.event}`, payload)
 	}
@@ -100,7 +104,7 @@ bus.on<DeadLetterEvent>("$dead-letter", (dlq) => {
 
 // This fails, does NOT crash `emit()`, and routes automatically to `$dead-letter`:
 await bus.emit("payment:charge", { orderId: "ord_100", amount: 49.99 })
-console.log("DLQ count:", bus.inspectDeadLetters().length) // -> 1
+console.log("DLQ count:", bus.getDeadLetters().length) // -> 1
 
 // Once the gateway recovers, re-drive all failed events in one call:
 gatewayDown = false

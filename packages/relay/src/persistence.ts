@@ -1,19 +1,7 @@
 import { tryAsync, trySync } from "@synergy-js/verdict"
-import type { OffsetStore } from "./types.ts"
+import type {AsyncKeyValueDriver, OffsetStore, StorageStoreOptions} from "./types.ts"
 
-export interface StorageStoreOptions {
-	key?: string
-	flushIntervalMs?: number
-	crossTabSync?: boolean
-}
-
-export interface AsyncKeyValueDriver {
-	get(key: string): Promise<string | null>
-	set(key: string, value: string): Promise<void>
-	delete(key: string): Promise<void>
-}
-
-export function createMemoryOffsetStore(): OffsetStore {
+export const createMemoryOffsetStore = (): OffsetStore => {
 	const offsets = new Map<string, number>()
 
 	return {
@@ -31,10 +19,10 @@ export function createMemoryOffsetStore(): OffsetStore {
 	}
 }
 
-export function createStorageOffsetStore(
+export const createStorageOffsetStore = (
 	storage: Storage,
 	options: string | StorageStoreOptions = {},
-): OffsetStore & { dispose(): void } {
+): OffsetStore & { dispose(): void } => {
 	const normalized = typeof options === "string" ? { key: options } : options
 	const { key = "relay:offsets", flushIntervalMs = 0, crossTabSync = true } = normalized
 	let cache: Record<string, number> = {}
@@ -101,15 +89,16 @@ export function createStorageOffsetStore(
 	}
 }
 
-export function createAsyncOffsetStore(
-	driver: AsyncKeyValueDriver,
-	key = "relay:offsets",
-): OffsetStore {
+export const createAsyncOffsetStore = (driver: AsyncKeyValueDriver, key = "relay:offsets"): OffsetStore => {
 	let cache: Record<string, number> | null = null
 
 	const hydrate = async (): Promise<Record<string, number>> => {
-		if (cache) return cache
+		if (cache) {
+			return cache
+		}
+
 		const res = await tryAsync(() => driver.get(key))
+
 		if (res.isOk() && res.unwrap() !== null) {
 			const parsed = trySync(() => JSON.parse(res.unwrap()!) as Record<string, number>)
 			if (parsed.isOk() && parsed.unwrap() && typeof parsed.unwrap() === "object") {

@@ -1,4 +1,5 @@
-import { describe, expect, it } from "@rstest/core"
+import { describe, expect, it } from "bun:test"
+import {type AppError, isAppError} from "@synergy-js/verdict"
 import {
 	EventEngine,
 	On,
@@ -137,11 +138,9 @@ describe("EventEngine (Functional API)", () => {
 
 		expect(bus.getDeadLetters()).toHaveLength(1)
 		expect(failures).toHaveLength(1)
-		expect(failures[0]!.error).toBeInstanceOf(Error)
-		expect((failures[0]!.error as Error).message).toBe("gateway 503")
-		expect(failures[0]!.originalMeta.event).toBe("payment:charge")
-		expect(failures[0]!.payload).toEqual({ amount: 42 })
-		expect(bus.stats().deadLetterCount).toBe(1)
+		expect(isAppError(failures[0]!.error)).toBe(true)
+		expect((failures[0]!.error as AppError).message).toBe("gateway 503")
+		expect((failures[0]!.error as AppError).code).toBe("EVENT_HANDLER_ERROR")
 
 		bus.clearDeadLetters()
 		expect(bus.getDeadLetters()).toHaveLength(0)

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "@rstest/core"
+import { describe, expect, it } from "bun:test"
 import { EventEngine, EventStream } from "../src"
 
 const flush = (ms = 0) => new Promise<void>((resolve) => setTimeout(resolve, ms))

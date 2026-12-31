@@ -1,11 +1,12 @@
-import type { AppError, Result } from "@synergy-js/verdict"
-import { createMemoryOffsetStore } from "../persistence.ts"
-import { EventStream } from "../stream.ts"
+import type {AppError, Result} from "@synergy-js/verdict"
+import {createMemoryOffsetStore} from "../persistence.ts"
+import {EventStream} from "../stream.ts"
 import type {
 	ConsumerOptions,
 	DeadLetterEntry,
 	EmitOptions,
 	EngineOptions,
+	EngineStats,
 	EventHandler,
 	EventMeta,
 	OffsetStore,
@@ -15,20 +16,11 @@ import type {
 	StoredEvent,
 	StreamOptions,
 } from "../types.ts"
-import { Dispatcher } from "./dispatcher.ts"
-import { ReplayLog } from "./replay.ts"
+import {Dispatcher} from "./dispatcher.ts"
+import {ReplayLog} from "./replay.ts"
 import {RpcBroker} from "./rpc.ts"
 
-export interface EngineStats {
-	seq: number
-	topics: string[]
-	responders: string[]
-	offsets: Record<string, number>
-	historyCount: number
-	deadLetterCount: number
-}
-
-function createStreamNotifier() {
+const createStreamNotifier = () => {
 	let resolve: (() => void) | null = null
 	return {
 		wait(): Promise<void> {
@@ -64,25 +56,27 @@ export class EventEngine<TEvents extends Record<string, any> = Record<string, an
 
 	async emit<K extends keyof TEvents & string>(
 		event: K,
-		payload: TEvents[K],
-		optionsOrCorrelationId?: string | EmitOptions,
+		...[payload, optionsOrCorrelationId]: undefined extends TEvents[K]
+			? [payload?: TEvents[K], optionsOrCorrelationId?: string | EmitOptions]
+			: [payload: TEvents[K], optionsOrCorrelationId?: string | EmitOptions]
 	): Promise<StoredEvent<TEvents[K]>> {
 		const opts: EmitOptions =
 			typeof optionsOrCorrelationId === "string"
-				? { correlationId: optionsOrCorrelationId }
+				? {correlationId: optionsOrCorrelationId}
 				: (optionsOrCorrelationId ?? {})
 
 		const meta: EventMeta = {
 			id: this.nextEventId++,
 			event,
 			timestamp: Date.now(),
-			...(opts.correlationId !== undefined ? { correlationId: opts.correlationId } : {}),
-			...(opts.causationId !== undefined ? { causationId: opts.causationId } : {}),
-			...(opts.replyTo !== undefined ? { replyTo: opts.replyTo } : {}),
-			...(opts.headers !== undefined ? { headers: opts.headers } : {}),
+			...(opts.correlationId !== undefined ? {correlationId: opts.correlationId} : {}),
+			...(opts.causationId !== undefined ? {causationId: opts.causationId} : {}),
+			...(opts.replyTo !== undefined ? {replyTo: opts.replyTo} : {}),
+			...(opts.headers !== undefined ? {headers: opts.headers} : {}),
 		}
 
-		const stored: StoredEvent<TEvents[K]> = { meta, payload }
+		const stored: StoredEvent<TEvents[K]> = { meta, payload: payload as TEvents[K] }
+
 		this.log.record(stored)
 		await this.dispatcher.dispatch(stored)
 		return stored
@@ -90,12 +84,28 @@ export class EventEngine<TEvents extends Record<string, any> = Record<string, an
 
 	async emitSerial<K extends keyof TEvents & string>(
 		events: Array<{ topic: K; payload: TEvents[K]; options?: EmitOptions }>,
-	): Promise<Array<StoredEvent<TEvents[K]>>> {
-		const results: Array<StoredEvent<TEvents[K]>> = []
-		for (const item of events) {
-			results.push(await this.emit(item.topic, item.payload, item.options))
+	): Promise<Array<StoredEvent<TEvents[K]>>>
+
+	async emitSerial<K extends keyof TEvents & string>(
+		event: K,
+		...[payload, optionsOrCorrelationId]: undefined extends TEvents[K]
+			? [payload?: TEvents[K], optionsOrCorrelationId?: string | EmitOptions]
+			: [payload: TEvents[K], optionsOrCorrelationId?: string | EmitOptions]
+	): Promise<StoredEvent<TEvents[K]>>
+
+	async emitSerial(
+		eventsOrTopic: Array<{ topic: any; payload: any; options?: EmitOptions }> | string,
+		payload?: unknown,
+		optionsOrCorrelationId?: string | EmitOptions,
+	): Promise<any> {
+		if (Array.isArray(eventsOrTopic)) {
+			const results: StoredEvent[] = []
+			for (const item of eventsOrTopic) {
+				results.push(await this.emit(item.topic, item.payload, item.options))
+			}
+			return results
 		}
-		return results
+		return this.emit(eventsOrTopic as any, payload as any, optionsOrCorrelationId)
 	}
 
 	on<T = unknown>(
@@ -103,7 +113,7 @@ export class EventEngine<TEvents extends Record<string, any> = Record<string, an
 		handler: EventHandler<T>,
 		options: ConsumerOptions = {},
 	): () => void {
-		const { sub, unsubscribe } = this.dispatcher.add(pattern, handler, options, false)
+		const {sub, unsubscribe} = this.dispatcher.add(pattern, handler, options, false)
 
 		if (options.fromBeginning || options.group) {
 			void this.log.catchUp(sub, this.dispatcher, options)
@@ -123,9 +133,40 @@ export class EventEngine<TEvents extends Record<string, any> = Record<string, an
 	onMany<T = unknown>(
 		patterns: string[],
 		handler: EventHandler<T>,
-		options: ConsumerOptions = {},
+		options?: ConsumerOptions,
+	): () => void
+
+	onMany(
+		handlers: { [K in keyof TEvents & string]?: EventHandler<TEvents[K]> | Array<EventHandler<TEvents[K]>> } &
+			Record<string, EventHandler<any> | Array<EventHandler<any>>>,
+		options?: ConsumerOptions,
+	): () => void
+
+	onMany(
+		patternsOrHandlers: string[] | Record<string, EventHandler<any> | Array<EventHandler<any>>>,
+		handlerOrOptions?: EventHandler<any> | ConsumerOptions,
+		maybeOptions?: ConsumerOptions,
 	): () => void {
-		const unsubs = patterns.map((p) => this.on<T>(p, handler, options))
+		if (Array.isArray(patternsOrHandlers)) {
+			const unsubs = patternsOrHandlers.map((p) =>
+				this.on(p, handlerOrOptions as EventHandler<any>, maybeOptions ?? {}),
+			)
+			return () => {
+				for (const unsub of unsubs) unsub()
+			}
+		}
+
+		const opts = (handlerOrOptions as ConsumerOptions) ?? {}
+		const unsubs: Array<() => void> = []
+
+		for (const [pattern, entry] of Object.entries(patternsOrHandlers)) {
+			if (!entry) continue
+			const list = Array.isArray(entry) ? entry : [entry]
+			for (const fn of list) {
+				unsubs.push(this.on(pattern, fn, opts))
+			}
+		}
+
 		return () => {
 			for (const unsub of unsubs) unsub()
 		}
@@ -135,7 +176,7 @@ export class EventEngine<TEvents extends Record<string, any> = Record<string, an
 		return new EventStream<StoredEvent<T>>(() => this.createRawStream<T>(pattern, options))
 	}
 
-	private async *createRawStream<T>(
+	private async* createRawStream<T>(
 		pattern: string,
 		options: StreamOptions,
 	): AsyncGenerator<StoredEvent<T>> {
@@ -157,7 +198,7 @@ export class EventEngine<TEvents extends Record<string, any> = Record<string, an
 					}
 					queue.shift()
 				}
-				queue.push({ payload, meta })
+				queue.push({payload, meta})
 				notifier.trigger()
 			},
 			{
@@ -177,7 +218,7 @@ export class EventEngine<TEvents extends Record<string, any> = Record<string, an
 				onAbort()
 				return
 			}
-			options.signal.addEventListener("abort", onAbort, { once: true })
+			options.signal.addEventListener("abort", onAbort, {once: true})
 		}
 
 		try {
@@ -212,8 +253,8 @@ export class EventEngine<TEvents extends Record<string, any> = Record<string, an
 			id: this.nextEventId++,
 			event: topic,
 			timestamp: Date.now(),
-			...(options.correlationId !== undefined ? { correlationId: options.correlationId } : {}),
-			...(options.headers !== undefined ? { headers: options.headers } : {}),
+			...(options.correlationId !== undefined ? {correlationId: options.correlationId} : {}),
+			...(options.headers !== undefined ? {headers: options.headers} : {}),
 		}
 		return this.rpc.request(topic, payload, meta, options)
 	}

@@ -1,5 +1,6 @@
 import { EventEngine, events } from "./engine/event-engine.ts"
 import type { EventMeta, OnOptions, RetryOptions } from "./types.ts"
+import { tryAsync } from "@synergy-js/verdict"
 
 export function On<T = unknown>(pattern: string, optionsOrEngine?: EventEngine | OnOptions) {
 	const isEngine = optionsOrEngine instanceof EventEngine
@@ -41,7 +42,9 @@ export function Debounce(waitMs = 100) {
 		return function (this: This, ...args: Args): TReturn {
 			const key = this as object
 			const existing = timers.get(key)
-			if (existing) clearTimeout(existing)
+			if (existing) {
+				clearTimeout(existing)
+			}
 
 			timers.set(
 				key,
@@ -67,12 +70,17 @@ export function Throttle(waitMs = 100) {
 			const key = this as object
 			const now = Date.now()
 			const prev = lastRun.get(key) ?? 0
-			if (now - prev < waitMs) return undefined as TReturn
+
+			if (now - prev < waitMs) {
+				return undefined as TReturn
+			}
+
 			lastRun.set(key, now)
 			return method.apply(this, args)
 		}
 	}
 }
+
 
 export function Retry(options: RetryOptions = {}) {
 	const {
@@ -89,31 +97,26 @@ export function Retry(options: RetryOptions = {}) {
 		_context: ClassMethodDecoratorContext<This, (this: This, ...args: Args) => Promise<Return> | Return>,
 	) {
 		return async function (this: This, ...args: Args): Promise<Return> {
-			let lastError: unknown
-
-			for (let attempt = 0; attempt <= attempts; attempt++) {
-				try {
-					return await target.apply(this, args)
-				} catch (err) {
-					lastError = err
-
-					if (attempt >= attempts || !retryIf(err, attempt + 1)) {
-						throw err
+			const res = await tryAsync(() => Promise.resolve(target.apply(this, args)), {
+				attempts: attempts + 1, // Note: Verdict counts total calls, whereas your loop did initial + `attempts` retries
+				delayMs,
+				backoffFactor: backoff,
+				withJitter: jitterMs > 0,
+				shouldRetry: (err, attempt) => {
+					const allowed = retryIf(err, attempt)
+					if (allowed && onRetry) {
+						const nextDelay = delayMs * Math.pow(backoff, attempt - 1)
+						onRetry(err, attempt, nextDelay)
 					}
+					return allowed
+				},
+			})
 
-					const baseDelay = delayMs * Math.pow(backoff, attempt)
-					const jitter = jitterMs > 0 ? Math.floor(Math.random() * jitterMs) : 0
-					const waitMs = baseDelay + jitter
-
-					onRetry?.(err, attempt + 1, waitMs)
-					await new Promise<void>((resolve) => setTimeout(resolve, waitMs))
-				}
-			}
-
-			throw lastError
+			return res.unwrap()
 		}
 	}
 }
+
 
 export function Respond<TReq = unknown, TRes = unknown>(
 	topic: string,

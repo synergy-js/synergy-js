@@ -25,7 +25,7 @@
 	},
 	"scripts": {
 		"relay-build": "bun rslib",
-		"relay-test": "bun --bun rstest",
+		"relay-test": "bun test",
 		"clean:node": "rm -rf node_modules",
 		"clean:dist": "rm -rf dist"
 	},

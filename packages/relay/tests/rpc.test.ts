@@ -1,4 +1,4 @@
-import { describe, expect, it } from "@rstest/core"
+import { describe, expect, it } from "bun:test"
 import { EventEngine, Respond, type EventMeta } from "../src"
 
 describe("RPC (respond / request)", () => {

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "@rstest/core"
+import { describe, expect, it } from "bun:test"
 import { createEventId, patternToRegex } from "../src/engine/matcher.ts"
 
 describe("patternToRegex", () => {
