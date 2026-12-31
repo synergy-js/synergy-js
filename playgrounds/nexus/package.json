@@ -1,8 +1,11 @@
 {
 	"name": "nexus-sandbox",
 	"private": true,
+	"type": "module",
 	"scripts": {
-		"dev": " bun --watch entry.ts",
+		"nexus-playground-dev": "bun --bun ncli dev",
+		"nexus-playground-build": " bun --bun rsbuild build",
+		"nexus-playground-preview": " bun --bun rsbuild preview",
 		"clean:node": "rm -rf node_modules",
 		"clean:dist": "rm -rf dist"
 	},

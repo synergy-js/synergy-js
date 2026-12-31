@@ -5,8 +5,6 @@
 			"DOM",
 			"ESNext"
 		],
-		"jsx": "react-jsx",
-		"jsxImportSource": "@synergy-js/kinetic",
 		"types": ["bun", "node"],
 	}
 }

@@ -1,6 +1,6 @@
-import { Injectable, InjectionToken } from "@synergy-js/infusion"
+import { Service, InjectionToken } from "@synergy-js/infusion"
 
-@Injectable({scope: "Singleton"})
+@Service({scope: "Singleton"})
 export class UserService {
 	getUsers(): {id: number; name: string; role: string}[] {
 		return [

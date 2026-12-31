@@ -4,11 +4,11 @@
 		"vite-playground-dev": {
 			"cache":false,
 			"persistent": true,
-			"dependsOn": ["^fusion-common-build", "^fusion-vite-build"]
+			"dependsOn": ["^fusion-build"]
 		},
 		"vite-playground-build": {
 			"cache": false,
-			"dependsOn": ["^fusion-common-build", "^fusion-vite-build"]
+			"dependsOn": ["^fusion-build"]
 		},
 		"vite-playground-preview": {
 			"cache":false,

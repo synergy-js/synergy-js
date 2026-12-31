@@ -6,17 +6,18 @@
 	"scripts": {
 		"rsbuild-playground-dev": "bun --bun rsbuild dev",
 		"rsbuild-playground-build": "bun --bun rsbuild build",
-		"rsbuild-playground-preview": "bun dist/index.js",
+		"rsbuild-playground-preview": "bun server.ts",
 		"clean:node": "rm -rf node_modules",
 		"clean:dist": "rm -rf dist"
 	},
 	"devDependencies": {
+		"@synergy-js/srvr": "workspace:*",
 		"@rsbuild/core": "catalog:",
 		"@rsbuild/plugin-babel": "^2.1.0",
 		"@rsbuild/plugin-solid": "^1.2.2",
 		"@rsbuild/plugin-tailwindcss": "^2.0.3",
 		"@rstest/core": "catalog:",
-		"@synergy-js/fusion-rsbuild": "workspace:*",
+		"@synergy-js/fusion": "workspace:",
 		"@synergy-js/infusion": "workspace:*",
 		"@synergy-js/prism": "workspace:*",
 		"@synergy-js/verdict": "workspace:*",

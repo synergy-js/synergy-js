@@ -4,11 +4,11 @@
 		"rsbuild-playground-dev": {
 			"cache": false,
 			"persistent": true,
-			"dependsOn": ["^fusion-rsbuild-build"]
+			"dependsOn": ["^fusion-build", "^infusion-build", "^srvr-build"]
 		},
 		"rsbuild-playground-build": {
 			"cache": false,
-			"dependsOn": ["^fusion-rsbuild-build"]
+			"dependsOn": ["^fusion-build", "^infusion-build", "^srvr-build"]
 		},
 		"rsbuild-playground-preview": {
 			"cache": false,

@@ -1,10 +1,10 @@
 import { inject } from "@synergy-js/infusion"
-import { Get, Route } from "@synergy-js/srvr"
+import { Get, Route } from "@synergy-js/nexus"
 import { UserService } from "../services"
 import { TEST_CONFIG } from "../services/UserService.ts"
 
 
-@Route("users", {interceptors: [], providers: [UserService]})
+@Route("/api/users", {interceptors: [], providers: [UserService]})
 export class UsersController {
 	@Get("/")
 	findAll() {

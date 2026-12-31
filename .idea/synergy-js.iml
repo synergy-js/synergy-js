@@ -48,11 +48,8 @@
       <excludeFolder url="file://$MODULE_DIR$/packages/fusion/rsbuild/dist" />
       <excludeFolder url="file://$MODULE_DIR$/packages/fusion/vite/.turbo" />
       <excludeFolder url="file://$MODULE_DIR$/packages/fusion/vite/dist" />
-      <excludeFolder url="file://$MODULE_DIR$/sandboxes/rsbuild/dist" />
-      <excludeFolder url="file://$MODULE_DIR$/sandboxes/vite/dist" />
       <excludeFolder url="file://$MODULE_DIR$/packages/relay/.turbo" />
       <excludeFolder url="file://$MODULE_DIR$/packages/relay/dist" />
-      <excludeFolder url="file://$MODULE_DIR$/sandboxes/relay/.turbo" />
       <excludeFolder url="file://$MODULE_DIR$/packages/codec/.turbo" />
       <excludeFolder url="file://$MODULE_DIR$/packages/codec/dist" />
       <excludeFolder url="file://$MODULE_DIR$/packages/sentinel/.turbo" />
@@ -61,7 +58,10 @@
       <excludeFolder url="file://$MODULE_DIR$/packages/commander/dist" />
       <excludeFolder url="file://$MODULE_DIR$/packages/srvr/.turbo" />
       <excludeFolder url="file://$MODULE_DIR$/packages/srvr/dist" />
-      <excludeFolder url="file://$MODULE_DIR$/sandboxes/nexus/dist" />
+      <excludeFolder url="file://$MODULE_DIR$/playgrounds/nexus/dist" />
+      <excludeFolder url="file://$MODULE_DIR$/playgrounds/relay/.turbo" />
+      <excludeFolder url="file://$MODULE_DIR$/playgrounds/rsbuild/dist" />
+      <excludeFolder url="file://$MODULE_DIR$/playgrounds/vite/dist" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

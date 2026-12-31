@@ -4,15 +4,16 @@
 	"type": "module",
 	"private": true,
 	"scripts": {
-		"vite-playground-preview": "bun dist/index.js",
+		"vite-playground-preview": "bun server.ts",
 		"vite-playground-dev": "bun --bun vite dev",
 		"vite-playground-build": "vite build",
 		"clean:node": "rm -rf node_modules",
 		"clean:dist": "rm -rf dist"
 	},
 	"dependencies": {
-		"@synergy-js/fusion-vite": "workspace:*",
-		"@synergy-js/verdict": "workspace:*"
+		"@synergy-js/verdict": "workspace:*",
+		"@synergy-js/fusion": "workspace:*",
+		"@synergy-js/srvr": "workspace:*"
 	},
 	"devDependencies": {
 		"@rstest/core": "catalog:",

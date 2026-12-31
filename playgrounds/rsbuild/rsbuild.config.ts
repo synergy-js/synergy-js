@@ -1,5 +1,5 @@
 import {defineConfig} from "@rsbuild/core"
-import {fusionPlugin} from "@synergy-js/fusion-rsbuild"
+import {rsbuildFusionPlugin} from "@synergy-js/fusion/rsbuild"
 import {pluginBabel} from "@rsbuild/plugin-babel"
 import {pluginSolid} from "@rsbuild/plugin-solid"
 import {pluginTailwindcss} from "@rsbuild/plugin-tailwindcss"
@@ -9,9 +9,7 @@ export default defineConfig({
 		port: 8010,
 	},
 	plugins: [
-		fusionPlugin({
-			preset: "bun",
-		}),
+		rsbuildFusionPlugin(),
 		pluginBabel({
 			include: /\.(?:jsx|tsx)$/,
 		}),

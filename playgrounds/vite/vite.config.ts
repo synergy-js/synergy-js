@@ -1,13 +1,13 @@
 import tailwindcss from "@tailwindcss/vite"
 import {defineConfig} from "vite"
 import solidPlugin from "vite-plugin-solid"
-import {fusionPlugin} from "@synergy-js/fusion-vite"
+import {vitePluginFusion} from "@synergy-js/fusion/vite"
 
 export default defineConfig({
 	optimizeDeps: {
 		noDiscovery: true,
 	},
-	plugins: [solidPlugin(), fusionPlugin({preset: "bun"}), tailwindcss()],
+	plugins: [solidPlugin(), vitePluginFusion(), tailwindcss()],
 
 	server: {
 		// Layer 2: Tell the browser never to cache assets or virtual modules locally

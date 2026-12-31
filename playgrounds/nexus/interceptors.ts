@@ -1,6 +1,6 @@
-import type { HttpHandlerFn, HttpInterceptorFn } from "@synergy-js/nexus"
+import type {InterceptorFn, RequestHandler} from "@synergy-js/nexus"
 
-export const authGuard: HttpInterceptorFn = async (req: Request, next: HttpHandlerFn): Promise<unknown> => {
+export const authGuard: InterceptorFn = async (req: Request, next: RequestHandler): Promise<unknown> => {
 	// create new url from request.url
 	const url = new URL(req.url || "http://localhost")
 	
@@ -16,7 +16,7 @@ export const authGuard: HttpInterceptorFn = async (req: Request, next: HttpHandl
 	return await next(req)
 }
 
-export const logger: HttpInterceptorFn = async (req, next) => {
+export const logger: InterceptorFn = async (req, next) => {
 	const start = Date.now()
 	console.log(
 		`[Logging Pipeline] --> Received a ${req.method} request from ${req.url}`,

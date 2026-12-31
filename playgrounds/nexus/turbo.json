@@ -1,0 +1,16 @@
+{
+	"extends": ["//"],
+	"tasks": {
+		"nexus-playground-dev": {
+			"cache": false,
+			"dependsOn": ["^nexus-build"]
+		},
+		"nexus-playground-build": {
+			"cache": false
+		},
+		"nexus-playground-preview": {
+			"cache": false,
+			"dependsOn": ["^nexus-build"]
+		}
+	}
+}

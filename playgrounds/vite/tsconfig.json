@@ -7,7 +7,9 @@
 		"jsx": "preserve",
 		"rootDir": "src",
 		"types": [
-			"@rsbuild/core/types"
+			"@rsbuild/core/types",
+			"bun",
+			"node"
 		]
 	}
 }

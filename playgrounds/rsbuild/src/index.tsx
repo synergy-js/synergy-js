@@ -46,6 +46,7 @@ const Counter = () => {
 		<div class="p-4">
 			<p>{infusion.db}</p>
 			<p>Count: {count()}</p>
+			{/*@ts-ignore*/}
 			<button onClick={setCount((_n) => count() + 1)} class={variants({variant: "medium"})}>
 				Click me
 			</button>
