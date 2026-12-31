@@ -2,6 +2,7 @@
 	"extends": "../../tsconfig.base.json",
 	"compilerOptions": {
 		"rootDir": "./src",
+		"noErrorTruncation": false,
 		"outDir": "./dist",
 		"declarationDir": "./dist",
 		"isolatedDeclarations": true,

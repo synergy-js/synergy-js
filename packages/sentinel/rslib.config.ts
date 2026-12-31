@@ -3,7 +3,7 @@ import { defineConfig } from "@rslib/core"
 export default defineConfig({
 	lib: [
 		{
-			id: "reaper",
+			id: "sentinel",
 			bundle: false,
 			format: "esm",
 			syntax: "esnext",

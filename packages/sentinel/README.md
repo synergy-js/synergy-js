@@ -1,6 +1,11 @@
-# @synergy-js/reaper
+<div align="center">
+<h1>Sentinel</h1>
+  <img src="./logo.svg" alt="sentinel" width="250" height="250" />
+  <h3>Deterministic RAII resource guards and Go/Rust-style `defer`</h3>
+</div>
 
-Deterministic RAII resource guards and Go/Rust-style `defer` scopes for TypeScript—guaranteeing reverse-order (LIFO) cleanup without nested `try / finally` pyramids, backed by `@synergy-js/verdict` and TC39 Explicit Resource Management (`Symbol.asyncDispose`).
+Reverse-order (LIFO) cleanup without nested `try / finally` pyramids, 
+backed by `@synergy-js/verdict` and TC39 Explicit Resource Management (`Symbol.asyncDispose`).
 
 ## Features
 

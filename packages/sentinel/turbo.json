@@ -1,12 +1,12 @@
 {
 	"extends": ["//"],
 	"tasks": {
-		"reaper-build": {
+		"sentinel-build": {
 			"cache": true,
 			"dependsOn": ["^verdict-build"],
 			"outputs": ["dist"]
 		},
-		"reaper-test": {
+		"sentinel-test": {
 			"cache": false,
 			"persistent": true
 		}
