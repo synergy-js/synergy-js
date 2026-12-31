@@ -48,7 +48,7 @@ export class ByteWriter {
 		this.ensure(4 + maxBytes)
 		const lenOffset = this.offset
 		this.offset += 4
-		const { written } = encoder.encodeInto(v, this.buf.subarray(this.offset))
+		const {written} = encoder.encodeInto(v, this.buf.subarray(this.offset))
 		this.view.setUint32(lenOffset, written, true)
 		this.offset += written
 	}
