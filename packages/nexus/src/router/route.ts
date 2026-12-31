@@ -1,13 +1,13 @@
-import type {
-	InterceptorFn,
-	FrameworkMetadata,
-	RouteDecoratorFactory,
-	RouteDefinition,
-	RouteOptionsConfig,
-	MethodDecoratorFactory,
-	Controller, MethodRouteOptions,
+import {
+	type RouteMetadata,
+	type RouteDecoratorFactory,
+	type RouteDefinition,
+	type ControllerRouteOptions,
+	type MethodDecoratorFactory,
+	type Controller,
+	type MethodRouteOptions,
+	ROUTE_DEFINITIONS
 } from "../types.ts"
-import { ROUTE_DEFINITIONS } from "../constants.ts"
 
 import { compilePath, joinPaths } from "./utils.ts"
 
@@ -21,27 +21,29 @@ import { compilePath, joinPaths } from "./utils.ts"
  * @returns {RouteDecoratorFactory}
  */
 function _createRouteDecorator(httpMethod: string): RouteDecoratorFactory {
-	return function(path = "/", options?: MethodRouteOptions): MethodDecoratorFactory {
+	return function (path = "/", options?: MethodRouteOptions): MethodDecoratorFactory {
 		return function <This, Args extends unknown[], Return>(
 			originalMethod: (this: This, ...args: Args) => Return,
 			context: ClassMethodDecoratorContext<This, (this: This, ...args: Args) => Return>,
 		): void {
-			if(context.kind !== "method") {
+			if (context.kind !== "method") {
 				throw new Error(`@${httpMethod} can only be used on class methods.`)
 			}
-			
-			const metadata = context.metadata as FrameworkMetadata
-			
-			if(!Object.hasOwn(metadata, "routes")) {
+
+			const metadata = context.metadata as RouteMetadata
+
+			if (!Object.hasOwn(metadata, "routes")) {
 				metadata.routes = [...(metadata.routes ?? [])]
 			}
-			
+
 			metadata.routes!.push({
 				method: httpMethod,
-				path: path,
+				path,
 				handlerName: context.name,
 				originalMethod: originalMethod as (...args: unknown[]) => unknown,
 				interceptors: options?.interceptors ?? [],
+				bodyCodec: options?.body,
+				queryCodec: options?.query,
 			})
 		}
 	}
@@ -56,8 +58,8 @@ export const Patch: RouteDecoratorFactory = _createRouteDecorator("PATCH")
 export const Delete: RouteDecoratorFactory = _createRouteDecorator("DELETE")
 
 /**
- * Synchronous Stage 3 Class Decorator
- * @param {string} basePath
+ * Synchronous Stage 3 class decorator.
+ * @param basePath
  * @param options
  * @returns {(targetClass: any, context: ClassDecoratorContext) => void}
  * @example
@@ -73,43 +75,41 @@ export const Delete: RouteDecoratorFactory = _createRouteDecorator("DELETE")
  * ```
  */
 
-export function Route(basePath: string, options?: RouteOptionsConfig): <TClass extends Controller>(targetClass: TClass, context: ClassDecoratorContext<TClass>) => void {
-	return function(targetClass, context): void {
-		if(context.kind !== "class") {
-			throw new Error("@Route only works on classes.")
+export function Route(
+	basePath: string,
+	options?: ControllerRouteOptions,
+): <TClass extends Controller>(targetClass: TClass, context: ClassDecoratorContext<TClass>) => void {
+	return function (targetClass, context): void {
+		if (context.kind !== "class") {
+			throw new TypeError("@Route can only be used to decorate classes")
 		}
-		// Options defined in ../types.ts -> FrameworkMetadata
-		const metadata = context.metadata as FrameworkMetadata | undefined
-		
+
+		const metadata = context.metadata as RouteMetadata | undefined
 		const routes = metadata?.routes ?? []
-		
 		const classInterceptors = options?.interceptors ?? []
-		
 		const providers = options?.providers ?? []
-		
-		const methodInterceptors = metadata?.interceptors ?? new Map<string | symbol, InterceptorFn[]>()
-		
+
 		const definitions: RouteDefinition[] = routes.map((route) => {
 			const path = joinPaths(basePath, route.path)
-			const {segments, paramNames} = compilePath(path)
-			
+			const { segments } = compilePath(path)
+
 			return {
 				method: route.method.toUpperCase(),
 				path,
 				segments,
-				paramNames,
-				basePath,
 				controller: targetClass,
 				handlerName: route.handlerName,
 				originalMethod: route.originalMethod,
 				providers: [...providers],
-				routeInterceptors: [
+				bodyCodec: route.bodyCodec,
+				queryCodec: route.queryCodec,
+				interceptors: [
 					...classInterceptors,
-					...(methodInterceptors.get(route.handlerName) ?? []),
+					...(route.interceptors ?? []),
 				],
 			}
 		})
-		
+
 		Object.defineProperty(targetClass, ROUTE_DEFINITIONS, {
 			value: definitions,
 		})

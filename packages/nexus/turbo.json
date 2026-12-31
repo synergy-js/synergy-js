@@ -3,11 +3,11 @@
 	"tasks": {
 		"nexus-build": {
 			"cache": true,
-			"outputs": ["dist/**"]
+			"outputs": ["dist/**"],
+			"dependsOn": ["^infusion-build", "^verdict-build", "^commander-build"]
 		},
 		"nexus-test": {
-			"cache": false,
-			"persistent": true
+			"cache": false
 		}
 	}
 }

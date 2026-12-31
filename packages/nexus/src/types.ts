@@ -1,105 +1,88 @@
-import type { Provider } from "@synergy-js/infusion"
+import type { Codec } from "@synergy-js/codec"
+import type { Infusion, Provider } from "@synergy-js/infusion"
 import type { RouteTable } from "./router/route-table.ts"
-
-export interface BootstrapOptions {
-	controllers: readonly Controller[]
-	adapter: (fetchHandler: FetchHandler) => Promise<ServerInstance> | ServerInstance
-	interceptors?: readonly InterceptorFn[]
-}
 
 export type FetchHandler = (request: Request) => Promise<Response> | Response
 
-export interface ServerInstance {
-	fetch: FetchHandler
-	stop: () => Promise<void> | void
-}
-
-export type ServerAdapter = (fetchHandler: FetchHandler) => Promise<ServerInstance> | ServerInstance
-
+export const ROUTE_DEFINITIONS: unique symbol = Symbol("nexus:route-definitions")
 
 export interface FetchHandlerOptions {
 	router: RouteTable
 	appInterceptors?: readonly InterceptorFn[]
-	createScope?: (providers?: Provider[]) => RequestScope
+	container?: Infusion
+	createScope?: (providers?: readonly Provider[]) => RequestScope
 }
 
 export interface RequestScope {
 	resolve<T>(target: new (...args: any[]) => T): T
-	
 	run<R>(fn: () => Promise<R>): Promise<R>
-	
 	destroy?(): Promise<void> | void
+	[Symbol.asyncDispose]?(): Promise<void>
 }
 
-export type Controller = new (...args: any[]) => object
+export type Controller = (new (...args: any[]) => object) & {
+	readonly [ROUTE_DEFINITIONS]?: readonly RouteDefinition[]
+}
 
 export type RouteSegment =
-	| {kind: "literal"; value: string}
-	| {kind: "param"; name: string}
+	| { kind: "literal"; value: string }
+	| { kind: "param"; name: string }
 
 export type RequestHandler = (request: Request) => Promise<unknown>
 
-export type InterceptorFn = (req: Request, next: RequestHandler) => Promise<unknown> | unknown & {}
+export type InterceptorFn = (req: Request, next: RequestHandler) => Promise<unknown> | unknown
 
-
-export type ParameterMappingsMap = Map<string | symbol, {paramName: string; index: number}[]>
-
-export type RouteDecoratorFactory = (path?: string) => MethodDecoratorFactory
+export type RouteDecoratorFactory = (
+	path?: string,
+	options?: MethodRouteOptions,
+) => MethodDecoratorFactory
 
 export type MethodDecoratorFactory = <This, Args extends unknown[], Return>(
 	originalMethod: (this: This, ...args: Args) => Return,
 	context: ClassMethodDecoratorContext<This, (this: This, ...args: Args) => Return>,
 ) => void
 
+export interface MethodRouteOptions {
+	interceptors?: InterceptorFn[]
+	/** Optional `@synergy-js/codec` schema to validate & parse the incoming request body. */
+	body?: Codec<any, any>
+	/** Optional `@synergy-js/codec` schema to validate & parse query parameters. */
+	query?: Codec<any, any>
+}
 
 export interface RouteEntry {
 	method: string
 	path: string
 	handlerName: string | symbol
 	originalMethod: (...args: unknown[]) => unknown
-	providers?: readonly Provider[]
 	interceptors?: InterceptorFn[]
+	bodyCodec?: Codec<any, any>
+	queryCodec?: Codec<any, any>
 }
 
-export interface FrameworkMetadata {
-	routes?: RouteEntry[]
-	interceptors?: Map<string | symbol, InterceptorFn[]>
-	providers?: readonly Provider[]
-	parameterMappings?: ParameterMappingsMap
-}
+export type RouteMetadata = { routes?: RouteEntry[] }
 
-export interface RouteDefinition {
-	method: string
-	path: string
+export interface RouteDefinition extends RouteEntry {
 	segments: readonly RouteSegment[]
-	paramNames: readonly string[]
-	basePath: string
 	controller: Controller
-	handlerName: string | symbol
-	originalMethod: (...args: unknown[]) => unknown
-	routeInterceptors?: InterceptorFn[]
-	routeGuards?: unknown[]
-	providers?: Provider[]
+	providers?: readonly Provider[]
 	isRpc?: boolean
 }
 
-export interface RouteOptionsConfig {
+export interface ControllerRouteOptions {
 	interceptors?: InterceptorFn[]
-	providers?: Provider[]
+	providers?: readonly Provider[]
 }
 
-export interface RouteMatch {
-	route: RouteDefinition
-	params: ReadonlyMap<string, string>
-	values: readonly string[]
+export interface NexusConfig {
+	readonly serverEntry: string
+	readonly clientEntry?: string
 }
 
-export interface RouteNode {
-	literals: Map<string, RouteNode>
-	parameter?: RouteNode
-	handlers: Map<string, RouteDefinition>
-}
-
-export interface MethodRouteOptions {
-	interceptors?: InterceptorFn[]
+export interface BootstrapOptions {
+	readonly controllers: readonly Controller[]
+	readonly port?: number
+	readonly interceptors?: readonly InterceptorFn[]
+	readonly container?: Infusion
+	readonly createScope?: (providers?: readonly Provider[]) => RequestScope
 }

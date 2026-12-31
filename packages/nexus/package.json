@@ -13,10 +13,13 @@
 		"README.md"
 	],
 	"scripts": {
-		"nexus-build": "bun --bun rslib",
-		"nexus-test": "bun --bun rstest",
+		"nexus-build": "rslib",
+		"nexus-test": "bun --bun rstest run",
 		"clean:node": "rm -rf node_modules",
 		"clean:dist": "rm -rf dist"
+	},
+	"bin": {
+		"ncli": "./dist/core/cli.js"
 	},
 	"exports": {
 		".": {
@@ -26,14 +29,14 @@
 		"./client": {
 			"types": "./dist/rpc-client/index.d.ts",
 			"import": "./dist/rpc-client/index.js"
-		},
-		"./adapters": {
-			"types": "./dist/adapters/index.d.ts",
-			"import": "./dist/adapters/index.js"
 		}
 	},
 	"dependencies": {
-		"@synergy-js/infusion": "workspace:*"
+		"@synergy-js/verdict": "workspace:*",
+		"@synergy-js/codec": "workspace:*",
+		"@synergy-js/scribe": "workspace:*",
+		"@synergy-js/httpx": "workspace:*",
+		"@synergy-js/commander": "workspace:*"
 	},
 	"devDependencies": {
 		"@rsdoctor/core": "catalog:",
@@ -41,6 +44,11 @@
 		"@rstest/core": "catalog:",
 		"@types/bun": "catalog:",
 		"@types/node": "catalog:",
-		"typescript": "catalog:"
+		"typescript": "catalog:",
+		"@synergy-js/infusion": "workspace:*"
+	},
+	"peerDependencies": {
+		"@rsbuild/core": "catalog:",
+		"@synergy-js/infusion": "workspace:*"
 	}
 }

@@ -4,12 +4,12 @@
 		"rootDir": "./src",
 		"outDir": "./dist",
 		"declarationDir": "./dist",
-		"isolatedDeclarations": true,
+		"isolatedDeclarations": false,
 		"types": ["bun", "node"]
 	},
 	"exclude": [
 		"tests",
 		"playground",
-		"./rstack.config.ts"
+		"rslib.config.ts"
 	]
 }

@@ -1,31 +1,49 @@
-import { ROUTE_DEFINITIONS } from "../constants.ts"
+import { createFetchHandler } from "../router/utils.ts"
 import { RouteTable } from "../router/route-table.ts"
 import {
+	ROUTE_DEFINITIONS,
 	type BootstrapOptions,
-	type RouteDefinition,
-	type ServerInstance,
+	type FetchHandler,
 } from "../types.ts"
-import { createFetchHandler } from "./utils"
+import { listen, type ListeningServer } from "./listener.ts"
+import { bootstrapLogger, routerLogger, serverLogger } from "./logger.ts"
 
+export interface NexusApp {
+	readonly fetch: FetchHandler
+	readonly listen: (port?: number) => ListeningServer
+}
 
-export const bootstrap = async <TOptions>(options: BootstrapOptions): Promise<ServerInstance> => {
+export const createApp = (options: BootstrapOptions): NexusApp => {
 	const router = new RouteTable()
-	
-	for(const controller of options.controllers) {
-		const defs = (controller as unknown as Record<symbol, RouteDefinition[] | undefined>)[ROUTE_DEFINITIONS] ?? []
-		
-		for(const def of defs) {
+
+	for (const controller of options.controllers) {
+		const defs = controller[ROUTE_DEFINITIONS] ?? []
+
+		for (const def of defs) {
 			router.register(def)
 		}
 	}
-	
-	const fetchHandler = createFetchHandler({
+
+	const fetch = createFetchHandler({
 		router,
 		appInterceptors: options.interceptors ?? [],
+		container: options.container,
+		createScope: options.createScope,
 	})
-	
-	console.info("\n[Engine] Booting framework environment runtime.")
-	console.info(`[Server]: Registered ${router.size} routes.`)
-	
-	return options.adapter(fetchHandler)
+
+	bootstrapLogger.info("Booting framework environment runtime.")
+	routerLogger.info(`Registered ${router.size} routes.`)
+
+	return {
+		fetch,
+		listen: (port = options.port ?? 3000) => {
+			const instance = listen(port, fetch)
+			serverLogger.info(`Listening on http://localhost:${instance.port}`)
+			return instance
+		},
+	}
+}
+
+export const bootstrap = (options: BootstrapOptions): ListeningServer => {
+	return createApp(options).listen(options.port)
 }

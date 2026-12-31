@@ -6,14 +6,16 @@ export default defineConfig({
 			id: "nexus",
 			bundle: false,
 			format: "esm",
+
 			syntax: "esnext",
-			dts: {
-				isolated: true
-			},
+			dts: true,
 			source: {
 				entry: {
 					index: ["src/adapters/**", "src/core/**", "src/router/**", "src/rpc-client/**", "src/*.ts"]
 				}
+			},
+			output: {
+				minify: true
 			}
 		},
 	],
