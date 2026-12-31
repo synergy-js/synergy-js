@@ -23,3 +23,8 @@ export interface ScopeOptions {
 	/** Optional name for diagnostics when drop handlers fail */
 	name?: string
 }
+
+export interface CleanupEntry<TFn> {
+	fn: TFn
+	label?: string
+}
