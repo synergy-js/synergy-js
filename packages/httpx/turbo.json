@@ -3,7 +3,8 @@
 	"tasks": {
 		"httpx-build": {
 			"cache": true,
-			"outputs": ["dist/**"]
+			"outputs": ["dist/**"],
+			"dependsOn": ["^codec-build"]
 		},
 		"httpx-test": {
 			"cache": false,
