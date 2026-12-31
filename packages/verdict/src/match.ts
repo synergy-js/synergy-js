@@ -3,34 +3,38 @@ import { Ok } from "./ok.ts"
 import type { Result } from "./types.ts"
 
 type DefaultDiscriminant = "tag" | "_tag" | "type" | "kind" | "code"
-
 type DiscriminantOf<T> = Extract<keyof T, DefaultDiscriminant>
 
-type MatchHandlers<T, K extends keyof T, R> =
+type MatchHandlers<T, K extends keyof T> =
+	| {
+	[V in T[K] & PropertyKey]: (variant: Extract<T, Record<K, V>>) => unknown
+}
 	| ({
-	[V in T[K] & PropertyKey]: (variant: Extract<T, Record<K, V>>) => R
-} & Record<string, ((variant: any) => R) | undefined>)
-	| ({
-	[V in T[K] & PropertyKey]?: (variant: Extract<T, Record<K, V>>) => R
+	[V in T[K] & PropertyKey]?: (variant: Extract<T, Record<K, V>>) => unknown
 } & {
-	_: (variant: T) => R
-} & Record<string, ((variant: any) => R) | undefined>)
+	_: (variant: T) => unknown
+})
+
+type MatchReturn<H> = {
+	[K in keyof H]: H[K] extends (...args: never[]) => infer R ? R : never
+}[keyof H]
+
 /** Match on a Verdict `Result<T, E>` (`Ok` / `Err`). */
-export function match<T, E, R>(
+export function match<T, E, R1, R2>(
 	value: Result<T, E>,
-	handlers: { Ok: (v: T) => R; Err: (e: E) => R },
-): R
+	handlers: { Ok: (v: T) => R1; Err: (e: E) => R2 },
+): R1 | R2
 
 /** Match exhaustively on a discriminated union (`tag`, `_tag`, `type`, `kind`, or `code`). */
-export function match<
-	T extends Record<string, any>,
-	R,
-	K extends DiscriminantOf<T> = DiscriminantOf<T>,
->(value: T, handlers: MatchHandlers<T, K, R>): R
-
 export function match(value: any, handlers: any): any {
 	if (value instanceof Ok || value instanceof Err) {
 		return value.match(handlers)
+	}
+
+	if (typeof value !== "object" || value === null) {
+		throw new Error(
+			"match() requires a Result or a non-null object with a discriminant key (tag, _tag, type, kind, or code).",
+		)
 	}
 
 	const key = (["tag", "_tag", "type", "kind", "code"] as const).find((k) => k in value)
@@ -45,26 +49,27 @@ export function match(value: any, handlers: any): any {
 /**
  * Exhaustive `match` expression using an explicit discriminant property name.
  */
-export function matchBy<T extends Record<string, any>, K extends keyof T, R>(
-	value: T,
-	discriminant: K,
-	handlers: MatchHandlers<T, K, R>,
-): R {
+export function matchBy<
+	T extends Record<string, any>,
+	K extends keyof T,
+	H extends MatchHandlers<T, K>,
+>(value: T, discriminant: K, handlers: H): MatchReturn<H> {
 	const tag = value[discriminant] as PropertyKey
-	const map = handlers as Record<PropertyKey, ((v: T) => R) | undefined>
-	const handler = Object.prototype.hasOwnProperty.call(map, tag) ? map[tag] : map._
+	const map = handlers as Record<PropertyKey, ((v: T) => unknown) | undefined>
+	const handler =
+		(Object.prototype.hasOwnProperty.call(map, tag) && map[tag]) || map._
 
 	if (!handler) {
 		throw new Error(`Non-exhaustive match: unhandled variant "${String(tag)}"`)
 	}
 
-	return handler(value)
+	return handler(value) as MatchReturn<H>
 }
 
 /**
  * Helper for constructing Rust-style tagged enum variants.
  */
-export const variant = <TTag extends string, TPayload extends Record<string, unknown> = {}>(
+export const variant = <TTag extends string, TPayload extends Record<string, unknown> = Record<string, never>>(
 	tag: TTag,
 	payload?: TPayload,
 ): { readonly tag: TTag } & TPayload => ({

@@ -1,7 +1,6 @@
 import { Err } from "./err.ts"
 import { Ok } from "./ok.ts"
-import type { Result, AppError } from "./types.ts"
-
+import type {Result, AppError, CallSite, V8ErrorConstructor} from "./types.ts"
 
 /** Convert a non-null value to Ok, or lazily create an Err for null/undefined. */
 export const fromNullable = <T, E>(
@@ -32,7 +31,7 @@ export const result = {
 		const values = new Array(results.length)
 		
 		for(let i = 0; i < results.length; i++) {
-			const res = results[i]
+			const res = results[i]!
 			if(res.isErr()) {
 				return res as unknown as Result<
 					{ -readonly [K in keyof T]: T[K] },
@@ -53,3 +52,59 @@ export const all: <const T extends readonly unknown[], E extends readonly unknow
 ]) => Result<{
 	-readonly [K in keyof T]: T[K];
 }, E[number]> = result.all
+
+/**
+ * Captures ONLY the single first user-land `file:line:col` via V8/Bun CallSites for zero stack string allocation.
+ */
+export const captureOrigin = (skipFrames = 1): string | undefined => {
+	const ErrCtor = Error as unknown as V8ErrorConstructor
+	if (typeof ErrCtor.captureStackTrace !== "function") {
+		return undefined
+	}
+
+	const origPrepare = ErrCtor.prepareStackTrace
+	const origLimit = ErrCtor.stackTraceLimit
+
+	try {
+		ErrCtor.stackTraceLimit = skipFrames + 6
+		ErrCtor.prepareStackTrace = (_err, sites: CallSite[]) => {
+			for (let i = skipFrames; i < sites.length; i++) {
+				const file = sites[i]?.getFileName()
+				if (
+					!file ||
+					file.includes("node_modules") ||
+					file.startsWith("node:") ||
+					file.startsWith("bun:")
+				) {
+					continue
+				}
+				const line = sites[i]?.getLineNumber()
+				const col = sites[i]?.getColumnNumber()
+				const clean = file.startsWith("file://") ? file.slice(7) : file
+
+				return line != null && col != null ? `${clean}:${line}:${col}` : clean
+			}
+			return undefined
+		}
+
+		const holder = { stack: undefined as string | undefined }
+		ErrCtor.captureStackTrace(holder, captureOrigin)
+		return holder.stack
+	} finally {
+		ErrCtor.prepareStackTrace = origPrepare
+		ErrCtor.stackTraceLimit = origLimit
+	}
+}
+
+export const formatPanicMessage = (error: unknown): string => {
+	if (error instanceof Error) {
+		return error.message
+	}
+	if (typeof error === "object" && error !== null && "code" in error && "message" in error) {
+		const e = error as { code: unknown; message: unknown; help?: unknown }
+		return e.help
+			? `error[${String(e.code)}]: ${String(e.message)}\n  = help: ${String(e.help)}`
+			: `error[${String(e.code)}]: ${String(e.message)}`
+	}
+	return String(error)
+}

@@ -8,10 +8,6 @@
 		"verdict-test": {
 			"cache": false,
 			"persistent": true
-		},
-		"verdict-playground": {
-			"cache": false,
-			"persistent": true
 		}
 	}
 }

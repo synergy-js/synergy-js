@@ -10,6 +10,25 @@ export class SyncPipeline<T, E> {
 	constructor(result: Result<T, E>) {
 		this._result = result
 	}
+	/** Return the success value or throw with a custom message. */
+	expect(message: string): T {
+		return this._result.expect(message)
+	}
+
+	/** Return the success value or compute a fallback from the error. */
+	unwrapOrElse<T2>(fn: (err: E) => T2): T | T2 {
+		return this._result.unwrapOrElse(fn)
+	}
+
+	/** Convert to a nullable value without throwing. */
+	toNullable(): T | null {
+		return this._result.toNullable()
+	}
+
+	/** Convert to the `[error, value]` tuple convention. */
+	toTuple(): [E, null] | [null, T] {
+		return this._result.toTuple()
+	}
 	
 	/** Chain a Result-producing step on success; preserve an existing error. */
 	andThen<U, E2>(fn: (val: T) => Result<U, E2>): SyncPipeline<U, E | E2> {

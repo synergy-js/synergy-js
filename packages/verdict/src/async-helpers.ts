@@ -209,7 +209,10 @@ export function pipeAsync<T, E>(
 	}
 
 	if (onError) {
-		const rawPromise = typeof initial === "function" ? initial() : initial
+		const rawPromise =
+			typeof initial === "function"
+				? Promise.resolve().then(() => initial())
+				: initial
 		return ResultAsync.fromPromise(rawPromise as Promise<T>, onError)
 	}
 

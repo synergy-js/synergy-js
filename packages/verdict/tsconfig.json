@@ -6,7 +6,8 @@
 		"declarationDir": "./dist",
 		"composite": true,
 		"declaration": true,
-		"isolatedDeclarations": true
+		"isolatedDeclarations": true,
+		"types": ["node", "bun"]
 	},
 	"exclude": [
 		"rslib.config.ts",

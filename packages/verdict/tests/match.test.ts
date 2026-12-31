@@ -31,10 +31,10 @@ describe("Match functionality", () => {
 		const state: JobState = variant("Running", { progress: 80 })
 
 		const label = match(state, {
-			Queued: ({ position }) => `Queue #${position}`,
-			Running: ({ progress }) => `Running ${progress}%`,
-			Done: ({ output }) => `Done: ${output}`,
-			Failed: ({ reason }) => `Failed: ${reason}`,
+			Queued: ({ position }: Extract<JobState, {tag: "Queued"}>) => `Queue #${position}`,
+			Running: ({ progress }: Extract<JobState, {tag: "Running"}>) => `Running ${progress}%`,
+			Done: ({ output }: Extract<JobState, {tag: "Done"}>) => `Done: ${output}`,
+			Failed: ({ reason }: Extract<JobState, {tag: "Failed"}>) => `Failed: ${reason}`,
 		})
 
 		expect(label).toBe("Running 80%")
@@ -49,8 +49,8 @@ describe("Match functionality", () => {
 
 		const handle = (ev: AppEvent) =>
 			match(ev, {
-				click: ({ x, y }) => `${x},${y}`,
-				keypress: ({ key }) => `key:${key}`,
+				click: ({ x, y }: Extract<AppEvent, {type: "click"}>) => `${x},${y}`,
+				keypress: ({ key }: Extract<AppEvent, {type: "keypress"}>) => `key:${key}`,
 			})
 
 		expect(handle({ type: "keypress", key: "Enter" })).toBe("key:Enter")
@@ -79,8 +79,8 @@ describe("Match functionality", () => {
 		const res: HttpResponse = { status: 404, missing: "/api/users" }
 
 		const summary = matchBy(res, "status", {
-			200: ({ body }) => body,
-			404: ({ missing }) => `Not found: ${missing}`,
+			200: ({ body }: Extract<HttpResponse, {status: 200}>) => body,
+			404: ({ missing }: Extract<HttpResponse, {status: 404}>) => `Not found: ${missing}`,
 		})
 
 		expect(summary).toBe("Not found: /api/users")

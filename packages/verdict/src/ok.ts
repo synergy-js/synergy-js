@@ -89,9 +89,9 @@ export class Ok<T> {
 	unwrapOr<T2>(_fallback: T2): T | T2 {
 		return this.value
 	}
-	
+
 	/** Return the success value; the callback is unused on this branch. */
-	unwrapOrElse(_fn: (err: never) => T): T {
+	unwrapOrElse<T2>(_fn: (err: never) => T2): T | T2 {
 		return this.value
 	}
 	
