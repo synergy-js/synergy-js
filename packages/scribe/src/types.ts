@@ -1,11 +1,9 @@
 export interface ColorFormatter {
 	(text: string | number): string
-	// formatting
 	readonly bold: ColorFormatter
 	readonly dim: ColorFormatter
 	readonly italic: ColorFormatter
 	readonly underline: ColorFormatter
-	// foregrounds
 	readonly black: ColorFormatter
 	readonly red: ColorFormatter
 	readonly green: ColorFormatter
@@ -14,7 +12,6 @@ export interface ColorFormatter {
 	readonly magenta: ColorFormatter
 	readonly cyan: ColorFormatter
 	readonly gray: ColorFormatter
-	// backgrounds
 	readonly bgBlack: ColorFormatter
 	readonly bgRed: ColorFormatter
 	readonly bgGreen: ColorFormatter
@@ -25,12 +22,10 @@ export interface ColorFormatter {
 }
 
 export const codes = {
-	// formatting
 	bold: 1,
 	dim: 2,
 	italic: 3,
 	underline: 4,
-	// foregrounds
 	black: 30,
 	red: 31,
 	green: 32,
@@ -39,7 +34,6 @@ export const codes = {
 	magenta: 35,
 	cyan: 96,
 	gray: 90,
-	// backgrounds
 	bgBlack: 40,
 	bgRed: 41,
 	bgGreen: 42,
@@ -49,11 +43,35 @@ export const codes = {
 	bgCyan: 46,
 } as const
 
-export interface LogPayload {
-	level: Exclude<LogLevel, "silent">
+export const LEVEL_WEIGHT = {
+	trace: 10,
+	debug: 20,
+	info: 30,
+	success: 35,
+	warn: 40,
+	error: 50,
+	fatal: 60,
+	silent: 100,
+} as const
+
+export type ColorKey = keyof typeof codes
+export type LogLevel = keyof typeof LEVEL_WEIGHT
+export type ActiveLogLevel = Exclude<LogLevel, "silent">
+export type LogMeta = Record<string, unknown>
+
+export interface LogRecord {
+	time: number
 	timestamp: string
+	level: ActiveLogLevel
+	weight: number
+	msg: string
 	context?: string
-	message: string
+	badge?: string
+	/** Pre-serialized JSON slice from `.child({ ... })` */
+	prefixJson?: string
+	/** Pre-serialized JSON object from `.withCodec(...)` */
+	rawMetaJson?: string
+	meta?: LogMeta
 	args?: unknown[]
 	durationMs?: number
 }
@@ -61,23 +79,55 @@ export interface LogPayload {
 export interface ConsoleTransportOptions {
 	timestamps?: boolean
 	contextStyle?: "bracket" | "pill"
+	showOrigin?: boolean
 }
 
-export const logWeights: Record<LogLevel, number> = {
-	trace: 0,
-	debug: 1,
-	info: 2,
-	success: 2,
-	warn: 3,
-	error: 4,
-	silent: 5,
-} as const
+export type LogTransport = ((record: LogRecord) => void) & {
+	flush?: () => void | Promise<void>
+	[Symbol.dispose]?: () => void
+	[Symbol.asyncDispose]?: () => Promise<void>
+}
 
-export type ColorKey = keyof typeof codes
+export type DisposableLogTransport = LogTransport & Disposable
+export type AsyncDisposableLogTransport = LogTransport & AsyncDisposable
 
-export type LogLevel = "trace" | "debug" | "info" | "success" | "warn" | "error" | "silent"
+export const ESC: string = "\x1b["
+export const RESET: string = `${ESC}0m`
 
-export type LogTransport = (payload: LogPayload) => void
+export interface ScribeOptions {
+	context?: string
+	level?: LogLevel
+	pretty?: boolean
+	file?: string
+	transports?: readonly LogTransport[]
+	autoFlushOnExit?: boolean
+}
 
-export const ESC = "\x1b["
-export const RESET = `${ESC}0m`
+export interface TypedLogger<T> {
+	trace(data: T): void
+	debug(data: T): void
+	info(data: T): void
+	success(data: T): void
+	warn(data: T): void
+	error(data: T): void
+	fatal(data: T): void
+}
+
+export interface ScribeOptions {
+	context?: string
+	level?: LogLevel
+	pretty?: boolean
+	file?: string
+	transports?: readonly LogTransport[]
+	autoFlushOnExit?: boolean
+}
+
+export interface TypedLogger<T> {
+	trace(data: T): void
+	debug(data: T): void
+	info(data: T): void
+	success(data: T): void
+	warn(data: T): void
+	error(data: T): void
+	fatal(data: T): void
+}

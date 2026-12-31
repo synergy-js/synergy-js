@@ -3,7 +3,8 @@
 	"tasks": {
 		"scribe-build": {
 			"cache": true,
-			"outputs": ["dist/**"]
+			"outputs": ["dist/**"],
+			"dependsOn": ["^codec-build", "^sentinel-build"]
 		},
 		"scribe-test": {
 			"cache": false,

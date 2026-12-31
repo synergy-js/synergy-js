@@ -30,17 +30,21 @@
 	},
 	"scripts": {
 		"scribe-build": "bun --bun rslib",
-		"scribe-test": "bun --bun rstest",
+		"scribe-test": "bun --bun test",
 		"scribe-playground": "bun playground/index.ts",
 		"clean:node": "rm -rf node_modules",
 		"clean:dist": "rm -rf dist"
 	},
 	"exports": {
 		".": {
-			"aot": "./dist/index.aot.ts",
 			"types": "./dist/index.d.ts",
 			"import": "./dist/index.js"
 		}
+	},
+	"dependencies": {
+		"@synergy-js/codec": "workspace:*",
+		"@synergy-js/verdict": "workspace:*",
+		"@synergy-js/sentinel": "workspace:*"
 	},
 	"devDependencies": {
 		"@rsdoctor/core": "catalog:",
