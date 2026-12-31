@@ -1,0 +1,50 @@
+{
+	"name": "@synergy-js/sentinel",
+	"version": "0.1.0",
+	"description": "Deterministic RAII resource guards and Go/Rust-style LIFO defer scopes for TypeScript with native Symbol.asyncDispose support",
+	"keywords": [
+		"raii",
+		"defer",
+		"scope",
+		"disposable",
+		"using",
+		"cleanup",
+		"resource-management",
+		"result",
+		"bun",
+		"typescript"
+	],
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/synergy-js/synergy-js.git",
+		"directory": "packages/sentinel"
+	},
+	"scripts": {
+		"sentinel-build": "bun --bun rslib",
+		"sentinel-test": "bun test",
+		"clean:node": "rm -rf node_modules",
+		"clean:dist": "rm -rf dist"
+	},
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		}
+	},
+	"files": [
+		"dist",
+		"README.md"
+	],
+	"dependencies": {
+		"@synergy-js/verdict": "workspace:*"
+	},
+	"devDependencies": {
+		"@rsdoctor/core": "catalog:",
+		"@rslib/core": "catalog:",
+		"@types/bun": "catalog:",
+		"@types/node": "catalog:",
+		"typescript": "catalog:"
+	}
+}

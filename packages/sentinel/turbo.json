@@ -1,0 +1,14 @@
+{
+	"extends": ["//"],
+	"tasks": {
+		"sentinel-build": {
+			"cache": true,
+			"dependsOn": ["^verdict-build"],
+			"outputs": ["dist"]
+		},
+		"sentinel-test": {
+			"cache": false,
+			"persistent": true
+		}
+	}
+}
