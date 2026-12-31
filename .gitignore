@@ -1,11 +1,9 @@
 packages/**/dist
-packages/**/coverage
-packages/**/.wireit
-packages/**/*.png
+packages/**/.DS_STORE
 node_modules
 .rstack
 publish.ts
 /.env
 
 /.turbo/
-/packages/codec/
+packages/srvr

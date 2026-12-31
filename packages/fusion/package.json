@@ -1,6 +1,6 @@
 {
 	"name": "@synergy-js/fusion",
-	"version": "0.1.0-beta.0",
+	"version": "0.1.0",
 	"type": "module",
 	"repository": {
 		"type": "git",
@@ -11,16 +11,43 @@
 		"dist",
 		"README.md"
 	],
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./rsbuild": {
+			"types": "./dist/rsbuild/index.d.ts",
+			"import": "./dist/rsbuild/index.js"
+		},
+		"./vite": {
+			"types": "./dist/vite/index.d.ts",
+			"import": "./dist/vite/index.js"
+		}
+	},
 	"scripts": {
+		"fusion-build": "rslib",
 		"fusion-test": "bun test",
 		"clean:node": "rm -rf node_modules",
 		"clean:dist": "rm -rf dist"
 	},
+	"dependencies": {
+		"@synergy-js/verdict": "workspace:*",
+		"@synergy-js/codec": "workspace:*"
+	},
 	"devDependencies": {
+		"@rslib/core": "catalog:",
 		"@rstest/core": "catalog:",
-		"@synergy-js/fusion-vite": "workspace:*",
 		"@types/bun": "catalog:",
 		"@types/node": "catalog:",
 		"typescript": "catalog:"
+	},
+	"peerDependencies": {
+		"@rsbuild/core": "catalog:",
+		"vite": "catalog:"
+	},
+	"peerDependenciesMeta": {
+		"@rsbuild/core": { "optional": true },
+		"vite": { "optional": true }
 	}
 }

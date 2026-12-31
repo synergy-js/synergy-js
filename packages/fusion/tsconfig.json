@@ -7,9 +7,8 @@
 		"isolatedDeclarations": true,
 		"types": [
 			"node",
-			"bun",
-			"rstack/types"
+			"bun"
 		]
 	},
-	"exclude": ["tests", "playground", "rstack.config.ts"]
+	"exclude": ["tests", "playground"]
 }

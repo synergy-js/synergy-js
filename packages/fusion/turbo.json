@@ -1,9 +1,13 @@
 {
 	"extends": ["//"],
 	"tasks": {
+		"fusion-build": {
+			"cache": true,
+			"outputs": ["dist/**"],
+			"dependsOn": ["^verdict-build"]
+		},
 		"fusion-test": {
-			"cache": false,
-			"dependsOn": ["^fusion-common-build"]
+			"cache": false
 		}
 	}
 }

@@ -188,7 +188,7 @@ settings:
 catalogs:
   default:
     '@rsbuild/core':
-      specifier: ^2.3.4
+      specifier: ^2.3.10
       version: 2.3.10
     '@rsdoctor/core':
       specifier: ^2.0.5
@@ -205,6 +205,9 @@ catalogs:
     '@types/node':
       specifier: ^25.9.9
       version: 25.9.13
+    rstack:
+      specifier: ^0.10.2
+      version: 0.10.3
     tailwindcss:
       specifier: ^4.3.5
       version: 4.3.5
@@ -266,8 +269,64 @@ importers:
         specifier: 'catalog:'
         version: 7.1.2
 
-  packages/env-guard:
+  packages/commander:
     dependencies:
+      '@synergy-js/scribe':
+        specifier: workspace:*
+        version: link:../scribe
+      '@synergy-js/verdict':
+        specifier: workspace:*
+        version: link:../verdict
+    devDependencies:
+      '@rslib/core':
+        specifier: 'catalog:'
+        version: 1.1.3(typescript@7.1.2)
+      '@types/bun':
+        specifier: 'catalog:'
+        version: 1.5.0
+      '@types/node':
+        specifier: 'catalog:'
+        version: 25.9.13
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
+
+  packages/fusion:
+    dependencies:
+      '@rsbuild/core':
+        specifier: 'catalog:'
+        version: 2.3.10
+      '@synergy-js/codec':
+        specifier: workspace:*
+        version: link:../codec
+      '@synergy-js/verdict':
+        specifier: workspace:*
+        version: link:../verdict
+      vite:
+        specifier: 'catalog:'
+        version: 8.4.4(@types/node@25.9.13)(jiti@2.7.0)(yaml@2.9.1)
+    devDependencies:
+      '@rslib/core':
+        specifier: 'catalog:'
+        version: 1.1.3(typescript@7.1.2)
+      '@rstest/core':
+        specifier: 'catalog:'
+        version: 0.12.6
+      '@types/bun':
+        specifier: 'catalog:'
+        version: 1.5.0
+      '@types/node':
+        specifier: 'catalog:'
+        version: 25.9.13
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
+
+  packages/httpx:
+    dependencies:
+      '@synergy-js/codec':
+        specifier: workspace:*
+        version: link:../codec
       '@synergy-js/verdict':
         specifier: workspace:*
         version: link:../verdict
@@ -291,142 +350,14 @@ importers:
         specifier: 'catalog:'
         version: 7.1.2
 
-  packages/fusion:
-    devDependencies:
-      '@rstest/core':
-        specifier: 'catalog:'
-        version: 0.12.6
-      '@synergy-js/fusion-vite':
-        specifier: workspace:*
-        version: link:vite
-      '@types/bun':
-        specifier: 'catalog:'
-        version: 1.5.0
-      '@types/node':
-        specifier: 'catalog:'
-        version: 25.9.13
-      typescript:
-        specifier: 'catalog:'
-        version: 7.1.2
-
-  packages/fusion/common:
-    dependencies:
-      '@synergy-js/env-guard':
-        specifier: workspace:*
-        version: link:../../env-guard
-      '@synergy-js/scribe':
-        specifier: workspace:*
-        version: link:../../scribe
-      '@synergy-js/verdict':
-        specifier: workspace:*
-        version: link:../../verdict
-    devDependencies:
-      '@rsdoctor/core':
-        specifier: 'catalog:'
-        version: 2.0.5(@rspack/core@2.3.7(@swc/helpers@0.5.24))(@types/node@25.9.13)
-      '@rslib/core':
-        specifier: 'catalog:'
-        version: 1.1.3(typescript@7.1.2)
-      '@rstest/core':
-        specifier: 'catalog:'
-        version: 0.12.6
-      '@types/bun':
-        specifier: 'catalog:'
-        version: 1.5.0
-      '@types/node':
-        specifier: 'catalog:'
-        version: 25.9.13
-      typescript:
-        specifier: 'catalog:'
-        version: 7.1.2
-
-  packages/fusion/rsbuild:
-    dependencies:
-      '@synergy-js/fusion-common':
-        specifier: workspace:*
-        version: link:../common
-      '@synergy-js/scribe':
-        specifier: workspace:*
-        version: link:../../scribe
-      '@synergy-js/verdict':
-        specifier: workspace:*
-        version: link:../../verdict
-    devDependencies:
-      '@rsbuild/core':
-        specifier: 'catalog:'
-        version: 2.3.10
-      '@rsdoctor/core':
-        specifier: 'catalog:'
-        version: 2.0.5(@rspack/core@2.3.7(@swc/helpers@0.5.24))(@types/node@25.9.13)
-      '@rslib/core':
-        specifier: 'catalog:'
-        version: 1.1.3(typescript@7.1.2)
-      '@types/bun':
-        specifier: 'catalog:'
-        version: 1.5.0
-      '@types/node':
-        specifier: 'catalog:'
-        version: 25.9.13
-      typescript:
-        specifier: 'catalog:'
-        version: 7.1.2
-
-  packages/fusion/vite:
-    dependencies:
-      '@synergy-js/fusion-common':
-        specifier: workspace:*
-        version: link:../common
-      '@synergy-js/scribe':
-        specifier: workspace:*
-        version: link:../../scribe
-      '@synergy-js/verdict':
-        specifier: workspace:*
-        version: link:../../verdict
-    devDependencies:
-      '@rsdoctor/core':
-        specifier: 'catalog:'
-        version: 2.0.5(@rspack/core@2.3.7(@swc/helpers@0.5.24))(@types/node@25.9.13)
-      '@rslib/core':
-        specifier: 'catalog:'
-        version: 1.1.3(typescript@7.1.2)
-      '@rstest/core':
-        specifier: 'catalog:'
-        version: 0.12.6
-      '@types/bun':
-        specifier: 'catalog:'
-        version: 1.5.0
-      '@types/node':
-        specifier: 'catalog:'
-        version: 25.9.13
-      typescript:
-        specifier: 'catalog:'
-        version: 7.1.2
-      vite:
-        specifier: 'catalog:'
-        version: 8.4.4(@types/node@25.9.13)(jiti@2.7.0)(yaml@2.9.1)
-
-  packages/httpx:
-    devDependencies:
-      '@rsdoctor/core':
-        specifier: 'catalog:'
-        version: 2.0.5(@rspack/core@2.3.7(@swc/helpers@0.5.24))(@types/node@25.9.13)
-      '@rslib/core':
-        specifier: 'catalog:'
-        version: 1.1.3(typescript@7.1.2)
-      '@rstest/core':
-        specifier: 'catalog:'
-        version: 0.12.6
-      '@types/bun':
-        specifier: 'catalog:'
-        version: 1.5.0
-      '@types/node':
-        specifier: 'catalog:'
-        version: 25.9.13
-      typescript:
-        specifier: 'catalog:'
-        version: 7.1.2
-
   packages/infusion:
+    dependencies:
+      '@synergy-js/sentinel':
+        specifier: workspace:*
+        version: link:../sentinel
+      '@synergy-js/verdict':
+        specifier: workspace:*
+        version: link:../verdict
     devDependencies:
       '@rsdoctor/core':
         specifier: 'catalog:'
@@ -449,9 +380,24 @@ importers:
 
   packages/nexus:
     dependencies:
-      '@synergy-js/infusion':
+      '@rsbuild/core':
+        specifier: 'catalog:'
+        version: 2.3.10
+      '@synergy-js/codec':
         specifier: workspace:*
-        version: link:../infusion
+        version: link:../codec
+      '@synergy-js/commander':
+        specifier: workspace:*
+        version: link:../commander
+      '@synergy-js/httpx':
+        specifier: workspace:*
+        version: link:../httpx
+      '@synergy-js/scribe':
+        specifier: workspace:*
+        version: link:../scribe
+      '@synergy-js/verdict':
+        specifier: workspace:*
+        version: link:../verdict
     devDependencies:
       '@rsdoctor/core':
         specifier: 'catalog:'
@@ -462,6 +408,9 @@ importers:
       '@rstest/core':
         specifier: 'catalog:'
         version: 0.12.6
+      '@synergy-js/infusion':
+        specifier: workspace:*
+        version: link:../infusion
       '@types/bun':
         specifier: 'catalog:'
         version: 1.5.0
@@ -474,6 +423,9 @@ importers:
 
   packages/prism:
     dependencies:
+      '@synergy-js/verdict':
+        specifier: workspace:*
+        version: link:../verdict
       csstype:
         specifier: ^3.2.3
         version: 3.2.4
@@ -487,28 +439,6 @@ importers:
       '@rstest/core':
         specifier: 'catalog:'
         version: 0.12.6
-      '@types/bun':
-        specifier: 'catalog:'
-        version: 1.5.0
-      '@types/node':
-        specifier: 'catalog:'
-        version: 25.9.13
-      typescript:
-        specifier: 'catalog:'
-        version: 7.1.2
-
-  packages/reaper:
-    dependencies:
-      '@synergy-js/verdict':
-        specifier: workspace:*
-        version: link:../verdict
-    devDependencies:
-      '@rsdoctor/core':
-        specifier: 'catalog:'
-        version: 2.0.5(@rspack/core@2.3.7(@swc/helpers@0.5.24))(@types/node@25.9.13)
-      '@rslib/core':
-        specifier: 'catalog:'
-        version: 1.1.3(typescript@7.1.2)
       '@types/bun':
         specifier: 'catalog:'
         version: 1.5.0
@@ -548,6 +478,16 @@ importers:
         version: 7.1.2
 
   packages/scribe:
+    dependencies:
+      '@synergy-js/codec':
+        specifier: workspace:*
+        version: link:../codec
+      '@synergy-js/sentinel':
+        specifier: workspace:*
+        version: link:../sentinel
+      '@synergy-js/verdict':
+        specifier: workspace:*
+        version: link:../verdict
     devDependencies:
       '@rsdoctor/core':
         specifier: 'catalog:'
@@ -568,7 +508,11 @@ importers:
         specifier: 'catalog:'
         version: 7.1.2
 
-  packages/verdict:
+  packages/sentinel:
+    dependencies:
+      '@synergy-js/verdict':
+        specifier: workspace:*
+        version: link:../verdict
     devDependencies:
       '@rsdoctor/core':
         specifier: 'catalog:'
@@ -576,9 +520,36 @@ importers:
       '@rslib/core':
         specifier: 'catalog:'
         version: 1.1.3(typescript@7.1.2)
-      '@rstest/core':
+      '@types/bun':
         specifier: 'catalog:'
-        version: 0.12.6
+        version: 1.5.0
+      '@types/node':
+        specifier: 'catalog:'
+        version: 25.9.13
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
+
+  packages/srvr:
+    devDependencies:
+      '@types/bun':
+        specifier: 'catalog:'
+        version: 1.5.0
+      '@types/node':
+        specifier: 'catalog:'
+        version: 25.9.13
+      rstack:
+        specifier: 'catalog:'
+        version: 0.10.3(jiti@2.7.0)(typescript@7.1.2)
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
+
+  packages/verdict:
+    devDependencies:
+      '@rslib/core':
+        specifier: 'catalog:'
+        version: 1.1.3(typescript@7.1.2)
       '@types/bun':
         specifier: 'catalog:'
         version: 1.5.0
@@ -646,15 +617,18 @@ importers:
       '@rstest/core':
         specifier: 'catalog:'
         version: 0.12.6
-      '@synergy-js/fusion-rsbuild':
-        specifier: workspace:*
-        version: link:../../packages/fusion/rsbuild
+      '@synergy-js/fusion':
+        specifier: 'workspace:'
+        version: link:../../packages/fusion
       '@synergy-js/infusion':
         specifier: workspace:*
         version: link:../../packages/infusion
       '@synergy-js/prism':
         specifier: workspace:*
         version: link:../../packages/prism
+      '@synergy-js/srvr':
+        specifier: workspace:*
+        version: link:../../packages/srvr
       '@synergy-js/verdict':
         specifier: workspace:*
         version: link:../../packages/verdict
@@ -670,9 +644,12 @@ importers:
 
   sandboxes/vite:
     dependencies:
-      '@synergy-js/fusion-vite':
+      '@synergy-js/fusion':
         specifier: workspace:*
-        version: link:../../packages/fusion/vite
+        version: link:../../packages/fusion
+      '@synergy-js/srvr':
+        specifier: workspace:*
+        version: link:../../packages/srvr
       '@synergy-js/verdict':
         specifier: workspace:*
         version: link:../../packages/verdict
@@ -1105,6 +1082,16 @@ packages:
       core-js:
         optional: true
 
+  '@rsbuild/core@2.4.0-rc.0':
+    resolution: {integrity: sha512-ahwbOOZzfmzyQz2a7hwjZkjL17ue+GwluYr471cRm2em1rQwpxzaIfVAGuh3lI86eNkeGsCqOznNfz+PQw7IIA==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    hasBin: true
+    peerDependencies:
+      core-js: '>= 3.0.0'
+    peerDependenciesMeta:
+      core-js:
+        optional: true
+
   '@rsbuild/plugin-babel@1.2.1':
     resolution: {integrity: sha512-6Zad7Ff/RUNc91AtftemJcJ1wcZRGOiwuJy349qlLJl9F++oRYwUhx+MxLSpNnVeIywWx2mKdZZBtD1hLqfj9w==}
     peerDependencies:
@@ -1173,8 +1160,66 @@ packages:
       typescript:
         optional: true
 
+  '@rslint/core@0.11.2':
+    resolution: {integrity: sha512-OjKJFSCPIDyVQc//hjSV9eUzMfClNHzRh1DTLmoAdyDClPxKrApA6nj6sjdyDQcGkecj8zloCRiTdpG8g2jaCw==}
+    hasBin: true
+    peerDependencies:
+      jiti: ^2.7.0
+    peerDependenciesMeta:
+      jiti:
+        optional: true
+
+  '@rslint/native-darwin-arm64@0.11.2':
+    resolution: {integrity: sha512-kqLtpW4SCSA4yal4fnEzjxRUWtMwcjp67ri547aG5x8IwKMS7fZyJTZjyycn6tiCaeYzEqzC3iWxhxUGlFHIuw==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@rslint/native-darwin-x64@0.11.2':
+    resolution: {integrity: sha512-qTWjgQAppQATzDyxx/IeHSbz6ePg4EvO8aGXn/fyqGGrBGLs0MwwIdaIjb/B4gZaAlsPgErjE9+/kRezGeXZgw==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@rslint/native-linux-arm64-gnu@0.11.2':
+    resolution: {integrity: sha512-yKZJiLy7ulU3LaRscaozHGXwVmTOjeyNjXpAWIp8eubE4jx54DyuNeNmBUYiCFqAk2qg/Fkkil4gzuNzL7R72g==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@rslint/native-linux-arm64-musl@0.11.2':
+    resolution: {integrity: sha512-gE0e/2i9EBZSHsvmJbebISGhOtfBa+RcfCVjcYT3e2EBwmgUQKTW0DK4FPWcK0KE19/171cLg5xxk7q40yP1nQ==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@rslint/native-linux-x64-gnu@0.11.2':
+    resolution: {integrity: sha512-eZMUZ5fTKcV+ZAdnsHPGcuVvHY+SRY2l8v8x9S2i/YmNva7K7OQTL5FwxH22fR4TK/leI20WjWpQvFT5mHh6mw==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@rslint/native-linux-x64-musl@0.11.2':
+    resolution: {integrity: sha512-utoNyX6HD6lx6EPGqXwXOXBhtruH1Ave432ayVtWfcL6ZViNpCsTXbB3Mj9axF9N0RTwyTKqH2zKbMGhhwrMmA==}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@rslint/native-win32-arm64-msvc@0.11.2':
+    resolution: {integrity: sha512-6F7oSUrr9OIm7DItZgKEC2YBWfzMHtECGISUjwGBPaZ1SykuCsoWjghlnfCHLn8jkZk4SjddlX0IfFQoAflrqA==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@rslint/native-win32-x64-msvc@0.11.2':
+    resolution: {integrity: sha512-yl6vEv0QfJHVVn51kA1wmRzT/lJe4TH8zid8Yq+tCQ2lkLpq0h3TZwvomH4P+AjAloYS3iidqCm4eBgjw7Zyiw==}
+    cpu: [x64]
+    os: [win32]
+
   '@rspack/binding-darwin-arm64@2.3.7':
     resolution: {integrity: sha512-Xr9mO9ZYPOXXBvpBAxguJbtpCfdG28LOviejGN6ocyB4I8xDcxvaw84m9vY1I3LFqx+tT+CdmF5UQ0HBFDUyJg==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@rspack/binding-darwin-arm64@2.4.0-rc.0':
+    resolution: {integrity: sha512-jDNUkPhnQdlgq5lY70UlMzj/40VbhCdhvTzfBHB72QX6k6jgT16SjiazLnYUqA+RH4ujAqDn6zCcFs68/O4SQg==}
     cpu: [arm64]
     os: [darwin]
 
@@ -1183,8 +1228,19 @@ packages:
     cpu: [x64]
     os: [darwin]
 
+  '@rspack/binding-darwin-x64@2.4.0-rc.0':
+    resolution: {integrity: sha512-6cot3WX2NykJotqYuGMxK00ai/CD8zz/fZ0F2itQJIvy/F+WSp+HMNkDQJHWdXpM6wAQK4B3HPH1wSdtHSRNdA==}
+    cpu: [x64]
+    os: [darwin]
+
   '@rspack/binding-linux-arm64-gnu@2.3.7':
     resolution: {integrity: sha512-O77j/y+6OqWb6efrZPNsLkH/xXqH6vhLzj0reQWz2B0rXwrOOTD9/ssnnxpjsMkObRHOVV1+zeFt4bTu8d63jw==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@rspack/binding-linux-arm64-gnu@2.4.0-rc.0':
+    resolution: {integrity: sha512-7RmxISZl7gF9zrmPcbcHsxEGaz0ZDAgyZX2xF+oBkyT1rfJyd+ratJU1ibkVUJcL2BdBc2tsmducJrV0yU3WPQ==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
@@ -1195,8 +1251,20 @@ packages:
     os: [linux]
     libc: [musl]
 
+  '@rspack/binding-linux-arm64-musl@2.4.0-rc.0':
+    resolution: {integrity: sha512-ZH5z1JPnLDyhc+NAXgtsYSeTPF5+Hh1XG940pAyebZmmBQh6KmkoTGCQl9p+JGDtuX5gZ/1BDdcVaSjWRCioMA==}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
   '@rspack/binding-linux-ppc64-gnu@2.3.7':
     resolution: {integrity: sha512-O7rWmhU45AegzRJX6R6y3V3tt2BxUx+465pZk3VAO4Rz+6+u9UfXFXFFuUPggi2lxXU6tmP/vZYr3BMEFkGlGQ==}
+    cpu: [ppc64]
+    os: [linux]
+    libc: [glibc]
+
+  '@rspack/binding-linux-ppc64-gnu@2.4.0-rc.0':
+    resolution: {integrity: sha512-rX2kVWjYLjvZykNnDCQ9Dsoj5Tx7iZIMONO9VRBn0zOnrDl5F4k+tzWRb7XkIhtVvJaHIj2fP+MraPWEx4otVA==}
     cpu: [ppc64]
     os: [linux]
     libc: [glibc]
@@ -1207,8 +1275,20 @@ packages:
     os: [linux]
     libc: [glibc]
 
+  '@rspack/binding-linux-riscv64-gnu@2.4.0-rc.0':
+    resolution: {integrity: sha512-rUNe/bQiK4AWHGWDiBuZPXgeL3O89aqBV+t1uRYbs9vSilyGeSFbbsxIdgSyt6I0SUKmJj5MjNxqtGSJc3tqew==}
+    cpu: [riscv64]
+    os: [linux]
+    libc: [glibc]
+
   '@rspack/binding-linux-riscv64-musl@2.3.7':
     resolution: {integrity: sha512-imAdb2fymmdo028HPYBZ8Oea3x8uqmPVn7Qsv5DVxz+JaXfBDG6Q7AjVkYVAHnKS3Km4eG4SvJw2i4SVB+6/WQ==}
+    cpu: [riscv64]
+    os: [linux]
+    libc: [musl]
+
+  '@rspack/binding-linux-riscv64-musl@2.4.0-rc.0':
+    resolution: {integrity: sha512-vOFbj49s182iZTtHo8kBc6CrkEpgJn+4HX2kY0TWZV60bI8NteYYuNNvSdJmhg7kcOQ8M8m2LqRMk7eXGRTJdw==}
     cpu: [riscv64]
     os: [linux]
     libc: [musl]
@@ -1219,8 +1299,20 @@ packages:
     os: [linux]
     libc: [glibc]
 
+  '@rspack/binding-linux-s390x-gnu@2.4.0-rc.0':
+    resolution: {integrity: sha512-sAVvwmftzAo70pY3kfc6pSkWa75v5239GaAaS2fGAyKxqKEeMK0Q/V6mf8Gn2+Za4ouQpr6TN2Zlr5DODhKPnw==}
+    cpu: [s390x]
+    os: [linux]
+    libc: [glibc]
+
   '@rspack/binding-linux-x64-gnu@2.3.7':
     resolution: {integrity: sha512-ehPKsAY6AbnYYB/yk9nJKBZG8YfKW+1oURtyuYjNS3/kcZXA41eEzVEZ0sSkYQlfZa5iQm2BRhMAasQX4nHWQA==}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@rspack/binding-linux-x64-gnu@2.4.0-rc.0':
+    resolution: {integrity: sha512-BJHWzMWru/FV0zyne707j2iNTMXZccRm1qOE0KrRzxKZqTRaHvqVqcEv/drYnm4y8fPOc4OICfVq49MbwNIgTw==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
@@ -1231,12 +1323,27 @@ packages:
     os: [linux]
     libc: [musl]
 
+  '@rspack/binding-linux-x64-musl@2.4.0-rc.0':
+    resolution: {integrity: sha512-mUD9rEv5XdrwNfD+5vuz1PEy9T2sTpkgPqGFAuD8vKebpVRcRx//c5v5BGQUn7qE5ZhYW1X6rRkYtnGnA9ruMA==}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
   '@rspack/binding-wasm32-wasi@2.3.7':
     resolution: {integrity: sha512-7cnWrQqtl+qcYOJSx5Xkr9V0gKeuujFcTGlBbCxWen+KUD4Y3lAUY3aUxS7x1GT/kfsiptB/3ovF4e+pCFQHDw==}
     cpu: [wasm32]
 
+  '@rspack/binding-wasm32-wasi@2.4.0-rc.0':
+    resolution: {integrity: sha512-nA6/KH7MyCYsew1q8Sknx4CsvnALhuFkP5MV4Pz0FM9IV3LhUWa/KfE+O6BqDt4qDUUH+XDNhcRvrs/2I6otsA==}
+    cpu: [wasm32]
+
   '@rspack/binding-win32-arm64-msvc@2.3.7':
     resolution: {integrity: sha512-kCZtLUQ0SiAAsvrWMWbS6RQk6VED1iMFHGc5XkvVg7nX6o3Ww7NNjiEIJqyg4W7ucgXhtRMcmqDjk2q8xe6ImA==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@rspack/binding-win32-arm64-msvc@2.4.0-rc.0':
+    resolution: {integrity: sha512-TEr+xrVbgxBo4C6siaM9Bh1w03T0wSpac3YKy8SnQ6HmDAjkxU/GkG90vuGuXAiivyeKf/6l/DdYJPRnY9vMTQ==}
     cpu: [arm64]
     os: [win32]
 
@@ -1245,13 +1352,26 @@ packages:
     cpu: [ia32]
     os: [win32]
 
+  '@rspack/binding-win32-ia32-msvc@2.4.0-rc.0':
+    resolution: {integrity: sha512-98XFs17pm3u2ve2zjjaa2RQe0uXHqEhdVFjFUyT4bGraBo2slYcdIsX955a0FjTnx7NOk63JYLjx7WgLqiRLRA==}
+    cpu: [ia32]
+    os: [win32]
+
   '@rspack/binding-win32-x64-msvc@2.3.7':
     resolution: {integrity: sha512-JFKxwuFAB4fwHUEw76tCtsqY5ZZDJaeN3viKQAvrYJSZ5jtVAW0Sq70VtOx1lzHVpkZQkp93vGIAdnn2cNHg8A==}
     cpu: [x64]
     os: [win32]
 
+  '@rspack/binding-win32-x64-msvc@2.4.0-rc.0':
+    resolution: {integrity: sha512-l/gKw0fJH2J8xCO4uw1Vrbpn/WEH0tuqkLvVHAepFh3BvE9i9HEKpm2nXEFM6ygHCPQdBdSs8ptASQGnem/YYg==}
+    cpu: [x64]
+    os: [win32]
+
   '@rspack/binding@2.3.7':
     resolution: {integrity: sha512-lMHhmXZ56jQrnEw+Kp9HAJh10B93e+40faL+k6oVCzA8g1kqL/HpI1IzyAZBm8rXM3xXbVIlaDjafqmS9FB2vQ==}
+
+  '@rspack/binding@2.4.0-rc.0':
+    resolution: {integrity: sha512-s33ulLBJGZGPKsyDtrY/KGfO3aCLrwzS+uJyIsRsHffdoncNtCLu/hw3DbQU9P+jkgRJI1jXT7LqwwV4eBgNlA==}
 
   '@rspack/core@2.3.7':
     resolution: {integrity: sha512-x6t5d6jq3o3hlzwj9DDhogjxqAB63nygS/gAPtDsUN61JTHZHdkieDZQoCfTbxFwuKnfcLJb/oTqwY9P1bNUQQ==}
@@ -1265,8 +1385,106 @@ packages:
       '@swc/helpers':
         optional: true
 
+  '@rspack/core@2.4.0-rc.0':
+    resolution: {integrity: sha512-Hyl/Xb8J5XdnZMaFLS06U3mLL6nUzFDWmxm0fmlt+fHW0vjVCV3QA7S6MmXuNBqARN7EyaEHTMzUlIb0AfMPUQ==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    peerDependencies:
+      '@module-federation/runtime-tools': ^0.24.1 || ^2.0.0
+      '@swc/helpers': ^0.5.23
+    peerDependenciesMeta:
+      '@module-federation/runtime-tools':
+        optional: true
+      '@swc/helpers':
+        optional: true
+
   '@rspack/lite-tapable@1.3.0':
     resolution: {integrity: sha512-YQLaGRltBp5wzh9ee7PMmh1pErbx0E3zDlfO4K3iQpsEcJcBcgj3+9gq6/wqB/zbXbluoWoRCvL+odkft/Qt3A==}
+
+  '@rstackjs/cli-darwin-arm64@0.10.3':
+    resolution: {integrity: sha512-pfpTNMssMFKC4hDVgzTelJiIEjEsOtqFN/DL0HdPCcgH0hB2O+ZMKLD1SLxXwmDd2dYN2aOc25ImCCE/qPMjyA==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@rstackjs/cli-darwin-x64@0.10.3':
+    resolution: {integrity: sha512-ADDVDgwcmXVQfAYYYVpRNYmZ9VZGrSWsTndKlc2nFc2SbfzOCvaT8MfELYbwZflYnlMvh+GZ4p1xEnAAbHBUEQ==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [x64]
+    os: [darwin]
+
+  '@rstackjs/cli-linux-arm64-gnu@0.10.3':
+    resolution: {integrity: sha512-nrheZeNHtfF4YoR552VusR3sHpTb9mkp+wdaY6c/N7iOcmWUrZLNHHH4TIXmcHbZAeNOswfmgOo0mjuqFpo64A==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@rstackjs/cli-linux-arm64-musl@0.10.3':
+    resolution: {integrity: sha512-blVIRVHjB1heq+yWEp5cJEecLZjxy/D/xnUwOAChh8sYyT55a27iDQNadEdVcUAaWNCc8GXecs8S9FL3xUkFRQ==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@rstackjs/cli-linux-ppc64-gnu@0.10.3':
+    resolution: {integrity: sha512-N4cJr0RvNYU2iO8Wenn2tuziIPT6PgeCcI8lPpja8IZtyBJuuua/XheT+GSOzDNKC5cvzFBpY7b0bYaeSclhig==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [ppc64]
+    os: [linux]
+    libc: [glibc]
+
+  '@rstackjs/cli-linux-riscv64-gnu@0.10.3':
+    resolution: {integrity: sha512-tZbe/lOdE17OZejWOD6lioDG70rT5G5tqHCwe+0GA9M/0yQz3ofDmAxr9j6G4cMPPbvPG+FxkLFrJRGHUsAkwQ==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [riscv64]
+    os: [linux]
+    libc: [glibc]
+
+  '@rstackjs/cli-linux-riscv64-musl@0.10.3':
+    resolution: {integrity: sha512-SjJRbLDt6kMYI4+UmZR98+y/O9hxph9K8bnTEJYMpDI2KZ5ynPG1B+7Me7D0B63V8I7GfS1aF4TcIDdUoIrbwQ==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [riscv64]
+    os: [linux]
+    libc: [musl]
+
+  '@rstackjs/cli-linux-s390x-gnu@0.10.3':
+    resolution: {integrity: sha512-JngQjb1rbQp9QVJxkhQc36YVXTg4+5ryciNzhtCxHAZXivdlC0XeSBknhVGU+4JMT2d4QIAcv0md9FKRYwTo+Q==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [s390x]
+    os: [linux]
+    libc: [glibc]
+
+  '@rstackjs/cli-linux-x64-gnu@0.10.3':
+    resolution: {integrity: sha512-gXYhBG2gXDmF8/TYi1vtxt9HYmXUwuCBmbe4YIdXE2DMiRA/KZ7HaOlK3UzlFrv9gkLscYdAYCn+Zi+cRy4w2g==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@rstackjs/cli-linux-x64-musl@0.10.3':
+    resolution: {integrity: sha512-Kz8N2ll/z5aNebpOEakdFOFpvYgtgQGzr4HRnZcYZSYxZc/Lyi/WtY2ZFVndw2dzr9FghI0FYQ3n9lAR5BH+6Q==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@rstackjs/cli-win32-arm64-msvc@0.10.3':
+    resolution: {integrity: sha512-KeqIu3luWEm1WSIgb+qN3398Ry1Hd5GMU8FabOyKi/DH41MpNRy10eSShuKrliBa4IJrHb/sQoGC+1lutmIudw==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [arm64]
+    os: [win32]
+
+  '@rstackjs/cli-win32-ia32-msvc@0.10.3':
+    resolution: {integrity: sha512-707EALbqumvphYYa2NhCU+yN40GZJt6hUV1axRQO7FU7/OHwTvDRxMdV/ugeXSzVoESgY8RdG4j11abs/vEh2g==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [ia32]
+    os: [win32]
+
+  '@rstackjs/cli-win32-x64-msvc@0.10.3':
+    resolution: {integrity: sha512-M5N77iVxGuSOMqD++64ik7yXptwMA6H3O5pwUDiXSB/D+RNIzalVeV05LZefEND0neGF6yvqE76crFcn8+76kg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    cpu: [x64]
+    os: [win32]
 
   '@rstest/core@0.12.6':
     resolution: {integrity: sha512-pOOij4Gj7h9fOJiRhcQ7zmVK+l3wSINpocwlsgq34ri60UOl9FACf5qyu7LMS2A3P4feqPdKmwS7QAT3vPk5ww==}
@@ -1274,6 +1492,19 @@ packages:
     hasBin: true
     peerDependencies:
       happy-dom: ^20.8.3
+      jsdom: '>=15.0.0'
+    peerDependenciesMeta:
+      happy-dom:
+        optional: true
+      jsdom:
+        optional: true
+
+  '@rstest/core@1.0.0-rc.1':
+    resolution: {integrity: sha512-D6QODKW+RX44d2sxio/hqhLn7iZn5PNqeQZp8EFevpO9rP1e8AvYtY/auSYGque8yLSHxkYTIvzuLztIlyBNZQ==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    hasBin: true
+    peerDependencies:
+      happy-dom: '>=20.0.0'
       jsdom: '>=15.0.0'
     peerDependenciesMeta:
       happy-dom:
@@ -2081,6 +2312,11 @@ packages:
     resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
     engines: {node: ^10 || ^12 || >=14}
 
+  prettier@3.10.3:
+    resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
+    engines: {node: '>=14'}
+    hasBin: true
+
   quansync@1.0.0:
     resolution: {integrity: sha512-5xZacEEufv3HSTPQuchrvV6soaiACMFnq1H8wkVioctoH3TRha9Sz66lOxRwPK/qZj7HPiSveih9yAyh98gvqA==}
 
@@ -2107,6 +2343,16 @@ packages:
       '@microsoft/api-extractor':
         optional: true
       typescript:
+        optional: true
+
+  rstack@0.10.3:
+    resolution: {integrity: sha512-GZRUFAA6pCprre3tbotggKVExsO3EHP8XmKtHRKhtDAbzDwDD9206DHUtW+mDihNI5ZeFAeJAdc8N5sqAlybyg==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    hasBin: true
+    peerDependencies:
+      '@rspress/core': ^2.0.17 || ^2.1.0-beta.1
+    peerDependenciesMeta:
+      '@rspress/core':
         optional: true
 
   semver@6.3.2:
@@ -2165,6 +2411,10 @@ packages:
   tinyglobby@0.2.17:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
+
+  tinypool@2.2.0:
+    resolution: {integrity: sha512-jBrmx4lYmaC9k/mgPbylxs7kBUxHtD8256up+HjLaDFfXScKJQyil+SWXSvhAtT7XHo+yTVlpB81PGmHP8oLSQ==}
+    engines: {node: ^20.0.0 || >=22.0.0}
 
   totalist@3.0.1:
     resolution: {integrity: sha512-sf4i37nQ2LBx4m3wB74y+ubopq6W/dIzXg0FDGjsYnZHVa1Da8FH853wlL2gtUhg+xJXjfk3kUZS3BRoQeoQBQ==}
@@ -2666,6 +2916,13 @@ snapshots:
     transitivePeerDependencies:
       - '@module-federation/runtime-tools'
 
+  '@rsbuild/core@2.4.0-rc.0':
+    dependencies:
+      '@rspack/core': 2.4.0-rc.0(@swc/helpers@0.5.24)
+      '@swc/helpers': 0.5.24
+    transitivePeerDependencies:
+      - '@module-federation/runtime-tools'
+
   '@rsbuild/plugin-babel@1.2.1(@rsbuild/core@2.3.10)':
     dependencies:
       '@babel/core': 7.29.21
@@ -2756,34 +3013,100 @@ snapshots:
       - '@swc-next/parser-wasm'
       - core-js
 
+  '@rslint/core@0.11.2(jiti@2.7.0)':
+    optionalDependencies:
+      '@rslint/native-darwin-arm64': 0.11.2
+      '@rslint/native-darwin-x64': 0.11.2
+      '@rslint/native-linux-arm64-gnu': 0.11.2
+      '@rslint/native-linux-arm64-musl': 0.11.2
+      '@rslint/native-linux-x64-gnu': 0.11.2
+      '@rslint/native-linux-x64-musl': 0.11.2
+      '@rslint/native-win32-arm64-msvc': 0.11.2
+      '@rslint/native-win32-x64-msvc': 0.11.2
+      jiti: 2.7.0
+
+  '@rslint/native-darwin-arm64@0.11.2':
+    optional: true
+
+  '@rslint/native-darwin-x64@0.11.2':
+    optional: true
+
+  '@rslint/native-linux-arm64-gnu@0.11.2':
+    optional: true
+
+  '@rslint/native-linux-arm64-musl@0.11.2':
+    optional: true
+
+  '@rslint/native-linux-x64-gnu@0.11.2':
+    optional: true
+
+  '@rslint/native-linux-x64-musl@0.11.2':
+    optional: true
+
+  '@rslint/native-win32-arm64-msvc@0.11.2':
+    optional: true
+
+  '@rslint/native-win32-x64-msvc@0.11.2':
+    optional: true
+
   '@rspack/binding-darwin-arm64@2.3.7':
+    optional: true
+
+  '@rspack/binding-darwin-arm64@2.4.0-rc.0':
     optional: true
 
   '@rspack/binding-darwin-x64@2.3.7':
     optional: true
 
+  '@rspack/binding-darwin-x64@2.4.0-rc.0':
+    optional: true
+
   '@rspack/binding-linux-arm64-gnu@2.3.7':
+    optional: true
+
+  '@rspack/binding-linux-arm64-gnu@2.4.0-rc.0':
     optional: true
 
   '@rspack/binding-linux-arm64-musl@2.3.7':
     optional: true
 
+  '@rspack/binding-linux-arm64-musl@2.4.0-rc.0':
+    optional: true
+
   '@rspack/binding-linux-ppc64-gnu@2.3.7':
+    optional: true
+
+  '@rspack/binding-linux-ppc64-gnu@2.4.0-rc.0':
     optional: true
 
   '@rspack/binding-linux-riscv64-gnu@2.3.7':
     optional: true
 
+  '@rspack/binding-linux-riscv64-gnu@2.4.0-rc.0':
+    optional: true
+
   '@rspack/binding-linux-riscv64-musl@2.3.7':
+    optional: true
+
+  '@rspack/binding-linux-riscv64-musl@2.4.0-rc.0':
     optional: true
 
   '@rspack/binding-linux-s390x-gnu@2.3.7':
     optional: true
 
+  '@rspack/binding-linux-s390x-gnu@2.4.0-rc.0':
+    optional: true
+
   '@rspack/binding-linux-x64-gnu@2.3.7':
     optional: true
 
+  '@rspack/binding-linux-x64-gnu@2.4.0-rc.0':
+    optional: true
+
   '@rspack/binding-linux-x64-musl@2.3.7':
+    optional: true
+
+  '@rspack/binding-linux-x64-musl@2.4.0-rc.0':
     optional: true
 
   '@rspack/binding-wasm32-wasi@2.3.7':
@@ -2793,13 +3116,29 @@ snapshots:
       '@napi-rs/wasm-runtime': 1.2.7(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)
     optional: true
 
+  '@rspack/binding-wasm32-wasi@2.4.0-rc.0':
+    dependencies:
+      '@emnapi/core': 2.0.0-beta.3
+      '@emnapi/runtime': 2.0.0-beta.3
+      '@napi-rs/wasm-runtime': 1.2.7(@emnapi/core@2.0.0-beta.3)(@emnapi/runtime@2.0.0-beta.3)
+    optional: true
+
   '@rspack/binding-win32-arm64-msvc@2.3.7':
+    optional: true
+
+  '@rspack/binding-win32-arm64-msvc@2.4.0-rc.0':
     optional: true
 
   '@rspack/binding-win32-ia32-msvc@2.3.7':
     optional: true
 
+  '@rspack/binding-win32-ia32-msvc@2.4.0-rc.0':
+    optional: true
+
   '@rspack/binding-win32-x64-msvc@2.3.7':
+    optional: true
+
+  '@rspack/binding-win32-x64-msvc@2.4.0-rc.0':
     optional: true
 
   '@rspack/binding@2.3.7':
@@ -2819,17 +3158,88 @@ snapshots:
       '@rspack/binding-win32-ia32-msvc': 2.3.7
       '@rspack/binding-win32-x64-msvc': 2.3.7
 
+  '@rspack/binding@2.4.0-rc.0':
+    optionalDependencies:
+      '@rspack/binding-darwin-arm64': 2.4.0-rc.0
+      '@rspack/binding-darwin-x64': 2.4.0-rc.0
+      '@rspack/binding-linux-arm64-gnu': 2.4.0-rc.0
+      '@rspack/binding-linux-arm64-musl': 2.4.0-rc.0
+      '@rspack/binding-linux-ppc64-gnu': 2.4.0-rc.0
+      '@rspack/binding-linux-riscv64-gnu': 2.4.0-rc.0
+      '@rspack/binding-linux-riscv64-musl': 2.4.0-rc.0
+      '@rspack/binding-linux-s390x-gnu': 2.4.0-rc.0
+      '@rspack/binding-linux-x64-gnu': 2.4.0-rc.0
+      '@rspack/binding-linux-x64-musl': 2.4.0-rc.0
+      '@rspack/binding-wasm32-wasi': 2.4.0-rc.0
+      '@rspack/binding-win32-arm64-msvc': 2.4.0-rc.0
+      '@rspack/binding-win32-ia32-msvc': 2.4.0-rc.0
+      '@rspack/binding-win32-x64-msvc': 2.4.0-rc.0
+
   '@rspack/core@2.3.7(@swc/helpers@0.5.24)':
     dependencies:
       '@rspack/binding': 2.3.7
     optionalDependencies:
       '@swc/helpers': 0.5.24
 
+  '@rspack/core@2.4.0-rc.0(@swc/helpers@0.5.24)':
+    dependencies:
+      '@rspack/binding': 2.4.0-rc.0
+    optionalDependencies:
+      '@swc/helpers': 0.5.24
+
   '@rspack/lite-tapable@1.3.0': {}
+
+  '@rstackjs/cli-darwin-arm64@0.10.3':
+    optional: true
+
+  '@rstackjs/cli-darwin-x64@0.10.3':
+    optional: true
+
+  '@rstackjs/cli-linux-arm64-gnu@0.10.3':
+    optional: true
+
+  '@rstackjs/cli-linux-arm64-musl@0.10.3':
+    optional: true
+
+  '@rstackjs/cli-linux-ppc64-gnu@0.10.3':
+    optional: true
+
+  '@rstackjs/cli-linux-riscv64-gnu@0.10.3':
+    optional: true
+
+  '@rstackjs/cli-linux-riscv64-musl@0.10.3':
+    optional: true
+
+  '@rstackjs/cli-linux-s390x-gnu@0.10.3':
+    optional: true
+
+  '@rstackjs/cli-linux-x64-gnu@0.10.3':
+    optional: true
+
+  '@rstackjs/cli-linux-x64-musl@0.10.3':
+    optional: true
+
+  '@rstackjs/cli-win32-arm64-msvc@0.10.3':
+    optional: true
+
+  '@rstackjs/cli-win32-ia32-msvc@0.10.3':
+    optional: true
+
+  '@rstackjs/cli-win32-x64-msvc@0.10.3':
+    optional: true
 
   '@rstest/core@0.12.6':
     dependencies:
       '@rsbuild/core': 2.3.10
+      '@types/chai': 5.2.3
+      cjs-module-lexer: 2.3.0
+    transitivePeerDependencies:
+      - '@module-federation/runtime-tools'
+      - core-js
+
+  '@rstest/core@1.0.0-rc.1':
+    dependencies:
+      '@rsbuild/core': 2.4.0-rc.0
       '@types/chai': 5.2.3
       cjs-module-lexer: 2.3.0
     transitivePeerDependencies:
@@ -3408,6 +3818,8 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.3.0
 
+  prettier@3.10.3: {}
+
   quansync@1.0.0: {}
 
   reduce-configs@1.1.2: {}
@@ -3448,6 +3860,39 @@ snapshots:
       typescript: 7.1.2
     transitivePeerDependencies:
       - '@swc-next/parser-wasm'
+
+  rstack@0.10.3(jiti@2.7.0)(typescript@7.1.2):
+    dependencies:
+      '@rsbuild/core': 2.3.10
+      '@rslib/core': 1.1.3(typescript@7.1.2)
+      '@rslint/core': 0.11.2(jiti@2.7.0)
+      '@rstest/core': 1.0.0-rc.1
+      '@swc-next/parser': 0.11.0
+      prettier: 3.10.3
+      tinypool: 2.2.0
+    optionalDependencies:
+      '@rstackjs/cli-darwin-arm64': 0.10.3
+      '@rstackjs/cli-darwin-x64': 0.10.3
+      '@rstackjs/cli-linux-arm64-gnu': 0.10.3
+      '@rstackjs/cli-linux-arm64-musl': 0.10.3
+      '@rstackjs/cli-linux-ppc64-gnu': 0.10.3
+      '@rstackjs/cli-linux-riscv64-gnu': 0.10.3
+      '@rstackjs/cli-linux-riscv64-musl': 0.10.3
+      '@rstackjs/cli-linux-s390x-gnu': 0.10.3
+      '@rstackjs/cli-linux-x64-gnu': 0.10.3
+      '@rstackjs/cli-linux-x64-musl': 0.10.3
+      '@rstackjs/cli-win32-arm64-msvc': 0.10.3
+      '@rstackjs/cli-win32-ia32-msvc': 0.10.3
+      '@rstackjs/cli-win32-x64-msvc': 0.10.3
+    transitivePeerDependencies:
+      - '@microsoft/api-extractor'
+      - '@module-federation/runtime-tools'
+      - '@swc-next/parser-wasm'
+      - core-js
+      - happy-dom
+      - jiti
+      - jsdom
+      - typescript
 
   semver@6.3.2: {}
 
@@ -3511,6 +3956,8 @@ snapshots:
     dependencies:
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
+
+  tinypool@2.2.0: {}
 
   totalist@3.0.1: {}
 

@@ -1,30 +1,21 @@
 import { type RsbuildContext, type Rspack, rspack } from "@rsbuild/core"
-import { mkdirSync } from "node:fs"
 import {
 	type FusionServerFunctionMetadata,
-	type PluginOptions,
 	buildServerAssets,
 	closeTsApi,
 	parseServerFunctionStubs,
-	templatesDir,
-} from "@synergy-js/fusion-common"
+} from "../common"
 
 export class FusionSeverGeneratorPlugin {
 	private readonly _name = "FusionSeverGeneratorPlugin"
 	private readonly _context: RsbuildContext
-	private readonly _options: PluginOptions
 
-	constructor(
-		_templateDirectory: string,
-		context: RsbuildContext,
-		options: PluginOptions,
-	) {
+	constructor(context: RsbuildContext) {
 		this._context = context
-		this._options = options
 	}
 
 	apply(compiler: Rspack.Compiler): void {
-		const { RawSource } = compiler.rspack.sources
+		const { RawSource } = rspack.sources
 
 		compiler.hooks.thisCompilation.tap(
 			this._name,
@@ -32,14 +23,12 @@ export class FusionSeverGeneratorPlugin {
 				compilation.hooks.processAssets.tapPromise(
 					{
 						name: this._name,
-						stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_ADDITIONS,
+						stage: rspack.Compilation.PROCESS_ASSETS_STAGE_ADDITIONS,
 					},
 					async () => {
 						if (this._context.action !== "build") {
 							return
 						}
-
-						mkdirSync(`${this._context.distPath}/server-fn`, { recursive: true })
 
 						const productionFunctions = new Map<string, Map<string, FusionServerFunctionMetadata>>()
 
@@ -60,7 +49,7 @@ export class FusionSeverGeneratorPlugin {
 
 							const stubs = await parseServerFunctionStubs(
 								sourcePath,
-								moduleSource.source().toString(),
+								moduleSource.source().toString()
 							)
 
 							if (stubs.length > 0) {
@@ -79,11 +68,8 @@ export class FusionSeverGeneratorPlugin {
 							throw new Error("[Fusion] Did not find any server functions")
 						}
 
-						const templatePath = `${templatesDir}/${this._options.preset}.js`
-
-						const { entryCode, modules } = await buildServerAssets(
+						const { manifestJson, modules } = await buildServerAssets(
 							productionFunctions,
-							templatePath,
 							(fileName, code) =>
 								rspack.experiments.swc.transformSync(code, {
 									filename: fileName,
@@ -103,14 +89,16 @@ export class FusionSeverGeneratorPlugin {
 							compilation.emitAsset(mod.fileName, new RawSource(mod.code))
 						}
 
-						compilation.emitAsset("index.js", new RawSource(entryCode))
+						compilation.emitAsset("fusion-manifest.json", new RawSource(manifestJson))
 					},
 				)
 			},
 		)
 
 		compiler.hooks.done.tapPromise(this._name, async () => {
-			await closeTsApi()
+			if (this._context.action === "build" && !compiler.watchMode) {
+				await closeTsApi()
+			}
 		})
 	}
 }

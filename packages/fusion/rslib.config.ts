@@ -3,7 +3,7 @@ import { defineConfig } from "@rslib/core"
 export default defineConfig({
 	lib: [
 		{
-			id: "fusion-common",
+			id: "fusion",
 			bundle: false,
 			format: "esm",
 			syntax: "esnext",
@@ -12,8 +12,12 @@ export default defineConfig({
 			},
 			source: {
 				entry: {
-					index: "./src/**"
+					index: "src/**"
 				}
+			},
+			output: {
+				minify: true,
+				cleanDistPath: true
 			}
 		},
 	],

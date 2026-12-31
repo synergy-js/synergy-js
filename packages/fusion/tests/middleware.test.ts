@@ -1,7 +1,7 @@
 import {describe, expect, it} from "bun:test"
 import { Readable } from "node:stream"
 import type { IncomingMessage, ServerResponse } from "node:http"
-import { useServerFnMiddleware } from "../common/src/middleware.ts"
+import { useServerFnMiddleware } from "../src/common"
 
 const fixturePath = new URL("./fixtures/server-functions.ts", import.meta.url).href
 
@@ -20,7 +20,7 @@ const createMiddlewareHandler = (): MiddlewareHandler => {
 		},
 	}
 	
-	useServerFnMiddleware(middleware as never, "/fusion/rpc")
+	useServerFnMiddleware(middleware as never)
 	
 	if(!registeredHandler) {
 		throw new Error("Fusion middleware handler was not registered")
@@ -30,7 +30,7 @@ const createMiddlewareHandler = (): MiddlewareHandler => {
 }
 
 const createRequest = (url: string, body = ""): IncomingMessage =>
-	Object.assign(Readable.from(body ? [body] : []), {
+	Object.assign(Readable.from(body ? [Buffer.from(body)] : []), {
 		url,
 		method: "POST",
 		headers: {
@@ -46,7 +46,9 @@ const createResponse = () => {
 		body: "",
 		writeHead(status: number, headers: Record<string, string>) {
 			response.statusCode = status
-			response.headers = headers
+			response.headers = Object.fromEntries(
+				Object.entries(headers).map(([name, value]) => [name.toLowerCase(), value]),
+			)
 			return response
 		},
 		end(body = "") {
@@ -71,7 +73,7 @@ describe("Fusion RPC middleware", () => {
 		})
 		
 		expect(response.statusCode).toBe(200)
-		expect(response.headers["content-type"]).toBe("application/json;charset=utf-8")
+		expect(response.headers["content-type"]).toBe("application/json")
 		expect(JSON.parse(response.body)).toEqual({result: 5})
 	})
 	
@@ -87,7 +89,13 @@ describe("Fusion RPC middleware", () => {
 		)
 		
 		expect(response.statusCode).toBe(400)
-		expect(response.body).toBe("Missing required query parameters")
+		expect(response.headers["content-type"]).toBe("application/json")
+		expect(JSON.parse(response.body)).toEqual({
+			error: {
+				code: "MISSING_RPC_PARAMS",
+				message: "Missing required 'file' or 'method' query parameters.",
+			},
+		})
 	})
 	
 	it("passes requests for other routes to the next middleware", async () => {
@@ -103,5 +111,53 @@ describe("Fusion RPC middleware", () => {
 		)
 		
 		expect(nextCalled).toBe(true)
+	})
+
+	it("does not intercept URLs that merely share the configured route prefix", async () => {
+		const handler = createMiddlewareHandler()
+		let nextCalled = false
+
+		await handler(
+			createRequest("/fusion/rpc-extra?file=ignored&method=ignored"),
+			createResponse() as unknown as ServerResponse,
+			() => {
+				nextCalled = true
+			},
+		)
+
+		expect(nextCalled).toBe(true)
+	})
+
+	it("rejects non-POST RPC requests with a structured method error", async () => {
+		const handler = createMiddlewareHandler()
+		const request = Object.assign(
+			createRequest(`/fusion/rpc?file=${encodeURIComponent(fixturePath)}&method=add`),
+			{method: "GET"},
+		)
+		const response = createResponse()
+
+		await handler(request, response as unknown as ServerResponse, () => {})
+
+		expect(response.statusCode).toBe(405)
+		expect(JSON.parse(response.body)).toEqual({
+			error: {
+				code: "METHOD_NOT_ALLOWED",
+				message: "RPC requests must use POST.",
+			},
+		})
+	})
+
+	it("routes development requests through the Fusion RPC endpoint", async () => {
+		const handler = createMiddlewareHandler()
+		const request = createRequest(
+			`/fusion/rpc?file=${encodeURIComponent(fixturePath)}&method=add`,
+			JSON.stringify([4, 5]),
+		)
+		const response = createResponse()
+
+		await handler(request, response as unknown as ServerResponse, () => {})
+
+		expect(response.statusCode).toBe(200)
+		expect(JSON.parse(response.body)).toEqual({result: 9})
 	})
 })

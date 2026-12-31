@@ -1,6 +1,9 @@
-# @synergy-js/fusion
+<div align="center">
+<h1>Fusion</h1>
+  <img src="./logo.svg" alt="prism" width="250" height="250" />
+  <h3>The Metaframework Alternative</h3>
+</div>
 
-Build-time server functions for Rsbuild and Vite. Write normal exported functions in `*.server.ts` files, import them into client code, and Fusion replaces them with typed-in-practice `fetch` stubs while keeping the real implementation on the server.
 
 ## Features
 
