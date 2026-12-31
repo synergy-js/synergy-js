@@ -1,20 +1,17 @@
-/**
- * Zod-grade validation rules + transforms (trim, lowercase, email, url, uuid, pattern, int, positive, coerce, enum, refine):
- * All JIT-compiled into flat V8/JSC functions with zero recursive method-chaining bloat.
- *
- * Standard Schema v1 (~standard) out of the box:
- *
- * Plugs directly into Hono, tRPC, TanStack Form/Router
- *
- * Bidirectional JSON + DataView Binary (toBinary / fromBinary):
- *
- * One schema validates incoming requests,
- * returns `@synergy-js/verdict Result<T, AppError>`, and encodes compact binary payloads for WebSockets or `@synergy-js/relay`
- *
- * @module Codec
- * */
+import { collections } from "./collections.ts"
+import { modifiers } from "./modifiers.ts"
+import { primitives } from "./primitives.ts"
 
 export * from "./types.ts"
-export * from "./schema.ts"
-export * from "./compiler.ts"
-export { compileBinary } from "./binary.ts"
+export * from "./binary.ts"
+export * from "./env.ts"
+export type { Codec as CompiledCodec, Codec as Schema } from "./types.ts"
+
+export const s = {
+	...primitives,
+	...collections,
+	...modifiers,
+}
+
+/** Identity helper so both `s.object(...)` and `compile(s.object(...))` work seamlessly. */
+export const compile = <T>(codec: T): T => codec

@@ -7,13 +7,14 @@ export default defineConfig({
 			bundle: false,
 			format: "esm",
 			syntax: "esnext",
-			dts: {
-				isolated: true
-			},
+			dts: true,
 			source: {
 				entry: {
 					index: "src/**"
 				}
+			},
+			output: {
+				minify: true
 			}
 		},
 	],

@@ -1,7 +1,7 @@
 <div align="center">
 <h1>Codec</h1>
   <img src="./logo.svg" alt="codec" width="250" height="250" />
-  <p>JIT-compiled, Rust Serde inspired schema validator and multi-format serializer for TypeScript. .</p>
+  <h3>JIT-compiled, Rust Serde inspired schema validator and multi-format serializer</h3>
 </div>
 
 

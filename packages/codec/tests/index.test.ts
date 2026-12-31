@@ -180,7 +180,7 @@ describe("@synergy-js/codec", () => {
 		const res = UserPacketCodec.fromBinary(truncated)
 		expect(res.isErr()).toBe(true)
 		if (res.isErr()) {
-			expect(res.error.code).toBe("SERDE_BINARY_DECODE_ERROR")
+			expect(res.error.code).toBe("BINARY_DECODE_ERROR")
 		}
 	})
 })
