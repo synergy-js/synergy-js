@@ -17,12 +17,9 @@ import type {
 	SyncDeferFn,
 	UnwrapScopeResult,
 	UnwrapSyncScopeResult,
+	CleanupEntry
 } from "./types.ts"
 
-interface CleanupEntry<TFn> {
-	fn: TFn
-	label?: string
-}
 
 const isResult = <T, E>(val: unknown): val is Result<T, E> =>
 	val instanceof Ok || val instanceof Err
@@ -99,15 +96,19 @@ export class Scope implements AsyncDisposable {
 
 		while (this._stack.length > 0) {
 			const entry = this._stack.pop()!
-			const step = await tryAsync(async () => {
-				const res = entry.fn()
-				if (isPromiseLike(res)) {
-					await res
-				}
-			})
+			const syncStep = trySync(entry.fn)
+			if (syncStep.isErr()) {
+				failures.push({ label: entry.label, cause: syncStep.error.cause ?? syncStep.error })
+				continue
+			}
 
-			if (step.isErr()) {
-				failures.push({ label: entry.label, cause: step.error.cause ?? step.error })
+			if (isPromiseLike(syncStep.value)) {
+				const asyncStep = await tryAsync(async () => {
+					await syncStep.value
+				})
+				if (asyncStep.isErr()) {
+					failures.push({ label: entry.label, cause: asyncStep.error.cause ?? asyncStep.error })
+				}
 			}
 		}
 
@@ -218,6 +219,15 @@ export function scope<TOut>(
 		const dropResult = await ctx.drop()
 
 		if (primaryResult.isErr()) {
+			if (dropResult.isErr()) {
+				return err({
+					...primaryResult.error,
+					context: {
+						...primaryResult.error.context,
+						suppressedDropError: dropResult.error,
+					},
+				})
+			}
 			return primaryResult
 		}
 		if (dropResult.isErr()) {
@@ -253,6 +263,15 @@ export function syncScope<TOut>(
 	const dropResult = ctx.drop()
 
 	if (primaryResult.isErr()) {
+		if (dropResult.isErr()) {
+			return err({
+				...primaryResult.error,
+				context: {
+					...primaryResult.error.context,
+					suppressedDropError: dropResult.error,
+				},
+			}) as UnwrapSyncScopeResult<TOut>
+		}
 		return primaryResult as UnwrapSyncScopeResult<TOut>
 	}
 	if (dropResult.isErr()) {

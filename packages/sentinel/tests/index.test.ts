@@ -1,9 +1,7 @@
 import { describe, expect, test } from "bun:test"
 import { err, ok, tryAsync, type AppError } from "@synergy-js/verdict"
 import {
-	DropGuard,
 	Scope,
-	SyncDropGuard,
 	SyncScope,
 	guard,
 	scope,
@@ -211,7 +209,7 @@ describe("@synergy-js/sentinel", () => {
 
 			expect(res.isErr()).toBe(true)
 			if (res.isErr()) {
-				expect(res.error).toEqual(custom)
+				expect(res.error).toMatchObject(custom)
 			}
 		})
 
