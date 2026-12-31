@@ -1,5 +1,5 @@
-import { getOrInsertAtom } from "./sheet.js"
-import type { CSSProperties, NestedBlock, StyleRule } from "./types.js"
+import { getOrInsertAtom } from "./sheet.ts"
+import type { CSSProperties, NestedBlock, StyleRule } from "./types.ts"
 
 const _collectPseudo = (
 	suffix: string,

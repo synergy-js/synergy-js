@@ -3,7 +3,8 @@
 	"tasks": {
 		"prism-build": {
 			"cache": true,
-			"outputs": ["dist/**"]
+			"outputs": ["dist/**"],
+			"dependsOn": ["^verdict-build"]
 		},
 		"prism-test": {
 			"cache": false,

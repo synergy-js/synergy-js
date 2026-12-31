@@ -1,5 +1,5 @@
-import { insertRule, nextThemeClass } from "./sheet.js"
-import type { ThemeOverrides, TokenContract, TokenRefs } from "./types.js"
+import { insertRule, nextThemeClass } from "./sheet.ts"
+import type { ThemeOverrides, TokenContract, TokenRefs } from "./types.ts"
 
 /**
  * Zero Cost Design Tokens

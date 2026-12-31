@@ -40,7 +40,8 @@
 		"clean:dist": "rm -rf dist"
 	},
 	"dependencies": {
-		"csstype": "^3.2.3"
+		"csstype": "^3.2.3",
+		"@synergy-js/verdict": "workspace:*"
 	},
 	"devDependencies": {
 		"@rsdoctor/core": "catalog:",

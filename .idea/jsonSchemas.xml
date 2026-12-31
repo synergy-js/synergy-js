@@ -118,6 +118,18 @@
                   <Item>
                     <option name="path" value="packages/fusion/rsbuild/turbo.json" />
                   </Item>
+                  <Item>
+                    <option name="path" value="packages/srvr/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="sandboxes/nexus/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/cli/turbo.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="packages/commander/turbo.json" />
+                  </Item>
                 </list>
               </option>
             </SchemaInfo>

@@ -1,7 +1,8 @@
-# @synergy-js/prism
-
-Zero-overhead atomic CSS-in-JS engine built on constructable stylesheets (`CSSStyleSheet`), 
-deterministic last-wins slot merging (`cx`), native CSS custom property tokens, and type-safe variant recipes.
+<div align="center">
+<h1>Prism</h1>
+  <img src="./logo.svg" alt="prism" width="250" height="250" />
+  <h3>Zero-overhead atomic CSS-in-JS engine built on constructable stylesheets</h3>
+</div>
 
 ## Core Architecture
 

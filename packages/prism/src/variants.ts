@@ -1,5 +1,5 @@
-import { cx } from "./cx.js"
-import { createStyleSheet } from "./stylesheet.js"
+import { cx } from "./cx.ts"
+import { createStyleSheet } from "./stylesheet.ts"
 import type { RecipeConfig, RecipeProps, VariantSchema } from "./types.ts"
 
 

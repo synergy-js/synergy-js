@@ -21,7 +21,9 @@ export type ThemeOverrides<TTokens extends TokenContract> = {
 }
 
 export type VariantSelection<TVariants extends VariantSchema> = {
-	[K in keyof TVariants]?: keyof TVariants[K]
+	[K in keyof TVariants]?: keyof TVariants[K] extends "true" | "false"
+		? boolean
+		: keyof TVariants[K]
 }
 
 export interface RecipeConfig<TVariants extends VariantSchema> {

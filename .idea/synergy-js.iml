@@ -15,7 +15,9 @@
       <sourceFolder url="file://$MODULE_DIR$/packages/relay/tests" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/packages/ast/tests" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/packages/codec/tests" isTestSource="true" />
-      <sourceFolder url="file://$MODULE_DIR$/packages/reaper/tests" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/packages/sentinel/tests" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/packages/commander/tests" isTestSource="true" />
+      <sourceFolder url="file://$MODULE_DIR$/packages/srvr/tests" isTestSource="true" />
       <excludeFolder url="file://$MODULE_DIR$/packages/lattice/.wireit" />
       <excludeFolder url="file://$MODULE_DIR$/packages/lattice/dist" />
       <excludeFolder url="file://$MODULE_DIR$/packages/rsbuild-plugin-lattice/.wireit" />
@@ -53,8 +55,13 @@
       <excludeFolder url="file://$MODULE_DIR$/sandboxes/relay/.turbo" />
       <excludeFolder url="file://$MODULE_DIR$/packages/codec/.turbo" />
       <excludeFolder url="file://$MODULE_DIR$/packages/codec/dist" />
-      <excludeFolder url="file://$MODULE_DIR$/packages/reaper/.turbo" />
-      <excludeFolder url="file://$MODULE_DIR$/packages/reaper/dist" />
+      <excludeFolder url="file://$MODULE_DIR$/packages/sentinel/.turbo" />
+      <excludeFolder url="file://$MODULE_DIR$/packages/sentinel/dist" />
+      <excludeFolder url="file://$MODULE_DIR$/packages/commander/.turbo" />
+      <excludeFolder url="file://$MODULE_DIR$/packages/commander/dist" />
+      <excludeFolder url="file://$MODULE_DIR$/packages/srvr/.turbo" />
+      <excludeFolder url="file://$MODULE_DIR$/packages/srvr/dist" />
+      <excludeFolder url="file://$MODULE_DIR$/sandboxes/nexus/dist" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
