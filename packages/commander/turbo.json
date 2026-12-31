@@ -1,0 +1,14 @@
+{
+	"extends": ["//"],
+	"tasks": {
+		"commander-build": {
+			"cache": true,
+			"outputs": ["dist"],
+			"dependsOn": ["^verdict-build"]
+		},
+		"commander-test": {
+			"cache": false,
+			"persistent": true
+		}
+	}
+}
