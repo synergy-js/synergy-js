@@ -25,6 +25,12 @@ export function match<T, E, R1, R2>(
 	handlers: { Ok: (v: T) => R1; Err: (e: E) => R2 },
 ): R1 | R2
 
+/** Match on a union with a standard discriminant key and exhaustive handlers. */
+export function match<
+	T extends Record<string, unknown>,
+	H extends MatchHandlers<T, DiscriminantOf<T>>,
+>(value: T, handlers: H): MatchReturn<H>
+
 /** Match exhaustively on a discriminated union (`tag`, `_tag`, `type`, `kind`, or `code`). */
 export function match(value: any, handlers: any): any {
 	if (value instanceof Ok || value instanceof Err) {
@@ -47,7 +53,10 @@ export function match(value: any, handlers: any): any {
 }
 
 /**
- * Exhaustive `match` expression using an explicit discriminant property name.
+ * Match a discriminated union using an explicit discriminant property.
+ *
+ * Provide a handler for every discriminant value, or use `_` as a fallback.
+ * Throws when the selected value has no matching handler.
  */
 export function matchBy<
 	T extends Record<string, any>,
@@ -66,9 +75,7 @@ export function matchBy<
 	return handler(value) as MatchReturn<H>
 }
 
-/**
- * Helper for constructing Rust-style tagged enum variants.
- */
+/** Construct an object variant with a `tag` discriminant and optional payload. */
 export const variant = <TTag extends string, TPayload extends Record<string, unknown> = Record<string, never>>(
 	tag: TTag,
 	payload?: TPayload,

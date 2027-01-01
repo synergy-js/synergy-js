@@ -1,200 +1,238 @@
 <div align="center">
-<h1>Verdict</h1>
-  <img src="./logo.svg" alt="Verdict" width="250" height="250" />
-  <p>Rust-inspired `Ok` / `Err` / `Result` primitives, fluent pipelines, and resilient async execution..</p>
+  <h1>Verdict</h1>
+  <img src="./logo.svg" alt="Verdict" width="180" height="180" />
+  <h3>Rust-inspired "Result" based error handling and "Miette" inspired error formatting</h3>
 </div>
 
+## Features
+- Customizable/descriptive error messages
+- Typed success and failure values
+- Composable pipelines
+- Sync/async operations
 
----
+## Install
 
-## Why Verdict?
-
-| Feature | Verdict | Others |
-| :--- | :--- | :--- |
-| **Structured `AppError` out of the box** | ✅ Built-in `{ code, message, status, context }` | ❌ Manual `fromThrowable` wrappers everywhere |
-| **Built-in async retries & backoff** | ✅ `attempts`, `delayMs`, `backoffFactor`, `withJitter` | ❌ Requires external retry libraries |
-| **`AbortSignal` cancellation** | ✅ Native in `tryAsync` & retry sleep loops | ❌ Not supported |
-| **Sync & Async Pipelines** | ✅ `pipeSync` & `pipeAsync` / `ResultAsync` | ⚠️ `ResultAsync` only |
-| **Escape hatches (`toTuple`, `toNullable`)** | ✅ First-class interop with Go-style/nullable code | ❌ Refused by design |
-| **Tuple-preserving `result.all`** | ✅ Strict heterogeneous tuple inference | ✅ `Result.combine` |
-
----
-
-## Installation
-
-```bash
-bun add @synergy-js/verdict
-# or
+```sh
 pnpm add @synergy-js/verdict
-# or
-npm install @synergy-js/verdict
+# or: bun add @synergy-js/verdict
+# or: npm install @synergy-js/verdict
+```
+## Structured errors and diagnostics
+
+`AppError` is the standard error shape used by Verdict:
+
+```ts
+interface AppError {
+	code: string
+	message: string
+	status?: number
+	context?: Record<string, unknown>
+	cause?: unknown
+	origin?: string
+	note?: string
+	help?: string
+}
 ```
 
----
+`isAppError(value)` is a type guard for the required `code` and `message`
+fields. Optional properties provide HTTP status, debugging context, a wrapped
+cause, source location, and diagnostic notes or help.
 
-## Examples
+Use `formatError` to turn those fields into a compact, actionable diagnostic:
 
-### Wrapping Synchronous Operations (`trySync`)
+```ts
+import { err, formatError, type AppError } from "@synergy-js/verdict"
+
+const failure = err<AppError>({
+	code: "USER_LOOKUP_FAILED",
+	message: "Could not load user",
+	status: 503,
+	origin: "src/users.ts:18:9",
+	cause: new Error("Database connection refused"),
+	context: { userId: "42" },
+	help: "Check that the database is reachable, then retry.",
+})
+
+console.error(formatError(failure, { color: false }))
+```
+
+Output:
+```text
+error[USER_LOOKUP_FAILED]: Could not load user
+  --> src/users.ts:18:9
+   |
+   = caused by:
+       0: Database connection refused
+   = note: userId=42
+   = help: Check that the database is reachable, then retry.
+```
+
+`formatError(error, options?)` renders an `AppError` or `Err<AppError>` as a
+diagnostic string, including origin/cause/context/note/help when available.
+`options.color` overrides ANSI color detection and `options.showOrigin` toggles
+the origin line. `captureOrigin(skipFrames?)` captures a user call site on
+runtimes with V8-compatible stack capture; otherwise it returns `undefined`.
+
+## Results
+
+`Result<T, E>` is either `Ok<T>` or `Err<E>`. Use the constructors or their
+short aliases:
+
+```ts
+import { err, ok, type Result } from "@synergy-js/verdict"
+
+const findUser = (id: string): Result<{ id: string }, { code: string; message: string }> =>
+	id === "42"
+		? ok({ id })
+		: err({ code: "USER_NOT_FOUND", message: `No user with id ${id}` })
+
+const result = findUser("42")
+const label = result.match({
+	Ok: (user) => `Found ${user.id}`,
+	Err: (error) => `${error.code}: ${error.message}`,
+})
+```
+
+`Ok` and `Err` expose the same core operations:
+
+- `isOk()` / `isErr()` narrow the union; `match()` handles either branch.
+- `map()` transforms success, while `mapErr()` transforms failure.
+- `andThen()` chains a function that returns another `Result`; `orElse()` recovers from an error.
+- `filter(predicate, onFalse)` converts a rejected success into an error.
+- `inspect()` / `inspectErr()` run branch-specific side effects without changing the result.
+- `unwrap()` returns the success value or throws. `expect(message)` throws with a custom message.
+- `unwrapOr(fallback)` / `unwrapOrElse(makeFallback)` return a success or a fallback.
+- `toNullable()` returns the value or `null`; `toTuple()` returns `[null, value]` or `[error, null]`.
+- `Err.format()` formats an `AppError`; `Err.print()` writes it to stderr.
+
+Prefer `match()` or the fallback helpers at application boundaries. `unwrap()`
+and `expect()` are escape hatches for cases where throwing is intentional.
+
+## Exception-safe operations
+
+`trySync` converts a thrown value into `Err`. Existing `AppError` objects are
+preserved; other failures are wrapped with a stable code and original `cause`.
 
 ```ts
 import { trySync } from "@synergy-js/verdict"
 
-interface Config {
-	port: number
-}
-
-const parsed = trySync<Config>(
-	() => JSON.parse(rawJson),
+const config = trySync(
+	() => JSON.parse(source) as { port: number },
 	"INVALID_CONFIG_JSON",
 )
 
-if(parsed.isErr()) {
-	// Typed as AppError: { code, message, status?, context?, cause? }
-	console.error(`[${parsed.error.code}] ${parsed.error.message}`)
+if (config.isErr()) {
+	console.error(config.error.code, config.error.message)
+} else {
+	console.log(config.value.port)
 }
-else {
-	console.log("Running on port:", parsed.value.port)
-}
-
-// Or handle both cases exhaustively:
-const message = parsed.match({
-	Ok: (config) => `Running on port ${config.port}`,
-	Err: (error) => `Configuration failed: ${error.message}`,
-})
 ```
 
-### Async Operations with Retries (`tryAsync`)
+`tryAsync` returns a `ResultAsync<T, AppError>`. Awaiting it gives an `Ok` or
+`Err`—not the raw value—and an operation failure does not reject the returned
+promise:
 
 ```ts
 import { tryAsync } from "@synergy-js/verdict"
 
-const controller = new AbortController()
-
-const user = await tryAsync(
+const result = await tryAsync(
 	async () => {
-		const res = await fetch("https://example.com", {
-			signal: controller.signal,
-		})
-		if(!res.ok) throw new Error(`HTTP ${res.status}`)
-		return res.json() as Promise<{id: string; name: string}>
+		const response = await fetch("https://example.test/users/42")
+		if (!response.ok) throw new Error(`HTTP ${response.status}`)
+		return response.json() as Promise<{ id: string }>
 	},
 	{
-		// `attempts` counts total calls, not retries. The optional `signal` stops future calls and 
-		// interrupts retry delays. Pass the same signal to the underlying operation
-		// (as with `fetch` above) to cancel in-flight work.
-		attempts: 4,
-		delayMs: 250,
+		attempts: 3, // total calls, including the first
+		delayMs: 100,
 		backoffFactor: 2,
 		withJitter: true,
-		signal: controller.signal,
-		shouldRetry: (err) => !(err instanceof Error && err.message.includes("404")),
+		shouldRetry: (cause) => !(cause instanceof Error && cause.message.includes("404")),
 	},
-	"FETCH_USER_FAILED",
+	"USER_FETCH_FAILED",
 )
-	.map((u) => u.name)
-	.unwrapOr("Guest")
 
-// `user` is a string here: ResultAsync.unwrapOr() resolves to the value or fallback.
+const user = result.unwrapOr({ id: "guest" })
 ```
 
-## Basic Matching
+Retry options are optional. `signal` prevents future attempts and interrupts
+retry delays; pass it to the operation too if in-flight work supports
+cancellation. `mapError` can map failures to a custom error type. Without it,
+existing `AppError` values pass through and other thrown values become
+`AppError`s using the supplied fallback code (default:
+`UNKNOWN_ASYNC_ERROR`).
 
-Awaiting a `ResultAsync` directly returns a `Result`, which can be narrowed or matched
+## Pipelines
+
+Use `pipeSync` with a `Result`; use `pipeAsync` with a Result, a promise of a
+Result, or a `ResultAsync`. `pipeAsync(promise, onError)` also wraps an ordinary
+promise and maps its rejection:
 
 ```ts
-const result = await tryAsync(() => loadProfile(), "PROFILE_LOAD_FAILED")
-const profile = result.match({
-	Ok: (value) => value,
-	Err: (error) => {
-		console.error(error.code, error.message)
-		return null
-	},
+import { pipeAsync, tryAsync } from "@synergy-js/verdict"
+
+const message = await pipeAsync(
+	tryAsync(() => loadOrder("order-7"), "ORDER_LOAD_FAILED"),
+)
+	.filter(
+		(order) => order.items.length > 0,
+		() => ({ code: "EMPTY_ORDER", message: "The order has no items" }),
+	)
+	.andThen((order) => tryAsync(() => charge(order), "PAYMENT_FAILED"))
+	.match({
+		Ok: (receipt) => `Charged ${receipt.id}`,
+		Err: (error) => `Could not complete order: ${error.message}`,
+	})
+```
+
+`ResultAsync` is PromiseLike, so it can be awaited directly. Its `map`,
+`mapErr`, `andThen`, `orElse`, `filter`, and `inspect` methods also accept
+asynchronous callbacks. `unwrap()` on `ResultAsync` resolves to the wrapped
+`Result`; it does not unwrap the success value.
+
+## Combining and converting results
+
+`result.all()` (also exported as `all`) combines a tuple of results. It returns
+the first `Err`, or an `Ok` containing the success values in tuple order:
+
+```ts
+import { all, ok } from "@synergy-js/verdict"
+
+const combined = all([ok("admin" as const), ok(200), ok(true)] as const)
+// Result<["admin", number, boolean], never>
+```
+
+`fromNullable(value, onNull)` returns `Ok(value)` for non-null values, otherwise
+calls `onNull` and returns `Err`.
+
+## Matching tagged unions
+
+`match()` also handles ordinary discriminated unions using `tag`, `_tag`,
+`type`, `kind`, or `code`. Handlers are checked against the union:
+
+```ts
+import { match, variant } from "@synergy-js/verdict"
+
+type Job =
+	| { tag: "queued"; position: number }
+	| { tag: "done"; output: string }
+
+const job: Job = variant("queued", { position: 2 })
+const label = match(job, {
+	queued: ({ position }) => `Queue position ${position}`,
+	done: ({ output }) => `Finished: ${output}`,
 })
 ```
 
-### Chaining Pipelines (`pipeSync` & `pipeAsync`)
+For a custom discriminant property, use `matchBy(value, key, handlers)`.
+Handlers may include `_` as a fallback; a missing handler without a fallback
+throws at runtime. `variant(tag, payload?)` constructs a tagged object.
 
-```ts
-import { Err, Ok, pipeAsync, tryAsync } from "@synergy-js/verdict"
 
-const result = await pipeAsync(tryAsync(() => fetchOrder(orderId), "ORDER_FETCH_ERR"))
-	.filter(
-		(order) => order.items.length > 0,
-		() => ({code: "EMPTY_ORDER", message: "Order has no items"}),
-	)
-	.andThen((order) => tryAsync(() => chargeCard(order), "PAYMENT_FAILED"))
-	.orElse((err) => {
-		console.warn("Primary payment failed, queuing fallback:", err.code)
-		return new Ok({status: "QUEUED"})
-	})
-	.match({
-		Ok: (receipt) => `Success: ${receipt.status}`,
-		Err: (err) => `Failed: ${err.message}`,
-	})
-```
+## Type helpers
 
-### Combining Multiple Results (`result.all`)
+- `InferOk<R>` and `InferErr<R>` extract the success and error types from a `Result`.
+- `ResultTuple<T, E>` describes the `[error, data]` tuple returned by `toTuple()`.
+- `RetryOptions<E>` and `TryAsyncOptions<E>` describe retry, cancellation, and error mapping options.
 
-```ts
-import { Ok, Err, result } from "@synergy-js/verdict"
-
-const combined = result.all([
-	new Ok("admin" as const),
-	new Ok(200),
-	new Ok(true),
-] as const)
-
-if(combined.isOk()) {
-	// Strictly inferred as ["admin", number, boolean]
-	const [role, status, active] = combined.value
-}
-```
-
-### Escape Hatches (`toTuple`, `toNullable`, `fromNullable`)
-
-```ts
-import { Err, fromNullable, Ok } from "@synergy-js/verdict"
-
-// Convert nullable values into Results
-const tokenResult = fromNullable(process.env.API_TOKEN, () => ({
-	code: "MISSING_TOKEN",
-	message: "API_TOKEN is required",
-}))
-
-// Convert a Result to a Go-style [error, data] tuple at an integration boundary.
-const [parseError, parsed] = new Ok(JSON.parse(input)).toTuple()
-if(parseError) {
-	console.error(parseError.message)
-}
-
-const [failure, value] = new Err(new Error("Unavailable")).toTuple()
-// failure is Error; value is null.
-```
-
-### Structured errors
-
-Define stable error codes at application boundaries and preserve the original cause:
-
-```ts
-import { trySync, type AppError } from "@synergy-js/verdict"
-
-const parseUser = (input: string) =>
-	trySync<User, AppError>(
-		() => JSON.parse(input) as User,
-		"INVALID_USER_JSON",
-	).mapErr((error) => ({
-		...error,
-		status: 400,
-		context: {source: "request body"},
-	}))
-```
-
----
-
-## API Reference
-
-* **`Ok<T>` / `Err<E>`** — Discriminated result classes with `isOk()` / `isErr()`, `match()`, `map()` / `mapErr()`, `andThen()` / `orElse()`, `filter()`, side-effect inspection, unwrapping, and tuple/nullable conversion.
-* **`ResultAsync<T, E>`** — Thenable (`PromiseLike<Result<T, E>>`); `await` resolves to an `Ok` or `Err`, not the raw value. Supports async `map`, `mapErr`, `andThen`, `orElse`, `filter`, `match`, and conversions.
-* **`AppError`** — `{ code: string; message: string; status?: number; context?: Record<string, unknown>; cause?: unknown }`
-* **Type Helpers** — `InferOk<R>`, `InferErr<R>`, `ResultTuple<T, E>`
-* **Factories and helpers** — `ok`, `err`, `trySync`, `tryAsync`, `pipeSync`, `pipeAsync`, `fromNullable`, `result.all` / `all`, `isAppError`
+## License
+MIT

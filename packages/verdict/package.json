@@ -1,7 +1,7 @@
 {
 	"name": "@synergy-js/verdict",
 	"version": "0.1.0",
-	"description": "Rust-inspired `Ok` / `Err` error handling and ergonomic escape hatches",
+	"description": "Rust-inspired \"Result\" based error handling and \"Miette\" inspired error formatting",
 	"keywords": [
 		"result",
 		"typescript",
@@ -32,7 +32,7 @@
 			"import": "./dist/index.js"
 		}
 	},
-	"files": ["dist", "README.md"],
+	"files": ["dist", "README.md", "logo.svg"],
 	"scripts": {
 		"verdict-build": "bun --bun rslib",
 		"verdict-test": "bun test",

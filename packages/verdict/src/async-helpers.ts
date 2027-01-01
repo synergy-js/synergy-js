@@ -185,7 +185,11 @@ export class ResultAsync<T, E> implements PromiseLike<Result<T, E>> {
 	}
 }
 
-/** Start an async pipeline from a Result, Promise<Result>, or ResultAsync. */
+/**
+ * Start an async pipeline from a Result, Promise<Result>, or ResultAsync.
+ * The overload accepting a Promise or async callback maps rejections with
+ * `onError`; without that callback the input is treated as a Result promise.
+ */
 export function pipeAsync<T, E>(
 	initial: Result<T, E> | Promise<Result<T, E>> | ResultAsync<T, E>,
 ): ResultAsync<T, E>
@@ -245,9 +249,16 @@ const sleep = (ms: number, signal?: AbortSignal): Promise<void> => {
 }
 
 /**
- * Execute an async operation and return a ResultAsync.
- * `attempts` is the maximum total invocation count; optional delays grow by
- * `backoffFactor`, and cancellation stops pending retries and abort-aware work.
+ * Execute an async operation and return a `ResultAsync` that resolves to `Ok`
+ * or `Err` instead of rejecting for operation failures.
+ *
+ * `attempts` is the maximum total invocation count, including the first call.
+ * Retry delays grow by `backoffFactor`; `signal` stops future attempts and
+ * interrupts retry delays. Pass the same signal to the operation to cancel
+ * work already in progress.
+ *
+ * Without `mapError`, existing `AppError` values are preserved and other
+ * failures become `AppError` values using `fallbackCode`.
  */
 export function tryAsync<T>(
 	fn: () => Promise<T>,

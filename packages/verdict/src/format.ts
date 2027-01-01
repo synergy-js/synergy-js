@@ -1,13 +1,12 @@
-import { Err } from "./err.ts"
+import {Err} from "./err.ts"
 import type {AppError, FormatErrorOptions} from "./types.ts"
-
-
 
 const useColor = (override?: boolean): boolean =>
 	override !== undefined ? override : !Boolean(process.env?.NO_COLOR)
 
 const ansi = (code: string, text: string, enabled: boolean): string =>
 	enabled ? `\x1b[${code}m${text}\x1b[0m` : text
+
 
 const parseFrameOrigin = (line: string): string | undefined => {
 	const trimmed = line.trim()
@@ -30,7 +29,9 @@ const parseFrameOrigin = (line: string): string | undefined => {
 }
 
 const extractSingleOrigin = (cause: unknown): string | undefined => {
-	if (!(cause instanceof Error) || !cause.stack) return undefined
+	if (!(cause instanceof Error) || !cause.stack) {
+		return undefined
+	}
 	const lines = cause.stack.split("\n")
 	for (let i = 1; i < lines.length; i++) {
 		const origin = parseFrameOrigin(lines[i]!)
@@ -57,10 +58,12 @@ const collectCauses = (rootCause: unknown): string[] => {
 		if (current instanceof Error) {
 			chain.push(current.message)
 			current = current.cause
-		} else if (typeof current === "object" && "message" in current) {
+		}
+		else if (typeof current === "object" && "message" in current) {
 			chain.push(String((current as { message: unknown }).message))
 			current = (current as { cause?: unknown }).cause
-		} else {
+		}
+		else {
 			chain.push(String(current))
 			break
 		}
@@ -70,8 +73,10 @@ const collectCauses = (rootCause: unknown): string[] => {
 }
 
 /**
- * Render an `AppError` or Verdict `Err<AppError>` as a colored Rust-style diagnostic
- * with zero stack trace dumps.
+ * Render an `AppError` or `Err<AppError>` as a concise diagnostic.
+ *
+ * Includes an origin, cause chain, context, note, and help text when present.
+ * ANSI colors respect `NO_COLOR` unless overridden with `options.color`.
  */
 export const formatError = (input: AppError | Err<AppError>, options?: FormatErrorOptions): string => {
 	const error = input instanceof Err ? input.error : input
@@ -101,6 +106,7 @@ export const formatError = (input: AppError | Err<AppError>, options?: FormatErr
 			.filter(([, v]) => v !== undefined)
 			.map(([k, v]) => `${k}=${typeof v === "object" ? JSON.stringify(v) : String(v)}`)
 			.join(", ")
+
 		if (pairs) {
 			out.push(`   ${ansi("1;34", "= note:", c)} ${pairs}`)
 		}
@@ -109,6 +115,7 @@ export const formatError = (input: AppError | Err<AppError>, options?: FormatErr
 	if (error.note) {
 		out.push(`   ${ansi("1;34", "= note:", c)} ${error.note}`)
 	}
+
 	if (error.help) {
 		out.push(`   ${ansi("1;96", "= help:", c)} ${error.help}`)
 	}

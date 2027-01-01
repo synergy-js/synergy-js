@@ -58,6 +58,10 @@ export class Ok<T> {
 	}
 	
 	/** Convert a success that fails a predicate into an error. */
+	/**
+	 * Keep this success when the predicate passes; otherwise create an error
+	 * from the rejected value.
+	 */
 	filter<E2>(
 		predicate: (val: T) => boolean,
 		onFalse: (val: T) => E2,
@@ -71,6 +75,7 @@ export class Ok<T> {
 		return this
 	}
 	
+	/** Return this success unchanged; no error value is available to inspect. */
 	inspectErr(_fn: (err: never) => void): this {
 		return this
 	}

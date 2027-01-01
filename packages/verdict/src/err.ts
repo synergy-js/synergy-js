@@ -1,6 +1,6 @@
 import {formatError} from "./format.ts"
 import { type Ok } from "./ok.ts"
-import type {AppError, FormatErrorOptions, Result} from "./types.ts"
+import type {FormatErrorOptions, Result} from "./types.ts"
 import {formatPanicMessage, isAppError} from "./utils.ts"
 
 export class Err<E> {
@@ -79,6 +79,7 @@ export class Err<E> {
 		return this
 	}
 
+	/** Format an `AppError` diagnostically; stringify other error values. */
 	format(options?: FormatErrorOptions): string {
 		if (isAppError(this.error)) {
 			return formatError(this.error, options)
@@ -86,6 +87,7 @@ export class Err<E> {
 		return String(this.error)
 	}
 
+	/** Print this error's formatted representation to stderr and return this result. */
 	print(options?: FormatErrorOptions): this {
 		console.error(this.format(options))
 		return this

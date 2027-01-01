@@ -54,7 +54,10 @@ export const all: <const T extends readonly unknown[], E extends readonly unknow
 }, E[number]> = result.all
 
 /**
- * Captures ONLY the single first user-land `file:line:col` via V8/Bun CallSites for zero stack string allocation.
+ * Capture the first user-land call site as `file:line:column`.
+ *
+ * Uses V8/Bun structured stack frames when available and returns `undefined`
+ * on runtimes without `Error.captureStackTrace`.
  */
 export const captureOrigin = (skipFrames = 1): string | undefined => {
 	const ErrCtor = Error as unknown as V8ErrorConstructor
@@ -96,6 +99,7 @@ export const captureOrigin = (skipFrames = 1): string | undefined => {
 	}
 }
 
+/** Produce a concise panic message for an arbitrary thrown or error value. */
 export const formatPanicMessage = (error: unknown): string => {
 	if (error instanceof Error) {
 		return error.message

@@ -4,6 +4,7 @@ import { Ok } from "./ok.ts"
 /** A value that is either a successful `Ok<T>` or a failed `Err<E>`. */
 export type Result<T, E> = Ok<T> | Err<E>
 
+/** Structured error shape used by Verdict helpers and supported by Nexus/HTTP integrations. */
 export interface AppError {
 	/** A stable, uppercase string code for machine filtering (e.g., 'AUTH_FAILED') */
 	code: string
@@ -81,18 +82,21 @@ export interface RetryOptions<E = AppError> {
 /** Options accepted by `tryAsync`. */
 export type TryAsyncOptions<E = AppError> = RetryOptions<E>
 
+/** Subset of V8 CallSite used when capturing a source origin. */
 export interface CallSite {
 	getFileName(): string | null
 	getLineNumber(): number | null
 	getColumnNumber(): number | null
 }
 
+/** Runtime Error capabilities used by `captureOrigin`. */
 export interface V8ErrorConstructor {
 	stackTraceLimit: number
 	prepareStackTrace?: (err: Error, stackTraces: CallSite[]) => unknown
 	captureStackTrace?: (targetObject: object, constructorOpt?: Function) => void
 }
 
+/** Formatting controls accepted by `formatError` and `Err.format`/`print`. */
 export interface FormatErrorOptions {
 	/** Include the `--> file:line:col` origin line (defaults to true) */
 	showOrigin?: boolean

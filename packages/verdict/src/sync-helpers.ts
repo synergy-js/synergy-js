@@ -6,7 +6,8 @@ import type { AppError, Result } from "./types.ts"
 /** Fluent synchronous operations that short-circuit after the first error. */
 export class SyncPipeline<T, E> {
 	private readonly _result: Result<T, E>
-	
+
+	/** Wrap a Result for fluent synchronous transformations. */
 	constructor(result: Result<T, E>) {
 		this._result = result
 	}
@@ -101,8 +102,9 @@ export function pipeSync<T, E>(initial: Result<T, E>): SyncPipeline<T, E> {
 }
 
 /**
- * Execute a function and convert thrown values into `Err`.
- * Existing AppError-shaped values are preserved; other errors use `fallbackCode`.
+ * Execute a synchronous operation and convert thrown values to `Err`.
+ * Existing `AppError` values are preserved; other thrown values are wrapped
+ * with `fallbackCode` (default: `UNKNOWN_SYNC_ERROR`).
  */
 export const trySync = <T, E = AppError>(
 	fn: () => T,
