@@ -13,7 +13,6 @@
 | [`Verdict`](https://github.com/synergy-js/synergy-js/tree/main/packages/verdict) | Rust inspired `Result<T, E>` error handling and exhaustive pattern matching | 
 | [`Codec`](https://github.com/synergy-js/synergy-js/tree/main/packages/codec) | Serde-inspired bidirectional serialization and schema transformation | 
 | [`Httpx`](https://github.com/synergy-js/synergy-js/tree/main/packages/httpx) | HTTP client with functional interceptor pipelines | 
-|
 | [`Prism`](https://github.com/synergy-js/synergy-js/tree/main/packages/prism) | Zero-runtime CSS-in-JS styling engine |
 | [`Relay`](https://github.com/synergy-js/synergy-js/tree/main/packages/relay) | Kafka inspired messaging system |
 
