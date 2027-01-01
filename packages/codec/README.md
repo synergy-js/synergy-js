@@ -1,159 +1,188 @@
-<div align="center">
-<h1>Codec</h1>
-  <img src="./logo.svg" alt="codec" width="250" height="250" />
-  <h3>JIT-compiled, Rust Serde inspired schema validator and multi-format serializer</h3>
-</div>
+# Codec
 
+`@synergy-js/codec` builds TypeScript-friendly codecs for validating and
+transforming values, serializing them as JSON, or encoding them in a compact
+binary format. Validation and parsing errors are returned as
+`Result<T, AppError>` values from `@synergy-js/verdict`.
 
-## Features
+## Install
 
-- **JIT-Compiled Hot Paths (`compile`)**: Compiles schemas once into flat, unrolled JavaScript encoder/decoder functions—eliminating runtime schema tree-walking and FFI overhead.
-- **Built-In Validation & Transforms**: Validate `min`, `max`, `email`, `url`, `uuid`, `pattern`, `int`, `positive`, `nonnegative`, `nonempty`, `enum`, custom `s.refine()` predicates, string normalization (`trim`, `lowercase`, `uppercase`), and form/query `coerce` rules.
-- **Multi-Format Wire Drivers (JSON + Binary)**: Encode and decode the exact same schema to human-readable JSON (`toJSON` / `fromJSON`) or compact little-endian `DataView` binary (`toBinary` / `fromBinary`) with zero base64 bloat.
-- **Standard Schema v1 (`~standard`)**: Compatible out of the box with Hono, tRPC, TanStack Form/Router, and any library accepting Standard Schema v1 validators.
-- **Rich JavaScript Types & Serde Attributes**: Preserves `bigint`, `Date`, `Set`, and `Uint8Array` across formats, with `s.rename` (`#[serde(rename)]`), `s.default` (`#[serde(default)]`), and `s.optional`.
-- **Verdict `Result` Integration**: Never throws on malformed input—returns structured `@synergy-js/verdict` `Result<T, AppError>` values with exact nested paths.
-
-## Installation
-
-```bash
+```sh
 pnpm add @synergy-js/codec
+# or: bun add @synergy-js/codec
+# or: npm install @synergy-js/codec
 ```
 
-## Examples
+## Define a schema
 
-### Define and compile a schema
-Define your data structure using s.*, extract the TypeScript type with `Infer`, 
-and compile the codec once at module startup
+Use the lowercase `s` builder namespace. A schema is already an executable
+codec; `compile()` is an identity helper for code that prefers to make that
+step explicit.
+
+```ts
+import { s } from "@synergy-js/codec"
+
+const User = s.object({
+	id: s.bigint(),
+	name: s.string({ trim: true, min: 2 }),
+	email: s.string({ trim: true, lowercase: true, email: true }),
+	role: s.default(s.enum(["member", "admin"] as const), "member"),
+	nickname: s.optional(s.string()),
+	tags: s.array(s.string(), { max: 10 }),
+})
+
+const parsed = User.decode({
+	id: "9007199254740993",
+	name: " Ada ",
+	email: "ADA@example.test",
+	tags: ["math"],
+})
+
+if (parsed.isOk()) {
+	console.log(parsed.value.name) // "Ada"
+	console.log(parsed.value.id) // 9007199254740993n
+	console.log(parsed.value.role) // "member"
+} else {
+	console.error(parsed.error.message)
+}
+```
+
+Object schema keys are the TypeScript/runtime property names. `s.rename(name,
+codec)` changes the corresponding JSON and encoded object key without changing
+that runtime property name. Unknown object keys are ignored when decoding.
+`s.optional(codec)` accepts `null` or a missing value and produces `undefined`;
+`s.default(codec, valueOrFactory)` uses its fallback for `null` or missing
+values.
+
+`s.refine(codec, predicate, message)` adds a validation rule, and
+`s.discriminatedUnion(key, variants)` or `s.union([...])` builds union codecs.
+The general union tries its variants in order.
+
+## Builder reference
+
+| Builder | Description |
+| --- | --- |
+| `s.string(rules?)` | String validation and transforms: `trim`, `lowercase`, `uppercase`, `min`, `max`, `email`, `url`, `uuid`, and `pattern`. |
+| `s.number(rules?)` | Finite numbers; supports `coerce`, `int`, `positive`, `nonnegative`, `min`, and `max`. Coercion accepts non-empty strings. |
+| `s.boolean({ coerce? })` | Booleans; coercion accepts `"true"`, `"false"`, `"1"`, and `"0"`. |
+| `s.bigint()` | Bigints; JSON uses decimal strings and binary uses signed 64-bit values. |
+| `s.date()` | Dates; JSON uses ISO strings and binary uses a float64 timestamp. |
+| `s.bytes()` | `Uint8Array`; JSON uses base64 strings. |
+| `s.literal(value)` | A string, number, or boolean literal. |
+| `s.enum(values)` | One of a non-empty tuple of strings. |
+| `s.array(item, rules?)` | An array with optional `min`, `max`, and `nonempty` constraints. |
+| `s.set(item, rules?)` | A `Set` represented as a JSON/binary collection. |
+| `s.object(shape)` | An object codec with inferred runtime fields. |
+| `s.optional(codec)` / `s.default(codec, fallback)` | Optional input or a fallback for null/missing input. |
+| `s.rename(wireName, codec)` | Use a different key in the serialized object. |
+| `s.refine(codec, check, message)` | Add a predicate-based validation rule. |
+| `s.union(codecs)` / `s.discriminatedUnion(key, variants)` | Ordered or tag-selected union. |
+
+String, number, and array rules accept a `message` override. Validation errors
+include a path to the failing field or array item.
+
+## Parse and serialize
+
+Every schema exposes these methods:
+
+| Method | Behavior |
+| --- | --- |
+| `decode(raw)` | Validate/transform an unknown value to the runtime type. Returns a Verdict `Result`. |
+| `safeParse(raw)` | Alias for `decode`. |
+| `encode(value)` | Convert the runtime value to its JSON-compatible representation. |
+| `toJSON(value)` | Serialize a runtime value to a JSON string. |
+| `fromJSON(json)` | Parse JSON and validate/transform it. Returns a Verdict `Result`. |
+| `toBinary(value)` | Encode a runtime value as `Uint8Array`. |
+| `fromBinary(bytes)` | Decode and validate a binary value. Returns a Verdict `Result`. |
 
 ```ts
 import { compile, s, type Infer } from "@synergy-js/codec"
 
-const UserPacketSchema = s.object({
+const UserCodec = compile(s.object({
 	id: s.bigint(),
-	username: s.rename("user_name", s.string({ trim: true, min: 3, max: 20, pattern: /^[a-z0-9_]+\$/ })),
-	email: s.string({ trim: true, lowercase: true, email: true }),
-	role: s.default(s.enum(["user", "admin", "architect"] as const), "user"),
-	score: s.number({ min: 0, max: 100 }),
-	active: s.boolean(),
-	createdAt: s.rename("created_at", s.date()),
-	roles: s.set(s.string(), { nonempty: true }),
-	tags: s.array(s.string(), { max: 5 }),
-	avatar: s.bytes(),
-	nickname: s.optional(s.string({ min: 2 })),
-	retries: s.default(s.number({ int: true, nonnegative: true }), 3),
-})
+	displayName: s.rename("display_name", s.string()),
+	roles: s.set(s.enum(["reader", "writer"] as const)),
+}))
 
-type UserPacket = Infer<typeof UserPacketSchema>
+type User = Infer<typeof UserCodec>
 
-const UserPacketCodec = compile(UserPacketSchema)
-```
-
-### Validate Unknown Input, Forms & JSON
-```ts
-// Validate any unknown object (API body, form data, query params)
-const parsed = UserPacketCodec.safeParse(rawInput)
-
-if (parsed.isOk()) {
-	console.log(parsed.value.id)        // bigint
-	console.log(parsed.value.createdAt) // Date
-	console.log(parsed.value.roles)     // Set<string>
-} else {
-	console.error(parsed.error.code, parsed.error.message)
+const user: User = {
+	id: 42n,
+	displayName: "Ada",
+	roles: new Set(["writer"]),
 }
 
-// Or serialize/deserialize JSON strings directly
-const json = UserPacketCodec.toJSON(sample)
-const fromJson = UserPacketCodec.fromJSON(json)
-```
+const json = UserCodec.toJSON(user)
+const fromJson = UserCodec.fromJSON(json)
+const bytes = UserCodec.toBinary(user)
+const fromBytes = UserCodec.fromBinary(bytes)
 
-### JSON Serialization & Deserialization
-- `toJSON()` maps field names (username -> user_name) and encodes rich types 
-(bigint -> decimal string, Date -> ISO-8601, Set -> array, Uint8Array -> base64). 
-- `fromJSON()` validates and hydrates them back into native JS instances
-
-```ts
-const json = UserPacketCodec.toJSON({
-	id: 9007199254740993n,
-	username: "mpayne",
-	score: 99.5,
-	active: true,
-	createdAt: new Date("2026-12-23T02:40:00.000Z"),
-	roles: new Set(["admin", "architect"]),
-	tags: ["synergy", "ts"],
-	avatar: new Uint8Array([1, 2, 3, 255]),
-})
-
-const res = UserPacketCodec.fromJSON(json)
-
-if (res.isOk()) {
-	console.log(res.value.id)        // 9007199254740993n (bigint)
-	console.log(res.value.createdAt) // Date instance
-	console.log(res.value.roles)     // Set { 'admin', 'architect' }
-} else {
-	console.error(res.error.code, res.error.message)
+if (fromJson.isOk() && fromBytes.isOk()) {
+	console.log(fromJson.value, fromBytes.value)
 }
 ```
 
-### Coercion & Custom s.refine() Invariants
-```ts
-import { compile, s } from "@synergy-js/codec"
+`decode`, `safeParse`, `fromJSON`, and `fromBinary` return Verdict results;
+check `isOk()` / `isErr()` before using the value. `fromJSON` reports malformed
+JSON as `INVALID_JSON`. Binary decoding failures use `BINARY_DECODE_ERROR`.
+Encoding methods expect values that already satisfy the schema and may throw
+for invalid runtime values.
 
-const SignupCodec = compile(
-	s.refine(
-		s.object({
-			password: s.string({ min: 8 }),
-			confirm: s.string({ min: 8 }),
-			age: s.number({ coerce: true, int: true, min: 18 }),
-			acceptTerms: s.boolean({ coerce: true }),
-		}),
-		(data) => data.password === data.confirm,
-		"Passwords do not match",
-	),
-)
+## Binary format
+
+Binary encoding is schema-directed and does not include field names or a schema
+version. Objects serialize fields in schema declaration order; keep the schema
+and field order consistent between producer and consumer. Strings and bytes
+have 32-bit length prefixes, collection lengths are 32-bit, numbers and dates
+use 64-bit floats, and bigints use signed 64-bit integers. Booleans use one
+byte. Union variants use a one-byte index.
+
+Because `bigint` uses a signed 64-bit representation, binary encoding supports
+values from `-(2 ** 63)` through `2 ** 63 - 1`; larger values are still
+supported by the JSON representation. The format is compact but is not
+self-describing or automatically versioned.
+
+## Environment variables
+
+`createEnv()` validates fields lazily as they are accessed. Set `eager: true`
+to validate all fields immediately; eager validation throws on invalid
+configuration. Use `safeEnv()` for a non-throwing `Result`.
+
+```ts
+import { createEnv, safeEnv, s } from "@synergy-js/codec"
+
+const Env = {
+	PORT: s.number({ coerce: true, int: true, min: 1, max: 65535 }),
+	HOSTS: s.array(s.string()),
+	DEBUG: s.default(s.boolean({ coerce: true }), false),
+}
+
+const env = createEnv(Env, {
+	source: {
+		PORT: "3000",
+		HOSTS: "api.example.test,admin.example.test",
+	},
+})
+
+console.log(env.PORT, env.HOSTS, env.DEBUG)
+
+const checked = safeEnv(Env, { source: process.env })
+if (checked.isErr()) console.error(checked.error.note)
 ```
 
-### Compact Binary Serialization (Uint8Array)
-Use `toBinary()` and `fromBinary()` for WebSockets,` @synergy-js/relay` payloads, 
-or binary storage—encoding bigint as 8-byte BigInt64, number / Date as 8-byte Float64,
-and Uint8Array as raw length-prefixed bytes without base64 overhead
-```ts
-const bytes: Uint8Array = UserPacketCodec.toBinary(packet)
-const decoded = UserPacketCodec.fromBinary(bytes)
-```
+Empty environment strings are treated as unset. Array-valued fields split
+comma-separated strings and trim/remove empty items. `safeEnv()` eagerly
+validates and returns one error containing the invalid variable names.
 
-### Standard Schema v1 (~standard)
-Every compiled codec exposes ["~standard"] (version: 1) so you can pass it directly to Standard Schema-compatible 
-routers and form libraries without adapter wrappers
-```ts
-const result = UserPacketCodec["~standard"].validate(unknownInput)
-```
+## Standard Schema
 
-## Schema Reference
-| Builder | Options / Rules| Runtime Type| 
-| ---     | ---          | ---             |
-| s.string(rules?) | min, max, email, url, uuid, pattern, trim, lowercase, uppercase, message | string|
-| s.number(rules?) | min, max, int, positive, nonnegative, coerce, message| number|
-| s.boolean(opts?)| coerce ("true" / "false" / "1" / "0")| boolean |
-| s.enum(values)| Readonly tuple of allowed string literals| T[number]|
-| s.literal()| Exact string, number, or boolean literal | typeof val |
-| s.bigint()| Decimal string/number/bigint -> bigint (i64 in binary) | bigint |
-| s.literal(val)| typeof val	| Exact literal	  |
-| s.date() | ISO string/epoch ms/Date -> Date (f64 in binary)| Date|
-| s.bytes()| Base64 string/Uint8Array -> Uint8Array (raw bytes in binary)| Uint8Array|
-| s.array(item, rules?)| min, max, nonempty, message| T[]|
-| s.set(item, rules?)| min, max, nonempty, message| Set<T>|
-| s.object(shape)| Object schema with field-level rename, optional, and default| InferShape<S>|
-| s.optional(inner)| Allows undefined or null| T or Undefined|
-| s.default(inner, val)| Hydrates val or val() when missing (#[serde(default)])| T |
-| s.rename(key, inner)| Maps wire key key to TS property (#[serde(rename)])| T|
-| s.refine(inner, fn, msg)| Attaches custom predicate validation to any schema| T|
+Each codec implements Standard Schema v1 through its `~standard` property,
+including `validate(value)`. This allows compatible validation consumers to
+use Codec schemas directly.
 
+## Exports
 
-## API Reference
-| Export| Description  |
-| ---     | ---         |
-| S | Schema builder namespace (`string`, `number`, `boolean`, `bigint`, `date`, `bytes`, `literal`, `array`, `set`, `object`, `optional`, `default`, `rename`) |
-| compile(schema) | Compiles a schema into a CompiledCodec<T> (`encode`, `decode`,`toJSON`, `fromJSON`, `toBinary`, `fromBinary`).|
-| compileBinary(schema) | Compiles only the binary `toBinary` / `fromBinary` functions for a schema.|
-| Infer<TSchema> | Extracts the hydrated runtime TypeScript type from a schema definition.|
+The package root exports `s`, `compile`, `Codec`, `Infer`, `InferShape`,
+`Shape`, rule and Standard Schema types, binary reader/writer helpers, and the
+`createEnv` / `safeEnv` environment helpers. `Schema` and `CompiledCodec` are
+type aliases for `Codec`.

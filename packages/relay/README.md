@@ -1,175 +1,259 @@
-## Features
+<div align="center">
+<h1>Relay</h1>
+  <img src="./logo.svg" alt="relay" width="250" height="250" />
+  <h3>RxJS meets Kafka</h3>
+</div>
 
-- **Wildcard Pub/Sub & Plugin Hooks**: Subscribe to exact events (`"order:created"`), wildcard namespaces (`"order:*"`, `"*"`), or batch-register plugin lifecycles with `onMany()`.
-- **Parallel & Sequential Execution**: Dispatch handlers concurrently with `emit()` or strictly in registration order with `emitSerial()` for middleware and compiler passes.
-- **Kafka-Style Consumer Groups & Replay**: Bounded `RingBuffer` history with automatic consumer offset tracking (`{ group, fromBeginning }`) so late or restarted workers catch up without duplicate processing.
-- **Native `for await...of` Async Streams**: Consume live and replayed events with natural `if`, `try/catch`, and `break` control flow—replacing RxJS operator chains.
-- **NATS-Style Request / Reply RPC**: Send typed requests over the bus with `request()` and handle them via `respond()` or `@Respond()` with built-in timeouts.
-- **Dead-Letter Queue (`$dead-letter`)**: Handler failures never crash emitters; errors are isolated, emitted on `"$dead-letter"`, and stored for inspection or re-driving via `retryDeadLetters()`.
-- **Stage 3 Method Decorators**: Declarative `@On`, `@Respond`, `@Retry`, and `@Debounce` class method decorators out of the box.
+Zero-dependency async event bus, stream engine, and plugin hook runner with Kafka-style consumer offsets, NATS request/reply RPC, dead-letter queues, and built-in DevTools.
 
-## Installation
+## Install
 
-```bash
+```sh
+pnpm add @synergy-js/relay
+# or: bun add @synergy-js/relay
+# or: npm install @synergy-js/relay
 ```
 
-## Pub/Sub, Wildcards & Plugin Lifecycle Hooks
+## Create an event engine
+
+Pass an event map to `EventEngine` to type event names and payloads. Events
+whose type includes `undefined` may be emitted without a payload.
+
 ```ts
+import { EventEngine } from "@synergy-js/relay"
 
-// Subscribe to a wildcard namespace
-const off = events.on("order:*", async (payload, meta) => {
-	console.log(`[#${meta.id}] ${meta.event}:`, payload)
+type AppEvents = {
+	"user:created": { id: string; email: string }
+	"order:paid": { orderId: string; total: number }
+	"cache:clear": undefined
+}
+
+const bus = new EventEngine<AppEvents>({
+	historySize: 500,
+	deadLetterSize: 100,
+	requestTimeoutMs: 5_000,
 })
 
-// Batch-register plugin hooks and get a single teardown handle
-const unloadPlugin = events.onMany({
-	"build:start": async () => console.log("Starting build..."),
-	"build:transform": [
-		async (code) => console.log("Pass 1:", code),
-		async (code) => console.log("Pass 2:", code),
-	],
+const unsubscribe = bus.on("user:created", (user, meta) => {
+	console.log(`#${meta.id} created ${user.email}`)
 })
 
-// Concurrent dispatch (Promise.all)
-await events.emit("order:created", { id: 101 })
+const stored = await bus.emit("user:created", {
+	id: "u_42",
+	email: "ada@example.test",
+}, {
+	correlationId: "request-17",
+	headers: { source: "signup" },
+})
 
-// Ordered sequential dispatch (for middleware / compiler pipelines)
-await events.emitSerial("build:transform", "const x = 1")
-
-off()
-unloadPlugin()
+console.log(stored.meta.timestamp)
+unsubscribe()
 ```
 
-## Kafka-Style Consumer Groups & History Replay
-Attach a group ID to track committed sequence offsets automatically. 
-Late subscribers with fromBeginning: true replay missed events from their last offset without duplicates.
+`events` is a shared default `EventEngine`; instantiate `EventEngine` when you
+want an isolated bus. `emit()` stores the event in the bounded history and
+awaits matching handlers in descending priority order. Handler failures are
+captured rather than thrown from `emit()`.
+
+`EngineOptions` supports `historySize` (default `500`), `deadLetterSize`
+(default `100`), `requestTimeoutMs` (default `5000`), `onUnhandledError`, and a
+custom `offsetStore` implementing `OffsetStore`. The default offset store is
+in-memory; implement `get`, `set`, and `delete` to persist consumer offsets
+elsewhere.
+
+## Subscriptions and patterns
+
+`on(pattern, handler, options?)` subscribes until its returned unsubscribe
+function is called. `once()` removes itself after the first successful
+matching dispatch. Patterns support:
+
+- Exact names, such as `"user:created"`.
+- `*` for one colon-delimited segment, such as `"order:*"`.
+- `**` for any sequence of segments, such as `"order:**"`.
+- `"*"` or `"**"` to match any non-empty event name.
 
 ```ts
+const off = bus.on("order:*", async (order, meta) => {
+	console.log(meta.event, order.orderId)
+}, {
+	priority: 10,
+	group: "billing",
+	fromBeginning: true,
+})
 
-const bus = new EventEngine(500)
-
-await bus.emit("user:created", { id: "u1" })
-await bus.emit("user:updated", { id: "u1" })
-
-// Late worker catches up on missed "user:*" events automatically
-const disconnect = bus.on(
-	"user:*",
-	async (payload, meta) => {
-		console.log(`Processed #${meta.id} (replayed=${Boolean(meta.replayed)}):`, payload)
+const offMany = bus.onMany(
+	{
+		"user:created": (user) => sendWelcomeEmail(user.email),
+		"cache:clear": () => clearCache(),
 	},
-	{ group: "billing-worker", fromBeginning: true },
+	{ priority: 1 },
 )
 
-disconnect()
+// Or apply one handler to several patterns:
+const offPatterns = bus.onMany(["order:paid", "order:refunded"], handleOrder)
 
-// Manual replay filter (by pattern, sequence ID, or trailing limit)
-await bus.replay({ event: "user:*", sinceId: 1, limit: 5 })
+off()
+offMany()
+offPatterns()
 ```
 
-## Native for await...of Async Streams
+`priority` controls handler order for a given event. A `group` tracks a shared
+committed event ID in the configured offset store. Successful handling advances
+that offset; failed handling does not. A late subscription with a group starts
+from its stored offset, while `fromBeginning: true` requests replay from the
+oldest retained event. Replay is bounded by the engine's history size; it is
+not durable message-broker storage.
 
-Consume event streams using standard JavaScript async iteration. 
-Breaking out of the loop or aborting an AbortSignal automatically unsubscribes and cleans up resources.
+`emitSerial([{ topic, payload, options? }, ...])` emits a list of events one at
+a time. `emit(event, payload?, options?)` accepts `EmitOptions` for
+`correlationId`, `causationId`, `replyTo`, and `headers`; a correlation ID
+string is also accepted as a shorthand.
+
+## History and handler failures
+
+The engine retains a bounded in-memory history and bounded dead-letter buffer.
+It does not publish a special `"$dead-letter"` event.
 
 ```ts
+const failed = bus.on("order:paid", async () => {
+	throw new Error("temporary downstream failure")
+})
 
+await bus.emit("order:paid", { orderId: "o_1", total: 25 })
+
+const entries = bus.getDeadLetters()
+console.error(entries[0]?.error)
+await bus.retryDeadLetters() // re-emits buffered failures; failures may recur
+bus.clearDeadLetters()
+failed()
+```
+
+Supply `onUnhandledError(entry)` in `EngineOptions` to observe each handler
+failure as it is recorded. Use `inspect()` or `getHistory()` to read retained
+events, `replay({ event?, sinceId?, limit? })` to query matching history, and
+`clearHistory()` to empty it. `stats()` reports sequence, active patterns,
+responders, offsets, and buffer counts.
+
+## Async streams
+
+`stream(pattern, options?)` returns an `EventStream<StoredEvent<T>>`. Breaking
+out of `for await...of` unsubscribes its source; `signal` can stop it externally.
+`replay: true` asks the stream subscription to replay retained history.
+
+```ts
 const controller = new AbortController()
 
-for await (const { meta, payload } of events.stream<{ status: string }>("job:*", {
-	group: "job-monitor",
+for await (const event of bus.stream<AppEvents["order:paid"]>("order:*", {
 	replay: true,
 	signal: controller.signal,
+	maxQueueSize: 100,
+	overflowStrategy: "drop-oldest",
 })) {
-	console.log(`[${meta.event}]`, payload)
-	if (payload.status === "complete") {
-		break // Automatically unsubscribes
-	}
+	console.log(event.meta.event, event.payload.orderId)
+	if (event.payload.total === 0) break
 }
 ```
 
-## NATS-Style Request / Reply RPC
-Decouple callers from service implementations with typed request/reply and automatic timeouts.
+Overflow strategies are `"drop-oldest"` (default), `"drop-newest"`, and
+`"error"`. `EventStream` also provides lazy `map`, `filter`, `tap`, `take`,
+`takeUntil`, `debounceTime`, `bufferTime`, `subscribe`, and static `merge`.
+
+## Request/reply
+
+`respond()` registers one handler for a topic and returns an unsubscribe
+function. `request()` resolves to a Verdict `Result<TResponse, AppError>`; it
+does not throw for a missing responder, handler failure, or timeout.
 
 ```ts
+import { EventEngine } from "@synergy-js/relay"
 
-// Register a responder
-const off = events.respond<{ id: string }, { id: string; role: string }>(
-	"auth:get-user",
-	async (req) => ({ id: req.id, role: "admin" }),
+const bus = new EventEngine()
+const stop = bus.respond<{ id: string }, { id: string; role: string }>(
+	"user:lookup",
+	(request) => ({ id: request.id, role: "admin" }),
 )
 
-// Await the response from anywhere (default timeout: 5000ms)
-const user = await events.request<{ id: string }, { id: string; role: string }>(
-	"auth:get-user",
-	{ id: "usr_42" },
-	{ timeoutMs: 2000 },
+const result = await bus.request<{ id: string }, { id: string; role: string }>(
+	"user:lookup",
+	{ id: "u_42" },
+	{ timeoutMs: 2_000, correlationId: "req-1" },
 )
 
-off()
+if (result.isOk()) console.log(result.value.role)
+else console.error(result.error.code, result.error.message)
+
+stop()
 ```
 
-## Dead-Letter Queue ($dead-letter & retryDeadLetters)
-If a listener throws or rejects, emit() isolates the failure, records it in the dead-letter buffer, 
-and emits a "$dead-letter" event.
-```ts
+The default timeout is `requestTimeoutMs` from `EngineOptions`, or 5000 ms.
 
-events.on<DeadLetterEvent>("\$dead-letter", (dlq) => {
-	console.error(`Failed event "${dlq.originalMeta.event}" (#${dlq.originalMeta.id}):`, dlq.error)
+## Stage 3 decorators
+
+Decorators use standard Stage 3 method decorators; do not enable legacy
+`experimentalDecorators`. `@On` and `@Once` register the bound method when an
+instance is created. They use the shared `events` engine by default; pass an
+engine or `{ engine, group, fromBeginning, priority }` to customize.
+
+```ts
+import { EventEngine, On, Once, Retry } from "@synergy-js/relay"
+
+const bus = new EventEngine()
+
+class Workers {
+	@On<{ id: string }>("job:run", { engine: bus, group: "workers" })
+	@Retry({
+		attempts: 3, // retries after the initial call
+		delayMs: 100,
+		backoff: 2,
+		onRetry: (error, attempt, nextDelayMs) => {
+			console.warn("retry", attempt, nextDelayMs, error)
+		},
+	})
+	async run(job: { id: string }) {
+		console.log("Running", job.id)
+	}
+
+	@Once("app:ready", bus)
+	ready() {
+		console.log("Ready once")
+	}
+}
+
+new Workers()
+```
+
+`@Respond(topic, engine?)` registers a method as an RPC responder.
+`@Debounce(waitMs?)` delays a `void`/`Promise<void>` method until calls stop
+arriving; `@Throttle(waitMs?)` runs at most once per interval. Both default to
+100 ms. `@Retry(options?)` defaults to three retries after the initial call,
+with a 100 ms initial delay and a backoff factor of two. It rethrows the final
+failure.
+
+## Browser DevTools
+
+The optional DevTools entry point is `@synergy-js/relay/devtools`. Attach it to
+a bus in a browser to inspect history, offsets, subscriptions, responders, and
+dead letters:
+
+```ts
+import { events } from "@synergy-js/relay"
+import { attachDevtools } from "@synergy-js/relay/devtools"
+
+const detach = attachDevtools(events, {
+	defaultOpen: false,
+	exposeGlobal: true,
 })
 
-// Inspect buffered failures or re-drive them once the downstream issue is resolved
-const failures = events.inspectDeadLetters()
-const retriedCount = await events.retryDeadLetters()
+// Later, remove the panel and its subscription:
+detach()
 ```
 
-## Stage 3 Class Method Decorators
-Requires TC39 Stage 3 decorators ("experimentalDecorators": false / omitted in tsconfig.json).
-```ts
+It is a no-op when `document` is unavailable. Set `exposeGlobal: false` to
+disable `window.__RELAY__`.
 
-class OrderService {
-	// Subscribes on `new OrderService()`, tracks group offset, and retries 3x on error
-	@On("order:*", { group: "order-service", fromBeginning: true })
-	@Retry(3, 100)
-	async onOrder(payload: unknown, meta: EventMeta) {
-		console.log("Handling order:", meta.event, payload)
-	}
+## Main exports
 
-	// Coalesces rapid bursts until 150ms of quiet
-	@On("search:input")
-	@Debounce(150)
-	async onSearch(payload: { query: string }) {
-		console.log("Searching:", payload.query)
-	}
-
-	// Registers RPC responder on instantiation
-	@Respond<{ id: string }, { ok: boolean }>("order:cancel")
-	async cancelOrder(req: { id: string }) {
-		return { ok: true }
-	}
-}
-
-new OrderService()
-```
-
-## API Reference
-|Export|Description|
-|---|---|
-|events      | Default shared EventEngine singleton (maxHistory = 1000, maxDeadLetters = 200).        |
-|new EventEngine(maxHistory?, maxDeadLetters?)| Creates an isolated event bus instance.|
-|engine.on(pattern, fn, options?)| Subscribes to an exact topic or wildcard ("user:*", "*") with optional group & fromBeginning|
-|engine.once(pattern, fn)| Subscribes to a single matching event and auto-unsubscribes.|
-|engine.onMany(hooks, options?)| Batch-registers a map of event listeners and returns a single teardown function.| 
-|engine.emit(event, payload?)| Records the event and awaits all matching listeners concurrently (Promise.all)|
-|engine.emitSerial(event, payload?)| Records the event and awaits matching listeners sequentially in registration order.|
-|engine.stream(pattern, options?)| Returns an AsyncIterableIterator<StoredEvent<T>> for for await...of consumption|
-|engine.respond(topic, handler)| Registers an RPC responder function for topic|
-|engine.request(topic, payload?, options?)| Sends an RPC request and awaits the responder's return value (with timeoutMs).|
-|engine.replay(filter?)| Re-dispatches buffered events matching { event, sinceId, limit } with replayed: true|
-|engine.inspect() / engine.clearHistory() | Inspects or clears the main event RingBuffer|
-| engine.inspectDeadLetters() / engine.retryDeadLetters()| Inspects or re-drives failed events captured in the dead-letter queue |
-| engine.getOffset(group) / engine.resetOffset(group)| Reads or resets a consumer group's committed sequence offset|
-| @On(pattern, optionsOrEngine?)| Method decorator binding a method on class construction|
-| @Respond(topic, engine?)| Method decorator registering an RPC responder on class construction |
-| @Retry(attempts?, delayMs?) | Method decorator retrying rejected async calls with delay backoff. |
-| @Debounce(waitMs?) | Stage 3 method decorator coalescing rapid calls until waitMs of inactivity. |
-| new RingBuffer(capacity)| Fixed-size circular buffer (push, toArray, clear, size) |
+The package root exports `EventEngine`, the shared `events` instance,
+`EventStream`, `RingBuffer`, the Stage 3 decorators, and public event/engine/
+stream/RPC types. DevTools are exported separately from
+`@synergy-js/relay/devtools`.

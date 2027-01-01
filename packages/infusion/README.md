@@ -1,10 +1,12 @@
 <div align="center">
-<h1>Infusion</h1>
-  <img src="./logo.svg" alt="codec" width="250" height="250" />
-  <h3>A lightweight, type-safe Dependency Injection (DI) container for TypeScript</h3>
-</div>
 
-Built around standard ES class decorators (`@Service`), hierarchical container scopes, and functional `inject()` resolution without requiring `reflect-metadata`.
+# Infusion
+
+![Infusion](logo.svg)
+
+### A lightweight, type-safe Dependency Injection (DI) container for TypeScript
+
+</div>
 
 ## Features
 
@@ -25,7 +27,7 @@ Built around standard ES class decorators (`@Service`), hierarchical container s
 Decorate classes with `@Service()` (which defaults to `scope: "Singleton"` and `autoProvided: true`) and resolve dependencies using `inject()`.
 
 ```ts
-import { Service, inject } from "infusion"
+import { Service, inject } from "@synergy-js/infusion"
 
 @Service()
 export class Logger {
@@ -50,7 +52,7 @@ export class UserService {
 Create an `Infusion` container and execute code inside `container.start()` so `inject()` resolves against that active container:
 
 ```ts
-import { Infusion, inject } from "infusion"
+import { Infusion, inject } from "@synergy-js/infusion"
 
 const container = new Infusion()
 
@@ -78,7 +80,7 @@ await container.destroy()
 - **`"Transient"`**: Creates a fresh instance on every `get()` or `inject()` call.
 
 ```ts
-import { Infusion, Service, inject } from "infusion"
+import { Infusion, Service, inject } from "@synergy-js/infusion"
 
 @Service({scope: "Singleton"})
 class SingletonSvc {
@@ -134,7 +136,7 @@ const instance = child.get(ExplicitSvc) // ExplicitSvc instance
 Use `InjectionToken<T>` for configuration objects, interfaces, or non-class values. You can provide an optional default `factory` function that resolves automatically when no explicit override is registered:
 
 ```ts
-import { Infusion, InjectionToken, inject } from "infusion"
+import { Infusion, InjectionToken, inject } from "@synergy-js/infusion"
 
 export interface User {
 	id: number
@@ -192,7 +194,7 @@ const plugins = container.get<Plugin[]>(PLUGINS)
 Any cached service implementing `OnDestroy` will have its `onDestroy()` method awaited when `await container.destroy()` is called:
 
 ```ts
-import { Infusion, Service, type OnDestroy } from "infusion"
+import { Infusion, Service, type OnDestroy } from "@synergy-js/infusion"
 
 @Service({scope: "Request"})
 export class DatabaseConnection implements OnDestroy {
@@ -236,7 +238,7 @@ For async server workflows (such as Node's `AsyncLocalStorage`) or UI component 
 
 ```ts
 import { AsyncLocalStorage } from "node:async_hooks"
-import { Infusion, setContextResolver } from "infusion"
+import { Infusion, setContextResolver } from "@synergy-js/infusion"
 
 const als = new AsyncLocalStorage<Infusion>()
 setContextResolver(() => als.getStore())

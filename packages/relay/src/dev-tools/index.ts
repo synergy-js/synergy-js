@@ -88,7 +88,7 @@ export const attachDevtools = (
 			] as const
 		).map(([id, label]) =>
 			el("button", {
-				className: tabBtn({ active: activeTab === id ? "true" : "false" }),
+				className: tabBtn({ active: activeTab === id }),
 				text: label,
 				onClick: () => {
 					activeTab = id
@@ -220,8 +220,8 @@ export const attachDevtools = (
 					"div",
 					{
 						className: row({
-							active: isSelected ? "true" : "false",
-							error: isError ? "true" : "false",
+							active: isSelected,
+							error: isError,
 						}),
 						onClick: () => {
 							selectedEvent = entry
