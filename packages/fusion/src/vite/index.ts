@@ -2,10 +2,9 @@ import { type Plugin, type ResolvedConfig, transformWithOxc } from "vite"
 import {
 	type FusionServerFunctionMetadata,
 	buildServerAssets,
-	closeTsApi,
 	createClientStubs,
 	useServerFnMiddleware,
-} from "../common/index.ts"
+} from "../common"
 
 const stripQuery = (id: string): string => id.replace(/[?#].*$/, "")
 
@@ -78,12 +77,6 @@ export const vitePluginFusion = (): Plugin => {
 			}
 
 			this.emitFile({ type: "asset", fileName: "fusion-manifest.json", source: manifestJson })
-		},
-
-		async closeBundle() {
-			if (!this.meta.watchMode) {
-				await closeTsApi()
-			}
-		},
+		}
 	}
 }

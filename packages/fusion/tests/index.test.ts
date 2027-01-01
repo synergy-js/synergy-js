@@ -1,4 +1,4 @@
-import {afterAll, describe, expect, it} from "bun:test"
+import {describe, expect, it} from "bun:test"
 import {s} from "@synergy-js/codec"
 import {ok} from "@synergy-js/verdict"
 import {mkdtempSync, rmSync, writeFileSync} from "node:fs"
@@ -9,7 +9,6 @@ import fusionLoader from "../src/rsbuild/fusion-loader.ts"
 import {FusionSeverGeneratorPlugin} from "../src/rsbuild/server-generator.ts"
 import {
 	buildServerAssets,
-	closeTsApi,
 	createClientStubs,
 	createRpcHandler,
 	executeRpc,
@@ -26,9 +25,6 @@ const multiExportFixturePath = fileURLToPath(
 	new URL("./fixtures/multi.server.ts", import.meta.url),
 )
 
-afterAll(async () => {
-	await closeTsApi()
-})
 
 type HookHandler<T extends (...args: never[]) => unknown> =
 	| T
@@ -78,7 +74,7 @@ describe("Fusion function metadata and client stubs", () => {
 			export type Internal = string
 		`
 
-		const {exportedFns} = await parseFns("/src/example.server.ts", code)
+		const {exportedFns} = parseFns("/src/example.server.ts", code)
 
 		expect(exportedFns).toEqual([
 			"namedFunction",
@@ -135,7 +131,7 @@ describe("Fusion function metadata and client stubs", () => {
 			'fetch("/fusion/rpc?id=fn_b&method=beta")',
 		].join("\n")
 
-		expect(await parseServerFunctionStubs("/src/f.server.ts", code))
+		expect(parseServerFunctionStubs("/src/f.server.ts", code))
 			.toEqual([{id: "fn_b", method: "beta", sourcePath: "/src/f.server.ts"}])
 	})
 
@@ -365,20 +361,16 @@ describe("Fusion Rsbuild integration", () => {
 			{action: "build"} as never,
 		)
 
-		try {
-			plugin.apply(compiler as never)
-			captureCompilation?.(compilation as never)
-			await processAssets?.()
+		plugin.apply(compiler as never)
+		captureCompilation?.(compilation as never)
+		await processAssets?.()
 
-			expect([...emitted.keys()].some((name) => name.startsWith("server-fn/"))).toBe(true)
-			expect(emitted.has("fusion-manifest.json")).toBe(true)
-			expect(Object.keys(JSON.parse(emitted.get("fusion-manifest.json")!))).toEqual([
-				"fn_add",
-				"fn_multiply",
-			])
-		} finally {
-			await closeTsApi()
-		}
+		expect([...emitted.keys()].some((name) => name.startsWith("server-fn/"))).toBe(true)
+		expect(emitted.has("fusion-manifest.json")).toBe(true)
+		expect(Object.keys(JSON.parse(emitted.get("fusion-manifest.json")!))).toEqual([
+			"fn_add",
+			"fn_multiply",
+		])
 	})
 })
 

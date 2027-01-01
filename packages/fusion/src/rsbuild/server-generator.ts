@@ -2,7 +2,6 @@ import { type RsbuildContext, type Rspack, rspack } from "@rsbuild/core"
 import {
 	type FusionServerFunctionMetadata,
 	buildServerAssets,
-	closeTsApi,
 	parseServerFunctionStubs,
 } from "../common"
 
@@ -94,11 +93,5 @@ export class FusionSeverGeneratorPlugin {
 				)
 			},
 		)
-
-		compiler.hooks.done.tapPromise(this._name, async () => {
-			if (this._context.action === "build" && !compiler.watchMode) {
-				await closeTsApi()
-			}
-		})
 	}
 }

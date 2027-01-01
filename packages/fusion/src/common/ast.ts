@@ -1,67 +1,75 @@
-import { type Node, SyntaxKind } from "typescript/ast"
-import {
-	isCallExpression,
-	isClassDeclaration,
-	isExportAssignment,
-	isExportDeclaration,
-	isFunctionDeclaration,
-	isIdentifier,
-	isNamedExports,
-	isNoSubstitutionTemplateLiteral,
-	isStringLiteral,
-	isVariableStatement,
-} from "typescript/ast/is"
-import { useTsApi } from "./ts-api.ts"
-import {DEFAULT_RPC_ROUTE, type FusionServerFunctionMetadata} from "./types.ts"
+import { Parser } from "acorn"
+import { tsPlugin } from "@sveltejs/acorn-typescript"
+import { walk } from "zimmerframe"
+import type { Node, Pattern } from "estree"
+import { DEFAULT_RPC_ROUTE, type FusionServerFunctionMetadata } from "./types.ts"
 
-export const parseFns = async (
-	fileName: string,
+const TsParser = Parser.extend(tsPlugin())
+
+const parseAst = (code: string): Node =>
+	TsParser.parse(code, {
+		ecmaVersion: "latest",
+		sourceType: "module",
+		locations: true,
+	}) as unknown as Node
+
+const collectPatternNames = (pattern: Pattern | null | undefined, out: string[]): void => {
+	if (!pattern) return
+	if (pattern.type === "Identifier") {
+		out.push(pattern.name)
+	}
+	else if (pattern.type === "ObjectPattern") {
+		for (const prop of pattern.properties) {
+			collectPatternNames(prop.type === "Property" ? prop.value : prop.argument, out)
+		}
+	}
+	else if (pattern.type === "ArrayPattern") {
+		for (const el of pattern.elements) {
+			collectPatternNames(el, out)
+		}
+	}
+	else if (pattern.type === "AssignmentPattern") {
+		collectPatternNames(pattern.left, out)
+	}
+	else if (pattern.type === "RestElement") {
+		collectPatternNames(pattern.argument, out)
+	}
+}
+
+export const parseFns = (
+	_fileName: string,
 	code: string,
-): Promise<{ exportedFns: string[] }> => {
+): { exportedFns: string[] } => {
 	const exportedFns: string[] = []
-		await using sourceFile = await useTsApi().createSourceFile(fileName, code)
+	const ast = parseAst(code)
 
-	for (const stmt of sourceFile.sourceFile.statements) {
-		if (
-			isExportDeclaration(stmt) &&
-			!stmt.isTypeOnly &&
-			stmt.exportClause &&
-			isNamedExports(stmt.exportClause)
-		) {
-			for (const spec of stmt.exportClause.elements) {
-				if (!spec.isTypeOnly) {
-					exportedFns.push(spec.name.text)
+	if (ast.type !== "Program") return { exportedFns }
+
+	for (const stmt of ast.body) {
+		if (stmt.type === "ExportDefaultDeclaration") {
+			exportedFns.push("default")
+			continue
+		}
+
+		if (stmt.type === "ExportNamedDeclaration") {
+			// Skip `export type { ... }`
+			if ((stmt as { exportKind?: string }).exportKind === "type") continue
+
+			if (stmt.declaration) {
+				const decl = stmt.declaration
+				if ((decl.type === "FunctionDeclaration" || decl.type === "ClassDeclaration") && decl.id) {
+					exportedFns.push(decl.id.name)
+				} else if (decl.type === "VariableDeclaration") {
+					for (const d of decl.declarations) {
+						collectPatternNames(d.id, exportedFns)
+					}
 				}
 			}
-			continue
-		}
 
-		if (isExportAssignment(stmt) && !stmt.isExportEquals) {
-			exportedFns.push("default")
-			continue
-		}
-
-		const modifiers = "modifiers" in stmt && Array.isArray(stmt.modifiers)
-			? stmt.modifiers
-			: []
-
-		if (!modifiers.some((m) => m.kind === SyntaxKind.ExportKeyword)) {
-			continue
-		}
-
-		if (modifiers.some((m) => m.kind === SyntaxKind.DefaultKeyword)) {
-			exportedFns.push("default")
-			continue
-		}
-
-		if ((isFunctionDeclaration(stmt) || isClassDeclaration(stmt)) && stmt.name && isIdentifier(stmt.name)) {
-			exportedFns.push(stmt.name.text)
-		}
-
-		if (isVariableStatement(stmt)) {
-			for (const decl of stmt.declarationList.declarations) {
-				if (isIdentifier(decl.name)) {
-					exportedFns.push(decl.name.text)
+			for (const spec of stmt.specifiers) {
+				if ((spec as { exportKind?: string }).exportKind === "type") continue
+				if (spec.exported.type === "Identifier") {
+					exportedFns.push(spec.exported.name)
 				}
 			}
 		}
@@ -70,43 +78,42 @@ export const parseFns = async (
 	return { exportedFns }
 }
 
-export const parseServerFunctionStubs = async (
+export const parseServerFunctionStubs = (
 	sourcePath: string,
-	code: string
-): Promise<FusionServerFunctionMetadata[]> => {
+	code: string,
+): FusionServerFunctionMetadata[] => {
 	const functions: FusionServerFunctionMetadata[] = []
-		await using sourceFile = await useTsApi().createSourceFile(sourcePath, code)
 	const routePrefix = `${DEFAULT_RPC_ROUTE}?`
+	const ast = parseAst(code)
 
-	const visit = (node: Node): void => {
-		if (
-			isCallExpression(node) &&
-			isIdentifier(node.expression) &&
-			node.expression.text === "fetch"
-		) {
-			const firstArg = node.arguments[0]
-			if (
-				firstArg &&
-				(isStringLiteral(firstArg) || isNoSubstitutionTemplateLiteral(firstArg))
-			) {
-				const urlString = firstArg.text
-				if (urlString.startsWith(routePrefix)) {
+	walk(ast, null, {
+		CallExpression(node, { next }) {
+			if (node.callee.type === "Identifier" && node.callee.name === "fetch") {
+				const firstArg = node.arguments[0]
+				let urlString: string | undefined
+
+				if (firstArg?.type === "Literal" && typeof firstArg.value === "string") {
+					urlString = firstArg.value
+				} else if (
+					firstArg?.type === "TemplateLiteral" &&
+					firstArg.expressions.length === 0 &&
+					firstArg.quasis[0]
+				) {
+					urlString = firstArg.quasis[0].value.cooked ?? firstArg.quasis[0].value.raw
+				}
+
+				if (urlString?.startsWith(routePrefix)) {
 					const params = new URL(urlString, "http://localhost").searchParams
 					const id = params.get("id")
 					const method = params.get("method")
-
 					if (id && method) {
 						functions.push({ id, method, sourcePath })
 					}
 				}
 			}
-		}
+			next()
+		},
+	})
 
-		for (const child of node.getChildren()) {
-			visit(child)
-		}
-	}
-
-	visit(sourceFile.sourceFile)
 	return functions
 }

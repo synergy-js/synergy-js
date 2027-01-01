@@ -1,20 +1,19 @@
 import type { RsbuildPlugin } from "@rsbuild/core"
 import {resolve} from "node:path"
 import {
-	closeTsApi,
 	useServerFnMiddleware,
 } from "../common"
 import { FusionSeverGeneratorPlugin } from "./server-generator"
 
-export const rsbuildFusionPlugin = (): RsbuildPlugin => ({
+export const rsbuildPluginFusion = (): RsbuildPlugin => ({
 	name: "synergy:fusion",
 
-	setup(api) {
-		api.onBeforeStartDevServer(({ server }) => {
+	setup({onBeforeStartDevServer, modifyBundlerChain, modifyRspackConfig, context}) {
+		onBeforeStartDevServer(({ server }) => {
 			useServerFnMiddleware(server.middlewares)
 		})
 
-		api.modifyBundlerChain((chain) => {
+		modifyBundlerChain((chain) => {
 			chain.module
 				.rule("fusion-server-fn")
 				.test(/\.server\.ts$/)
@@ -22,19 +21,11 @@ export const rsbuildFusionPlugin = (): RsbuildPlugin => ({
 				.loader(resolve(import.meta.dirname, "fusion-loader.js"))
 		})
 
-		api.modifyRspackConfig((config) => {
+		modifyRspackConfig((config) => {
 			config.plugins ??= []
 			config.plugins.push(
-				new FusionSeverGeneratorPlugin(api.context),
+				new FusionSeverGeneratorPlugin(context),
 			)
-		})
-
-		api.onCloseBuild(async () => {
-			await closeTsApi()
-		})
-
-		api.onCloseDevServer(async () => {
-			await closeTsApi()
 		})
 	},
 })

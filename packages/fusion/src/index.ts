@@ -1,3 +1,3 @@
-export * from "./rsbuild"
+export {rsbuildPluginFusion} from "./rsbuild"
 export * from "./common"
-export * from "./vite"
+export {vitePluginFusion} from "./vite"

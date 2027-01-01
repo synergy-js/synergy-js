@@ -33,7 +33,11 @@
 	},
 	"dependencies": {
 		"@synergy-js/verdict": "workspace:*",
-		"@synergy-js/codec": "workspace:*"
+		"@synergy-js/codec": "workspace:*",
+		"acorn": "^8.19.2",
+		"@sveltejs/acorn-typescript": "^1.0.13",
+		"zimmerframe": "^1.1.5",
+		"@types/estree": "^1.0.11"
 	},
 	"devDependencies": {
 		"@rslib/core": "catalog:",
