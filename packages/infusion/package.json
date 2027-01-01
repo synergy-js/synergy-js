@@ -1,6 +1,6 @@
 {
 	"name": "@synergy-js/infusion",
-	"version": "0.1.1",
+	"version": "0.1.0",
 	"description": "A lightweight, type-safe, and universal dependency injection provider for TypeScript and JavaScript",
 	"license": "MIT",
 	"repository": {
