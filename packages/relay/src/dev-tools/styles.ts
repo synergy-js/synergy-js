@@ -207,7 +207,7 @@ export const tabBtn = createVariants({
 			false: {},
 		},
 	},
-	defaultVariants: { active: "false" },
+	defaultVariants: { active: false },
 })
 
 export const btn = createVariants({
@@ -275,5 +275,5 @@ export const row = createVariants({
 			false: { color: tokens.colors.accent },
 		},
 	},
-	defaultVariants: { active: "false", error: "false" },
+	defaultVariants: { active: false, error: false },
 })

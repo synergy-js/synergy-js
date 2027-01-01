@@ -13,6 +13,7 @@
 		"dead-letter-queue",
 		"ring-buffer",
 		"decorators",
+		"stage 3 decorators",
 		"devtools",
 		"typescript",
 		"zero-dependencies"
@@ -42,7 +43,8 @@
 	},
 	"files": [
 		"dist",
-		"README.md"
+		"README.md",
+		"logo.svg"
 	],
 	"dependencies": {
 		"@synergy-js/verdict": "workspace:*"

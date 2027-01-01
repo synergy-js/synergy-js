@@ -14,11 +14,18 @@
 		"bun",
 		"typescript"
 	],
+	"publishConfig": {
+		"access": "public"
+	},
 	"license": "MIT",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/synergy-js/synergy-js.git",
 		"directory": "packages/sentinel"
+	},
+	"funding": {
+		"type": "ko-fi",
+		"url": "https://ko-fi.com/mpaynesecurity"
 	},
 	"scripts": {
 		"sentinel-build": "bun --bun rslib",

@@ -16,6 +16,9 @@
 		"typescript",
 		"bun"
 	],
+	"publishConfig": {
+		"access": "public"
+	},
 	"license": "MIT",
 	"repository": {
 		"type": "git",
@@ -37,7 +40,8 @@
 	},
 	"files": [
 		"dist",
-		"README.md"
+		"README.md",
+		"logo.svg"
 	],
 	"dependencies": {
 		"@synergy-js/verdict": "workspace:*"
