@@ -17,7 +17,7 @@ backed by `@synergy-js/verdict` and TC39 Explicit Resource Management (`Symbol.a
 ## Installation
 
 ```bash
-pnpm add @synergy-js/reaper @synergy-js/verdict
+pnpm add @synergy-js/sentinel @synergy-js/verdict
 ```
 
 ## Examples
@@ -26,7 +26,7 @@ pnpm add @synergy-js/reaper @synergy-js/verdict
 Eliminate nested try / finally blocks by deferring cleanups inline as each resource is acquired
 
 ```ts
-import { scope } from "@synergy-js/reaper"
+import { scope } from "@synergy-js/sentinel"
 
 const result = await scope(async (defer) => {
 	const lock = await acquireLock("deploy")
@@ -52,7 +52,7 @@ Wrap any resource (even third-party clients that do not implement Symbol.asyncDi
 with guaranteed single-execution cleanup
 
 ```ts
-import { guard } from "@synergy-js/reaper"
+import { guard } from "@synergy-js/sentinel"
 
 const tempDir = guard(await createTempDir(), (dir) => dir.remove())
 
@@ -72,7 +72,7 @@ const res = await tempDir.use(async (dir) => {
 ### Lifecycle Scope Instances (new Scope())
 Attach cleanups and native Disposable / AsyncDisposable instances to a class or request context:
 ```ts
-import { Scope } from "@synergy-js/reaper"
+import { Scope } from "@synergy-js/sentinel"
 
 const requestScope = new Scope({ name: "http-request" })
 requestScope.defer(() => metrics.flush(), "flush-metrics")
