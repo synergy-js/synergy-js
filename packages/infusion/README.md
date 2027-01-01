@@ -1,6 +1,8 @@
-# Infusion
-
-A lightweight, type-safe Dependency Injection (DI) container for TypeScript.
+<div align="center">
+<h1>Infusion</h1>
+  <img src="./logo.svg" alt="codec" width="250" height="250" />
+  <h3>A lightweight, type-safe Dependency Injection (DI) container for TypeScript</h3>
+</div>
 
 Built around standard ES class decorators (`@Service`), hierarchical container scopes, and functional `inject()` resolution without requiring `reflect-metadata`.
 
